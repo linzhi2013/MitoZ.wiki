@@ -1,4 +1,3 @@
-
 ```bash
 $ mitoz findmitoscaf -h
 usage: mitoz findmitoscaf [-h] --fastafile <file> [--fq1 <file>]
