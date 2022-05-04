@@ -1,5 +1,3 @@
-
-# The `all` subcommand
 ```bash
 $ mitoz all  -h
 
