@@ -95,7 +95,7 @@ mitoz all \
 --fastq_read_length 151 \
 --kmers 91 71 51
 ```
-Please change the `--fastq_read_length 151` according to your fastq files. You can also try any other different kmer sizes (odd numbers), say `65`, or using more different kmers, say `--kmers 91 65 71 51`
+Please change the `--fastq_read_length 151` and `--clade Chordata` and `--genetic_code 2` according to your fastq files and samples. You can also try any other different kmer sizes (odd numbers), say `65`, or using more different kmers, say `--kmers 91 65 71 51`
 
 The above will run mitochondrial genome assembly using kmer 91, 71, and 51 separately using the mitoAssemble assembler and 8 threads by default.
 
