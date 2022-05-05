@@ -18,7 +18,7 @@ $ head -1  mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.mitogenome.fa
 ```
 Because this overlapping region is quite long and not simple repeats (say `AAAAAAAA`), (in most cases) we can safely say that we have got a circular mitochondrial genome (there are methods to verify this, see XXX).
 
-But in the `summary.txt` file from the annotation step, it says:
+But in the `summary.txt` file from the annotation step, it says `Circularity No`:
 ```
 #Seq_id        Length(bp)     Circularity    Closely_related_species
 C3252271       16597          no             Onychomys leucogaster
