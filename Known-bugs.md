@@ -1,8 +1,8 @@
 # 1. Circularity problem and its solution
 
-_Description: In the assembly step, MitoZ found the mitochondrial genome is circular already, but this information is not parsed to the annotation result._
+**Description**: In the assembly step, MitoZ found the mitochondrial genome is circular already, but this information is not parsed to the annotation result.
 
-How to check:
+**How to check**:
 
 Have a look at the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_information`, it may have something like this:
 
