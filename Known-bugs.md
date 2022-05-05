@@ -11,6 +11,8 @@ Have a look at the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_i
 TGAACGGAATAGTTGGTAATTAGTTTAATCAAAACAAATGATTTCGACTCA
 ```
 
+Because this overlapping region is quite long and not simple repeats (say `AAAAAAAA`), (in most cases) we can safely say that we have got a circular mitochondrial genome (there are methods to verify this, see XXX).
+
 But in the `summary.txt` file from the annotation step, it says:
 ```
 #Seq_id        Length(bp)     Circularity    Closely_related_species
@@ -31,7 +33,9 @@ C3252271       16262  >16598 337        +          CDS    ND3        NADH dehydr
 
 Here, the **ND3** cannot find its stop codon, but because this sequence is actually circular already, the stop codon of ND3 is at the 5' end of this sequence.
 
-In this case, you can simply manually change the breakpoint of the mitochondrial genome. But be careful, you should find a breakpoint where there is no gene (especially overlapping regions of different genes), for example, here `16262` is not a good position. Instead, Any positions between `14722` and `14729` can be chosen.
+In this case, you can simply manually change the breakpoint of the mitochondrial genome. But be careful, you should find a breakpoint where there is no gene (especially overlapping regions of different genes), for example, here `16262` is not a good position. Instead, Any positions between `14722` and `14729` can be chosen. After this, you can re-annotate the sequence using the `mitoz annotate` command.
+
+
 
     
 
