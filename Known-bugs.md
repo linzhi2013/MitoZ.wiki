@@ -41,6 +41,11 @@ Here, the **ND3** cannot find its stop codon, but because this sequence is actua
 In this case, you can simply manually change the breakpoint of the mitochondrial genome. But be careful, you should find a breakpoint where there is no gene (especially overlapping regions of different genes), for example, here `16262` is not a good position. Instead, Any positions between `14722` and `14729` can be chosen. After this, you can re-annotate the sequence using the `mitoz annotate` command.
 
 
+To do:
+- Automatically copy the `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_information` files into the final resulting directory.
+- Use another Circularity check script (I remember I have written one?) which can be aware of the simple repeats
+- Correctly parse the Circularity information to the annotation step.
+
 # 2. Simple repeats found in overlapping region
 
 Say we have this file `mt_assembly/mitoAssemble/K51/*.mitoAssemble.K51.overlap_information`:
