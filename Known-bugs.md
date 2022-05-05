@@ -10,7 +10,12 @@ Have a look at the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_i
 >C3252271 overlap between 5' and 3' are 52bp
 TGAACGGAATAGTTGGTAATTAGTTTAATCAAAACAAATGATTTCGACTCA
 ```
+and check the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.mitogenome.fa`:
 
+```bash
+$ head -1  mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.mitogenome.fa
+>C3252271 topology=circular
+```
 Because this overlapping region is quite long and not simple repeats (say `AAAAAAAA`), (in most cases) we can safely say that we have got a circular mitochondrial genome (there are methods to verify this, see XXX).
 
 But in the `summary.txt` file from the annotation step, it says:
