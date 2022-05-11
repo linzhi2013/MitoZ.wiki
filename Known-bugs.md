@@ -1,27 +1,25 @@
 # 1. Circularity problem and its solution
 
-**Description**: In the assembly step, MitoZ found the mitochondrial genome is circular already, but this information is not parsed to the annotation result.
-
 **How to check**:
 
-Have a look at the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_information`, it may have something like this:
+Have a look at the file `*.mitoAssemble.K*.overlap_information`, it may have something like this:
 
 ```
 >C3252271 overlap between 5' and 3' are 52bp
 TGAACGGAATAGTTGGTAATTAGTTTAATCAAAACAAATGATTTCGACTCA
 ```
-and check the file `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.mitogenome.fa`:
+and check the file `*.mitoAssemble.K*.mitogenome.fa`:
 
 ```bash
-$ head -1  mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.mitogenome.fa
+$ head -1  *.mitoAssemble.K*.mitogenome.fa
 >C3252271 topology=circular
 ```
 Because this overlapping region is quite long and not simple repeats (say `AAAAAAAA`), (in most cases) we can safely say that we have got a circular mitochondrial genome (there are methods to verify this, see XXX).
 
-But in the `summary.txt` file from the annotation step, it says `Circularity No`:
+The `summary.txt` file:
 ```
 #Seq_id        Length(bp)     Circularity    Closely_related_species
-C3252271       16597          no             Onychomys leucogaster
+C3252271       16597          yes             Onychomys leucogaster
 
 #Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
 --------------------------------------------------------------------------------------------------------------------------
@@ -42,18 +40,16 @@ In this case, you can simply manually change the breakpoint of the mitochondrial
 
 
 To do:
-- Automatically copy the `mt_assembly/mitoAssemble/K*/*.mitoAssemble.K*.overlap_information` files into the final resulting directory.
 - Use another Circularity check script (I remember I have written one?) which can be aware of the simple repeats
-- Correctly parse the Circularity information to the annotation step.
 
-# 2. Simple repeats found in overlapping region
+# 2. Simple repeats found in the overlapping region
 
-Say we have this file `mt_assembly/mitoAssemble/K51/*.mitoAssemble.K51.overlap_information`:
+Say we have this file `*.mitoAssemble.K51.overlap_information`:
 ```
 >C3892882 overlap between 5' and 3' are 9bp
 TTTTTTTT
 ```
-and we have this file `mt_assembly/mitoAssemble/K51/*.mitoAssemble.K51.mitogenome.fa`: 
+and we have this file `*.mitoAssemble.K51.mitogenome.fa`: 
 ```
 >C3892882 topology=circular
 ```
@@ -63,4 +59,5 @@ In this case, it is dubious that the assembled mt genome is circular. In this ca
 
 # 3. core error
 
-During testing, when I submit the job to SGE for running, sometimes it generates a core dump file (e.g. `core.81923`) in the annotation step, do not know the exact reason yet. But when I locally re-run the command, the problem resolves.
+During testing, when I submitted the job to SGE for running, sometimes it generated a core dump file (e.g. `core.81923`) in the annotation step, I do not know the exact reason yet. But when I locally re-ran the command, the problem resolved. Complicated Conda environments can also induce problems, e.g. I once used a `conda` installed by another person to create the `mitozEnv` environment, and I always got missing PCGs in the annotation step.
+
