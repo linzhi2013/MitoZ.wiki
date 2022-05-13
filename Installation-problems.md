@@ -28,6 +28,7 @@ $ python3 setup.py install
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
 
 # Problems
+## mamba installation
 ```bash
 $ conda install mamba -n base -c conda-forge
 Collecting package metadata (current_repodata.json): done
