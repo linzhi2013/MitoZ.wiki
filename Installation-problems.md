@@ -25,4 +25,6 @@ $ conda create -n mambaEnv -c conda-forge mamba
 $ conda activate mambaEnv
 ```
 
-Please use Google to find the solution that works for you.
+Please use Google to find the solution that works for you. 
+
+**Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ.**
