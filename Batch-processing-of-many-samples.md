@@ -33,8 +33,19 @@ chdir $sample;
 
 `echo "mitoz all --fq1 $a[0] --fq2 $a[1] --outprefix $sample --thread_number 8 --clade Chordata --genetic_code 2 --insert_size 250 --fastq_read_length 150 --assembler mitoassemble --kmers 51, 71, 91 --requiring_taxa Chordata" > mitoz.sh`;
 
-`qsub -cwd -l vf=100g,p=8 mitoz.sh` ; 
+`qsub -cwd -l vf=100g -q all.q -pe smp 8 mitoz.sh` ; 
 
 chdir "../" ; '
 
 ```
+
+## About the `qsub` command
+You can make your jobs run on specific nodes, or exclude some nodes.
+
+```bash
+# to run on only these nodes
+qsub -cwd -l vf=100g -l h='(node1|node2|node3)' -q all.q -pe smp 8 mitoz.sh
+# or exclude these nodes
+qsub -cwd -l vf=100g -l h='!(node1|node2|node3)' -q all.q -pe smp 8 mitoz.sh
+```
+
