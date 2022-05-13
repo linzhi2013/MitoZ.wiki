@@ -25,7 +25,7 @@ $ cat sample_fq.list
 $ cat sample_fq.list | perl -ne '
 chomp; 
 my @a=split /\s+/; 
-my $b=(split /\//, $a)[0]; 
+my $b=(split /\//, $a[0])[-1]; 
 my $sample=(split /\./, $b)[0]; 
 
 mkdir $sample; 
