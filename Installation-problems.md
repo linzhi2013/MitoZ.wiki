@@ -59,3 +59,19 @@ $ conda activate mambaEnv
 Please use Google to find the solution that works for you. 
 
 **Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ, which might cost you extra time though.**
+
+## Circos Missing Perl Modules
+
+After the `mamba create -n mitozEnv -c bioconda mitoz` command, you should check if there are some missing Perl modules required by Circos, sometimes they are missing, and I do not know the exact reason.
+ 
+```bash
+$ source activate mitozEnv
+$ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
+
+# For me, the Perl modules "GD" and "GD::Polyline" were missing (although conda said they have been installed already when I ran 'conda install perl-gd'), I fixed them by running following three commands:
+$ mamba install -c conda-forge pkg-config
+$ mamba install -c anaconda gcc_linux-64
+$ cpanm install GD
+# I will try to fix the circos' problem in bioconda's MitoZ recipe file, but for the moment, please use the above solution, or try the "mitozEnv.yaml" solution below.
+# You can use the ”cpanm“ command to install other missing Perl modules if necessary. 
+```
