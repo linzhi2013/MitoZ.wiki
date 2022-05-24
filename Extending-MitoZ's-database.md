@@ -95,5 +95,5 @@ Normally, adding one species closely related to your sample into MitoZ's databas
 2. Add these new protein sequences into the annotation database file: `/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa`
 <img width="924" alt="image" src="https://user-images.githubusercontent.com/6203542/170000003-8898353d-17bd-45f6-a9f2-6b903c8457b1.png">
 
-**The header line format must follow this style.** Here shown is the ND1 gene only. You can do the same thing of the other PCGs.
+**The header line format must follow this style.** Here shown is the ND1 gene only. You can do the same thing for the other PCGs.
 
