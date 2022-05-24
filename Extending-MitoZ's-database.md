@@ -49,7 +49,7 @@ I would suggest that you **do not touch** the `/home/guanliang/soft/miniconda3/e
 $ mkdir ~/mitoz_custom_db
 $ cp -a  /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles ~/mitoz_custom_db
 
-$ ls -lhrt /home/guanliang/mitoz_custom_db/profiles/
+$ ls -lhrt ~/mitoz_custom_db/profiles/
 total 16K
 -rw-rw-r-- 1 guanliang guanliang    0 May 12 06:47 __init__.py
 drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 CDS_HMM
@@ -58,7 +58,7 @@ drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang guanliang 4.0K May 24 17:36 MT_database
 ```
 
-After you update the files within the `/home/guanliang/mitoz_custom_db/profiles/`, **when you run MitoZ, you should use the `--profiles_dir /home/guanliang/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database:**
+After you update the files within the `~/mitoz_custom_db/profiles/`, **when you run MitoZ, you should use the `--profiles_dir ~/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database:**
 ```bash
 $ mitoz annotate --thread_number 8 --fastafiles YOUR_mito_genome.fasta --profiles_dir /home/guanliang/mitoz_custom_db/profiles  --genetic_code 5 --clade Arthropoda
 ```
