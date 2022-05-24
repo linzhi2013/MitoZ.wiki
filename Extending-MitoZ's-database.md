@@ -44,7 +44,7 @@ $ ls /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/m
 
 # 2. Add protein sequences into MitoZ's PCG annotation database
 
-I would suggest that you do not touch the `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/` if you do not know what you are doing. Instead, copy this directory to a new place and then edit the files within this new place.
+I would suggest that you **do not touch** the `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/` if you do not know what you are doing. Instead, **copy this directory to a new place and then edit the files within this new place**.
 ```bash
 $ mkdir ~/mitoz_custom_db
 $ cp -a  /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles ~/mitoz_custom_db
@@ -58,7 +58,7 @@ drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang guanliang 4.0K May 24 17:36 MT_database
 ```
 
-After you update the files within the ``, when you run MitoZ, you should use the `--profiles_dir /home/guanliang/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database.
+After you update the files within the `/home/guanliang/mitoz_custom_db/profiles/`, **when you run MitoZ, you should use the `--profiles_dir /home/guanliang/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database.**
 
 ## Which file to be edited?
 
