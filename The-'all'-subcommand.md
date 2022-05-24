@@ -1,15 +1,15 @@
 ```bash
-$ mitoz all  -h
-
+$ mitoz all -h
 usage: mitoz all [-h] [--outprefix <str>] [--thread_number <int>]
                  [--workdir <directory>]
                  [--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}]
                  [--genetic_code <INT>] [--species_name <STR>] --fq1 <file>
                  [--fq2 <file>] [--phred64] [--insert_size <INT>]
-                 [--fastq_read_length <INT>] [--skip_filter]
+                 [--fastq_read_length <INT>]
+                 [--data_size_for_mt_assembly <float>] [--skip_filter]
                  [--filter_other_para <str>] [--assembler <STR>]
                  [--kmers <INT> [<INT> ...]] [--profiles_dir <STR>]
-                 [--filter_by_taxa] [--requiring_taxa <STR>]
+                 [--filter_by_taxa] --requiring_taxa <STR>
                  [--requiring_relax {0,1,2,3,4,5,6}] [--min_abundance <float>]
 
 Run all steps for mitochondrial genome anlysis from input fastq files.
@@ -36,8 +36,12 @@ Input fastq information:
   --phred64             Are the fastq phred64 encoded? [False]
   --insert_size <INT>   insert size of input fastq files [250]
   --fastq_read_length <INT>
-                        read length of fastq reads, used by mitoAssemble.
-                        [150]
+                        read length of fastq reads, used by the filter
+                        subcommand and mitoAssemble. [150]
+  --data_size_for_mt_assembly <float>
+                        Data size (GB) used for mitochondrial genome assembly,
+                        it is recommmended to be less than 8 GB. Set to 0 if
+                        you want to use ALL clean data. [5]
   --skip_filter         Skip the rawdata filtering step. [False]
   --filter_other_para <str>
                         other parameter for filtering. []
@@ -50,13 +54,13 @@ Assembly arguments:
 
 Search mitochondrial sequences arguments:
   --profiles_dir <STR>  Directory cotaining 'CDS_HMM/', 'MT_database/' and
-                        'rRNA_CM/'. [/home/gmeng/.conda/envs/mybase/envs/mitoz
-                        _3.0/lib/python3.6/site-packages/mitoz/profiles]
+                        'rRNA_CM/'. [/home/guanliang/soft/miniconda3/envs/mito
+                        z3.2/lib/python3.7/site-packages/mitoz/profiles]
   --filter_by_taxa      filter out non-requiring_taxa sequences by mito-PCGs
                         annotation to do taxa assignment.[True]
   --requiring_taxa <STR>
                         filtering out non-requiring taxa sequences which may
-                        be contamination [Arthropoda]
+                        be contamination [required]
   --requiring_relax {0,1,2,3,4,5,6}
                         The relaxing threshold for filtering non-target-
                         requiring_taxa. The larger digital means more
