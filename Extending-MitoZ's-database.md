@@ -111,3 +111,5 @@ For example, you can use some mitogenomes on NCBI that belongs to the same genus
 
 Here shown is the ND1 gene only. You can do the same thing for the other PCGs. But you do NOT have to add all 13 PCGs. For example, the ATP8 gene is usually very divergent, and thus difficult to be annotated by MitoZ, in this case, you can simply add a new ATP8 protein sequence to your custom MitoZ's database.
 
+
+**Finally, if your samples belong to another clade, say Chordata, then you should edit the `/home/guanliang/mitoz_db/profiles/MT_database/Chordata_CDS_protein.fa` instead.**
