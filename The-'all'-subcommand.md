@@ -80,7 +80,7 @@ cd /home/gmeng/work/sampleID
 Then, we can perform MitoZ analysis:
 
 ```bash
-source activate mitoz_3.0
+source activate mitozEnv
 
 fq1=/path/to/read.1.fq.gz
 fq2=/path/to/read.2.fq.gz
@@ -102,7 +102,7 @@ The above will run mitochondrial genome assembly using kmer 91, 71, and 51 separ
 If you do not want to filter your input fastq files, add the `--skip_filter` option:
 
 ```bash
-source activate mitoz_3.0
+source activate mitozEnv
 
 fq1=/path/to/read.1.fq.gz
 fq2=/path/to/read.2.fq.gz
