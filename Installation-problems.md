@@ -27,6 +27,29 @@ $ python3 setup.py install
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
 
+## Location of the installation
+
+If you want to find the path where MitoZ is installed, execute:
+```bash
+$ conda env list
+# conda environments:
+#
+base                  *  /home/guanliang/soft/miniconda3
+mitozEnv                 /home/guanliang/soft/miniconda3/envs/mitozEnv
+```
+The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz`. For example, this is the path for MitoZ's database:
+```bash
+$ ll /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles
+total 16K
+-rw-rw-r-- 2 guanliang    0 May 12 06:47 __init__.py
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 CDS_HMM
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 rRNA_CM
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
+drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
+```
+
+
+
 # Problems
 ## mamba installation
 ```bash
