@@ -103,7 +103,7 @@ For example, you can use some mitogenomes on NCBI that belongs to the same genus
 ```
 >gi_NC_XXX_YYY_Cerapanorpa_obtusa_319_aa
 ```
-- replace the `XXX` with the Genbank accession number of the mitogenome. You must use `KX091860` instead of `KX091860.1`, which means that the dot (`.`) is not allowed here.
+- replace the `XXX` with the Genbank accession number of the mitogenome. For example, you must use `KX091860` instead of `KX091860.1`, which means that the dot (`.`) is not allowed here.
 - replace the `YYY` with the corresponding standard PCG names: `ATP6, ATP8, COX1, COX2, COX3, CYTB, ND1, ND2, ND3, ND4, ND4L, ND5, ND6`.
 - replace `Cerapanorpa_obtusa` with the new genus and species name.
 - replace `319` with the length of the protein sequences.
