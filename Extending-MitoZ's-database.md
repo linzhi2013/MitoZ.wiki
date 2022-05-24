@@ -86,7 +86,7 @@ The rule is, **to find some mitogenomes more closely related to your samples**.
 
 For example, you can use some mitogenomes on NCBI that belongs to the same genus, or family as your sample. If you do not know what clades your samples belong to, you can blast your mitogenome sequences to NCBI's NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), and use the top-hit species.
 
-Normally, adding one species closely related to your sample into MitoZ's database is good enough.
+**Normally, adding one species closely related to your sample into MitoZ's database is good enough.** 
 
 
 1. Download the protein sequences of some more closely related species:
@@ -95,5 +95,16 @@ Normally, adding one species closely related to your sample into MitoZ's databas
 2. Add these new protein sequences into the annotation database file: `/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa`
 <img width="924" alt="image" src="https://user-images.githubusercontent.com/6203542/170000003-8898353d-17bd-45f6-a9f2-6b903c8457b1.png">
 
-**The header line format must follow this style.** Here shown is the ND1 gene only. You can do the same thing for the other PCGs.
+**The header line format must follow this style.** 
+
+```
+>gi_NC_XXX_YYY_Cerapanorpa_obtusa_319_aa
+```
+- replace the `XXX` with the protein accession number or the Genbank accession number of the whole mitogenome. It doesn't matter which accession to be used, but you must use `KX091860` instead of `KX091860.1`, which means that the dot (`.`) is not allowed here.
+- replace the `YYY` with the corresponding standard PCG names: `ATP6, ATP8, COX1, COX2, COX3, CYTB, ND1, ND2, ND3, ND4, ND4L, ND5, ND6`.
+- replace `Cerapanorpa_obtusa` with the new genus and species name.
+- replace `319` with the length of the protein sequences.
+
+
+Here shown is the ND1 gene only. You can do the same thing for the other PCGs. But you do NOT have to add all 13 PCGs. For example, the ATP8 gene is usually very divergent, and thus difficult to be annotated by MitoZ, in this case, you can simply add a new ATP8 protein sequence to your custom MitoZ's database.
 
