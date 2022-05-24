@@ -1,9 +1,11 @@
 ```bash
-$ mitoz filter -h
+$ mitoz filter  -h
 usage: mitoz filter [-h] --fq1 <file> [--fq2 <file>] [--phred64]
-                    [--outprefix <str>] [--filter_other_para <str>]
-                    [--thread_number <int>] [--workdir <directory>]
-                    [--workdir_done <directory>] [--workdir_log <directory>]
+                    [--outprefix <str>] [--fastq_read_length <INT>]
+                    [--data_size_for_mt_assembly <float>]
+                    [--filter_other_para <str>] [--thread_number <int>]
+                    [--workdir <directory>] [--workdir_done <directory>]
+                    [--workdir_log <directory>]
 
 Filter input fastq reads.
 
@@ -13,6 +15,13 @@ optional arguments:
   --fq2 <file>          Fastq2 file
   --phred64             Are the fastq phred64 encoded? [False]
   --outprefix <str>     output prefix [out]
+  --fastq_read_length <INT>
+                        read length of fastq reads, used to split clean fastq
+                        files. [150]
+  --data_size_for_mt_assembly <float>
+                        Data size (GB) used for mitochondrial genome assembly,
+                        it is recommmended to be less than 8 GB. Set to 0 if
+                        you want to use ALL clean data. [5]
   --filter_other_para <str>
                         other parar. []
   --thread_number <int>
