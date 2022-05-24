@@ -1,0 +1,99 @@
+
+For annotation, most of the time, MitoZ's default database works well, if not (usually due to the protein sequences in MitoZ's default database being too distant from your samples), then you might want to build a custom annotation database for MitoZ, here is how to do it.
+
+
+# 1. find the path where MitoZ is installed
+execute:
+```bash
+$ conda env list
+# conda environments:
+#
+base                  *  /home/guanliang/soft/miniconda3
+mitozEnv                 /home/guanliang/soft/miniconda3/envs/mitozEnv
+```
+The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz`. 
+
+The path for MitoZ's database:
+```bash
+$ ll /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles
+total 16K
+-rw-rw-r-- 2 guanliang    0 May 12 06:47 __init__.py
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 CDS_HMM
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 rRNA_CM
+drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
+drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
+```
+
+To list all the database file for PCG annotation:
+```bash
+$ ls /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/*_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Animal_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Annelida-segmented-worms_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Arthropoda_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Bryozoa_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Chaetognatha-arrow-worms_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Chordata_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Cnidaria_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Echinodermata_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Mollusca_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Nematoda_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Nemertea-ribbon-worms_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Platyhelminthes-flatworms_CDS_protein.fa
+/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/MT_database/Porifera-sponges_CDS_protein.fa
+```
+
+# 2. Add protein sequences into MitoZ's PCG annotation database
+
+I would suggest that you do not touch the `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/` if you do not know what you are doing. Instead, copy this directory to a new place and then edit the files within this new place.
+```bash
+$ mkdir ~/mitoz_custom_db
+$ cp -a  /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles ~/mitoz_custom_db
+
+$ ls -lhrt /home/guanliang/mitoz_custom_db/profiles/
+total 16K
+-rw-rw-r-- 1 guanliang guanliang    0 May 12 06:47 __init__.py
+drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 CDS_HMM
+drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 rRNA_CM
+drwxrwxr-x 2 guanliang guanliang 4.0K May 24 16:06 __pycache__
+drwxrwxr-x 2 guanliang guanliang 4.0K May 24 17:36 MT_database
+```
+
+After you update the files within the ``, when you run MitoZ, you should use the `--profiles_dir /home/guanliang/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database.
+
+## Which file to be edited?
+
+Have a look at https://github.com/linzhi2013/MitoZ/issues/146.
+
+If your samples belong to arthropods, then you should add the new protein sequences into this file:
+```bash
+/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa
+```
+
+For example, add the following sequences to this file:
+```
+>gi_NC_KX091860_ND1_Cerapanorpa_obtusa_319_aa
+MMMIDFIMPLIGSLLLIICVLVGVAFLTLLERKVLGYIQIRKGPNKVGFMGIPQPFCDAIKLFTKEQTYP
+ILSNYVSYYFSPIFSLFLSLTVWLVMPYFTNLYTFNLGLMFFLCCTSLGVYTVMIAGWSSNSNYALLGGL
+RAVAQTISYEVSLALILLSFVFLIGNYSLMSFFYYQNYVWFIIITFPLALSWFASCLAETNRTPFDFAEG
+ESELVSGFNVEYSSGGFALIFLAEYASILFMSMLFSVIFLGCDLMSFMFFIKLTFLSFLFIWVRGTLPRF
+RYDKLMYLAWKSFLPLALNYLIFFLGLKVMLIYLY
+```
+**The header line format must follow this style.**
+
+
+# 3. But what protein sequences are to be used?
+The rule is, **to find some mitogenomes more closely related to your samples**. 
+
+For example, you can use some mitogenomes on NCBI that belongs to the same genus, or family as your sample. If you do not know what clades your samples belong to, you can blast your mitogenome sequences to NCBI's NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), and use the top-hit species.
+
+Normally, adding one species closely related to your sample into MitoZ's database is good enough.
+
+
+1. Download the protein sequences of some more closely related species:
+<img width="1067" alt="image" src="https://user-images.githubusercontent.com/6203542/169999796-26bf9d3f-68d9-49a7-a684-be9dbff397a5.png">
+
+2. Add these new protein sequences into the annotation database file: `/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa`
+<img width="924" alt="image" src="https://user-images.githubusercontent.com/6203542/170000003-8898353d-17bd-45f6-a9f2-6b903c8457b1.png">
+
+**The header line format must follow this style.** Here shown is the ND1 gene only. You can do the same thing of the other PCGs.
+
