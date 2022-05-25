@@ -14,7 +14,7 @@ optional arguments:
   --outprefix <STR>     output prefix [required]
   --thread_number <INT>
                         thread number [8]
-  --fastafiles <STR> [<STR> ...]
+  --fastafiles <file1> [<file2> ...]
                         fasta file(s) [required]
   --fq1 <file>          Fastq1 file if you want to visualize the depth
                         distribution
@@ -30,3 +30,5 @@ optional arguments:
   --clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}
                         which clade does your species belong to? [Arthropoda]
 ```
+
+**Note: The `--fastafiles` allows you to provide multiple fasta files (thus multiple samples, one fasta file containing ONE mitogenome). This is convenient if you want to annotate many mitogenomes with MitoZ.**
