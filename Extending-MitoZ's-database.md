@@ -60,7 +60,7 @@ drwxrwxr-x 2 guanliang guanliang 4.0K May 24 17:36 MT_database
 
 After you update the files within the `~/mitoz_custom_db/profiles/`, **when you run MitoZ, you should use the `--profiles_dir ~/mitoz_custom_db/profiles ` option to tell MitoZ that you want to use this custom database:**
 ```bash
-$ mitoz annotate --thread_number 8 --fastafiles YOUR_mito_genome.fasta --profiles_dir /home/guanliang/mitoz_custom_db/profiles  --genetic_code 5 --clade Arthropoda
+$ mitoz annotate --thread_number 8 --fastafiles YOUR_mito_genome.fasta --profiles_dir ~/mitoz_custom_db/profiles  --genetic_code 5 --clade Arthropoda
 ```
 
 ## Which file to be edited?
