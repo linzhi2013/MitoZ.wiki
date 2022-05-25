@@ -99,11 +99,11 @@ $ cpanm install GD
 
 # 2. Singularity
 
-You can download a pre-built Singularity image from .
+You can download a pre-built Singularity image from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
 
 # 3. The Etetoolkit database
 
-If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from .
+If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
 
 Then execute:
 ```bash
