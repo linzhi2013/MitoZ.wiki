@@ -121,7 +121,9 @@ $ singularity shell /path/to/MitoZ_v3.2.sif
 # so you can use the `mitoz` command directly:
 $ Singularity> which mitoz
 /app/anaconda/bin/mitoz
-After you finish analysis, use the `exit` command to exit the container:
+$ mitoz -h
+#
+# After you finish analysis, use the `exit` command to exit the container:
 $ Singularity> exit
 
 # However, if your fastq files are located at another places, say `/my/workdir/raw_data_dir`,
