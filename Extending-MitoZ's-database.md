@@ -44,7 +44,7 @@ $ ls /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/m
 
 # 2. Add protein sequences into MitoZ's PCG annotation database
 
-I would suggest that you **do not touch** the `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/` if you do not know what you are doing. Instead, **copy this directory to a new place and then edit the files within this new place**.
+I would suggest that you **NOT touch** the `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles/` if you do not know what you are doing. Instead, **copy this directory to a new place and then edit the files within this new place**.
 ```bash
 $ mkdir ~/mitoz_custom_db
 $ cp -a  /home/guanliang/soft/miniconda3/envs/mitozEnv/lib/python3.7/site-packages/mitoz/profiles ~/mitoz_custom_db
