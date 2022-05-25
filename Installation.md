@@ -98,3 +98,23 @@ $ cpanm install GD
 ```
 
 # 2. Singularity
+
+You can download a pre-built Singularity image from .
+
+# 3. The Etetoolkit database
+
+If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from .
+
+Then execute:
+```bash
+$ cp /path/to/etetoolkit.tar.gz ~
+$ cd ~
+$ rm -rf .etetoolkit/
+$ tar -zxvf etetoolkit.tar.gz
+$ ls -lhrt ~/.etetoolkit/
+total 13M
+-rw-rw-r-- 1 guanliang guanliang 13M Apr 26 00:19 taxa.sqlite.traverse.pkl
+-rw-r--r-- 1 guanliang guanliang 40K Apr 26 00:23 taxa.sqlite
+```
+
+
