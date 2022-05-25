@@ -106,7 +106,7 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 
 ## Usage 1
 ```bash
-/path/to/MitoZ_v3.2.sif -h
+$ /path/to/MitoZ_v3.2.sif -h
 # or 
 $ singularity run /path/to/MitoZ_v3.2.sif -h
 ```
