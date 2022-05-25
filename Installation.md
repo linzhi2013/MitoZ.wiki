@@ -133,6 +133,16 @@ $ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.2.sif
 
 ```
 
+## Copy MitoZ's database out of the Singularity container
+
+```bash
+$ singularity shell /path/to/MitoZ_v3.2.sif
+$ mkidr ~/mitoz_custom_db/
+Singularity> cp -r /app/anaconda/lib/python3.9/site-packages/mitoz/profiles ~/mitoz_custom_db
+Singularity> exit
+# Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
+```
+
 # 3. The Etetoolkit database
 
 If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
