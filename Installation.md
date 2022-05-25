@@ -107,8 +107,13 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 ## Usage 1
 ```bash
 $ /path/to/MitoZ_v3.2.sif -h
+# for example, to use the `all` subcommand:
+$ /path/to/MitoZ_v3.2.sif all -h
+
 # or 
 $ singularity run /path/to/MitoZ_v3.2.sif -h
+$ singularity run /path/to/MitoZ_v3.2.sif all -h
+
 ```
 
 However, if you want to use the `mitoz-tools` command, you need to do it this way:
@@ -176,5 +181,11 @@ total 13M
 -rw-rw-r-- 1 guanliang guanliang 13M Apr 26 00:19 taxa.sqlite.traverse.pkl
 -rw-r--r-- 1 guanliang guanliang 40K Apr 26 00:23 taxa.sqlite
 ```
+
+# 4. About thread number
+
+Using 8 to 16 threads is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM for the assembly step.
+
+
 
 
