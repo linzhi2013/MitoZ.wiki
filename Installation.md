@@ -121,7 +121,7 @@ $ singularity shell /path/to/MitoZ_v3.2.sif
 # so you can use the `mitoz` command directly:
 $ Singularity> which mitoz
 /app/anaconda/bin/mitoz
-$ mitoz -h
+$ Singularity> mitoz -h
 #
 # After you finish analysis, use the `exit` command to exit the container:
 $ Singularity> exit
