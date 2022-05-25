@@ -107,9 +107,21 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 ## Usage 1
 ```bash
 /path/to/MitoZ_v3.2.sif -h
+# or 
+$ singularity run /path/to/MitoZ_v3.2.sif -h
 ```
 
-However, if you want to use the `mitoz-tools`, you need to 'shell' into the container, as shown by **Usage 2** below.
+However, if you want to use the `mitoz-tools` command, you need to do it this way:
+```bash
+$ singularity exec MitoZ_v3.2.sif mitoz
+$ singularity exec /path/to/MitoZ_v3.2.sif mitoz-tools
+
+# to use the `all` command of MitoZ with the `exec` command, do this:
+$ singularity exec MitoZ_v3.2.sif mitoz all -h
+
+```
+
+you need to 'shell' into the container, as shown by **Usage 2** below. Or, you can also 
 
 
 
