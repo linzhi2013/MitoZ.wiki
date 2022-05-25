@@ -1,4 +1,4 @@
-# Installation
+# 1. Conda
 
 ```bash
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
@@ -27,7 +27,7 @@ $ python3 setup.py install
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
 
-## Location of the installation
+### Location of the installation
 
 If you want to find the path where MitoZ is installed, execute:
 ```bash
@@ -48,10 +48,8 @@ drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 ```
 
-
-
-# Problems
-## mamba installation
+## Problems
+### mamba installation
 ```bash
 $ conda install mamba -n base -c conda-forge
 Collecting package metadata (current_repodata.json): done
@@ -83,7 +81,7 @@ Please use Google to find the solution that works for you.
 
 **Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ, which might cost you extra time though.**
 
-## Circos Missing Perl Modules
+### Circos Missing Perl Modules
 
 After the `mamba create -n mitozEnv -c bioconda mitoz` command, you should check if there are some missing Perl modules required by Circos, sometimes they are missing, and I do not know the exact reason.
  
@@ -98,3 +96,5 @@ $ cpanm install GD
 # I will try to fix the circos' problem in bioconda's MitoZ recipe file, but for the moment, please use the above solution, or try the "mitozEnv.yaml" solution below.
 # You can use the ”cpanm“ command to install other missing Perl modules if necessary. 
 ```
+
+# 2. Singularity
