@@ -101,6 +101,36 @@ $ cpanm install GD
 
 You can download a pre-built Singularity image from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
 
+Within the Singularity image, 
+MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
+
+## Usage 1
+```bash
+/path/to/MitoZ_v3.2.sif -h
+```
+
+## Usage 2
+```bash
+$ mkdir -p /my/workdir/projectID
+$ cd /my/workdir/projectID
+
+# the below command assume your fastq files are located under the `/my/workdir/projectID` directory,
+# so within Singularity' shell, you can access these fastq files directly.
+$ singularity shell /path/to/MitoZ_v3.2.sif
+# after login the container, it is just like you are in anther Linux machine,
+# so you can use the `mitoz` command directly:
+$ Singularity> which mitoz
+/app/anaconda/bin/mitoz
+After you finish analysis, use the `exit` command to exit the container:
+$ Singularity> exit
+
+# However, if your fastq files are located at another places, say `/my/workdir/raw_data_dir`,
+# to let MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
+$ cd /my/workdir/projectID
+$ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.2.sif
+
+```
+
 # 3. The Etetoolkit database
 
 If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
