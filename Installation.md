@@ -109,6 +109,10 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 /path/to/MitoZ_v3.2.sif -h
 ```
 
+However, if you want to use the `mitoz-tools`, you need to 'shell' into the container, as shown by **Usage 2** below.
+
+
+
 ## Usage 2
 ```bash
 $ mkdir -p /my/workdir/projectID
@@ -122,6 +126,7 @@ $ singularity shell /path/to/MitoZ_v3.2.sif
 Singularity> which mitoz
 /app/anaconda/bin/mitoz
 Singularity> mitoz -h
+Singularity> mitoz-tools -h
 #
 # After you finish analysis, use the `exit` command to exit the container:
 Singularity> exit
@@ -142,6 +147,7 @@ Singularity> cp -r /app/anaconda/lib/python3.9/site-packages/mitoz/profiles ~/mi
 Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
+
 
 # 3. The Etetoolkit database
 
