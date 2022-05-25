@@ -31,4 +31,4 @@ optional arguments:
                         which clade does your species belong to? [Arthropoda]
 ```
 
-**Note: The `--fastafiles` allows you to provide multiple fasta files (thus multiple samples, one fasta file containing ONE mitogenome). This is convenient if you want to annotate many mitogenomes with MitoZ.**
+**Note: The `--fastafiles` option allows you to provide multiple fasta files (i.e., multiple samples, one fasta file containing ONE mitogenome). This is convenient if you want to annotate many mitogenomes with MitoZ.**
