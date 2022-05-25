@@ -136,8 +136,8 @@ $ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.2.sif
 ## Copy MitoZ's database out of the Singularity container
 
 ```bash
-$ singularity shell /path/to/MitoZ_v3.2.sif
 $ mkidr ~/mitoz_custom_db/
+$ singularity shell /path/to/MitoZ_v3.2.sif
 Singularity> cp -r /app/anaconda/lib/python3.9/site-packages/mitoz/profiles ~/mitoz_custom_db
 Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
