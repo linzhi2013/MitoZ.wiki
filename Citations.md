@@ -1,6 +1,28 @@
 # Citations
 
-When you use MitoZ for data analysis, you should cite both the MitoZ paper and the related software invoked by MitoZ.
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
+REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
+AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT,
+INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM
+LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE
+OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR
+PERFORMANCE OF THIS SOFTWARE.
+
+**WHEN YOU ADAPT (PART OF) THE SOFTWARE FOR YOUR USE CASES, THE AUTHOR AND**
+**THE SOFTWARE MUST BE EXPLICITLY CREDITED IN YOUR PUBLICATIONS AND SOFTWARE,**
+**AND YOU SHOULD ASK THE USERS OF YOUR SOFTWARE TO CITE THE SOFTWARE IN**
+**THEIR PUBLICATIONS. IN A WORD, 请讲武德.**
+
+COPYRIGHT 2019-2022 Guanliang Meng. ALL RIGHTS RESERVED.
+
+When you use MitoZ, please cite:
+```
+Meng, G., Li, Y., Yang, C., & Liu, S. (2019). MitoZ: a toolkit for
+animal mitochondrial genome assembly, annotation and visualization.
+Nucleic acids research, 47(11), e63-e63. https://doi.org/10.1093/nar/gkz173
+```
+Additionaly, you SHOULD also CITE related software invoked by MitoZ,
+without them, MitoZ will not make its way. 
 
 - fastp # for the `all` or `filter` subcommand (MitoZ version >= 3.0)
 - soapdenovo-trans # for the `all` or `assemble` subcommand
