@@ -113,11 +113,11 @@ $ singularity run /path/to/MitoZ_v3.2.sif -h
 
 However, if you want to use the `mitoz-tools` command, you need to do it this way:
 ```bash
-$ singularity exec MitoZ_v3.2.sif mitoz
+$ singularity exec /path/to/MitoZ_v3.2.sif mitoz
 $ singularity exec /path/to/MitoZ_v3.2.sif mitoz-tools
 
 # to use the `all` command of MitoZ with the `exec` command, do this:
-$ singularity exec MitoZ_v3.2.sif mitoz all -h
+$ singularity exec /path/to/MitoZ_v3.2.sif mitoz all -h
 
 ```
 
