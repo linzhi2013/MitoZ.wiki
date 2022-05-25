@@ -182,7 +182,7 @@ total 13M
 -rw-r--r-- 1 guanliang guanliang 40K Apr 26 00:23 taxa.sqlite
 ```
 
-# 4. About thread number
+# 4. About the thread number
 
 Using 8 to 16 threads is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM for the assembly step.
 
