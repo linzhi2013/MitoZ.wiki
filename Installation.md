@@ -126,7 +126,7 @@ $ singularity exec /path/to/MitoZ_v3.2.sif mitoz all -h
 
 ```
 
-you need to 'shell' into the container, as shown by **Usage 2** below. Or, you can also 
+Or, you can also 'shell' into the container, as shown by **Usage 2** below. 
 
 
 
