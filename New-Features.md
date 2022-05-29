@@ -10,6 +10,8 @@ Don't forget to cite the program when you use this function:
 
 Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't.
 
+The two programs also support limiting the RAM usage via the `--memory` option, this is useful when the users' servers do not have enough memory. But remember that, if this value is too small (especially when you use a big `--thread_number`, e.g. `24`), the two programs may fail to run.
+
 Don't forget to cite them when you use them for mitogenome assembly:
 
 - Li, Dinghua, et al. "MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph." Bioinformatics 31.10 (2015): 1674-1676. https://doi.org/10.1093/bioinformatics/btv033
