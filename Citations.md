@@ -26,6 +26,8 @@ without them, MitoZ will not make its way.
 
 - fastp # for the `all` or `filter` subcommand (MitoZ version >= 3.0)
 - soapdenovo-trans # for the `all` or `assemble` subcommand
+- Megahit # for the `all` or `assemble` subcommand
+- SPAdes # for the `all` or `assemble` subcommand
 - hmmer # for the `all` or `assemble` or `findmitoscaf` subcommand
 - blast # for the `all` or `assemble` or `findmitoscaf` or `annotate` subcommand
 - genewise # for the `all` or `assemble` or `findmitoscaf` or `annotate` subcommand
