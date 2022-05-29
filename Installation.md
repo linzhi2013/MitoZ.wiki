@@ -99,7 +99,8 @@ $ cpanm install GD
 
 # 2. Singularity
 
-You can download a pre-built Singularity image from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
+You can download a pre-built Singularity image from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
+ (**MitoZ version 3.2 and newer versions**).
 
 Within the Singularity image, 
 MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
