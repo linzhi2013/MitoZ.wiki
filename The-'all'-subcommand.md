@@ -1,16 +1,14 @@
 ```bash
 $ mitoz all -h
-usage: mitoz all [-h] [--outprefix <str>] [--thread_number <int>]
-                 [--workdir <directory>]
+usage: mitoz all [-h] [--outprefix <str>] [--thread_number <int>] [--workdir <directory>]
                  [--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}]
-                 [--genetic_code <INT>] [--species_name <STR>] --fq1 <file>
-                 [--fq2 <file>] [--phred64] [--insert_size <INT>]
-                 [--fastq_read_length <INT>]
-                 [--data_size_for_mt_assembly <float>] [--skip_filter]
-                 [--filter_other_para <str>] [--assembler <STR>]
-                 [--kmers <INT> [<INT> ...]] [--profiles_dir <STR>]
-                 [--filter_by_taxa] --requiring_taxa <STR>
-                 [--requiring_relax {0,1,2,3,4,5,6}] [--min_abundance <float>]
+                 [--genetic_code <INT>] [--species_name <STR>] --fq1 <file> [--fq2 <file>] [--phred64]
+                 [--insert_size <INT>] [--fastq_read_length <INT>] [--data_size_for_mt_assembly <float>]
+                 [--skip_filter] [--filter_other_para <str>] [--assembler {mitoassemble,spades,megahit}]
+                 [--kmers <INT> [<INT> ...]] [--kmers_megahit <INT> [<INT> ...]]
+                 [--kmers_spades <INT> [<INT> ...]] [--memory <INT>] [--resume_assembly] [--profiles_dir <STR>]
+                 [--filter_by_taxa] --requiring_taxa <STR> [--requiring_relax {0,1,2,3,4,5,6}]
+                 [--min_abundance <float>]
 
 Run all steps for mitochondrial genome anlysis from input fastq files.
 
@@ -25,10 +23,8 @@ Common arguments:
                         working directory [./]
   --clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}
                         which clade does your species belong to? [Arthropoda]
-  --genetic_code <INT>  which genetic code table to use? 'auto' means
-                        determined by '--clade' option. [auto]
-  --species_name <STR>  species name to use in output genbank file ['Test
-                        sp.']
+  --genetic_code <INT>  which genetic code table to use? 'auto' means determined by '--clade' option. [auto]
+  --species_name <STR>  species name to use in output genbank file ['Test sp.']
 
 Input fastq information:
   --fq1 <file>          Fastq1 file [required]
@@ -36,39 +32,42 @@ Input fastq information:
   --phred64             Are the fastq phred64 encoded? [False]
   --insert_size <INT>   insert size of input fastq files [250]
   --fastq_read_length <INT>
-                        read length of fastq reads, used by the filter
-                        subcommand and mitoAssemble. [150]
+                        read length of fastq reads, used by the filter subcommand and mitoAssemble. [150]
   --data_size_for_mt_assembly <float>
-                        Data size (GB) used for mitochondrial genome assembly,
-                        it is recommmended to be less than 8 GB. Set to 0 if
-                        you want to use ALL clean data. [5]
+                        Data size (GB) used for mitochondrial genome assembly, it is recommmended to be less
+                        than 8 GB. Set to 0 if you want to use ALL clean data. [5]
   --skip_filter         Skip the rawdata filtering step. [False]
   --filter_other_para <str>
                         other parameter for filtering. []
 
 Assembly arguments:
-  --assembler <STR>     Assembler to be used. [mitoassemble]
+  --assembler {mitoassemble,spades,megahit}
+                        Assembler to be used. [megahit]
   --kmers <INT> [<INT> ...]
-                        kmer size(s) to be used. Multiple kmers can be used,
-                        separated by space [71]
+                        kmer size(s) to be used. Multiple kmers can be used, separated by space [71]
+  --kmers_megahit <INT> [<INT> ...]
+                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
+                        megahit [21 29 39 59 79 99 119 141]
+  --kmers_spades <INT> [<INT> ...]
+                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for spades
+                        ['auto']
+  --memory <INT>        memory size limit for spades/megahit, no enough memory will make the two programs halt
+                        or exit [50]
+  --resume_assembly     to resume previous assembly running [False]
 
 Search mitochondrial sequences arguments:
-  --profiles_dir <STR>  Directory cotaining 'CDS_HMM/', 'MT_database/' and
-                        'rRNA_CM/'. [/home/guanliang/soft/miniconda3/envs/mito
-                        z3.2/lib/python3.7/site-packages/mitoz/profiles]
-  --filter_by_taxa      filter out non-requiring_taxa sequences by mito-PCGs
-                        annotation to do taxa assignment.[True]
+  --profiles_dir <STR>  Directory cotaining 'CDS_HMM/', 'MT_database/' and 'rRNA_CM/'.
+                        [/home/gmeng/dev/MitoZ_private/mitoz/profiles]
+  --filter_by_taxa      filter out non-requiring_taxa sequences by mito-PCGs annotation to do taxa
+                        assignment.[True]
   --requiring_taxa <STR>
-                        filtering out non-requiring taxa sequences which may
-                        be contamination [required]
+                        filtering out non-requiring taxa sequences which may be contamination [required]
   --requiring_relax {0,1,2,3,4,5,6}
-                        The relaxing threshold for filtering non-target-
-                        requiring_taxa. The larger digital means more
-                        relaxing. [0]
+                        The relaxing threshold for filtering non-target-requiring_taxa. The larger digital means
+                        more relaxing. [0]
   --min_abundance <float>
-                        the minimum abundance of sequence required. Set this
-                        to any value <= 0 if you do NOT want to filter
-                        sequences by abundance [10]
+                        the minimum abundance of sequence required. Set this to any value <= 0 if you do NOT
+                        want to filter sequences by abundance [10]
 ```
 
 Firstly, create a directory for the analysis of your sample (it is better each sample has its own directory:
