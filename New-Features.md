@@ -1,0 +1,27 @@
+# 1. Faster raw data filter
+
+Now we use the Fastp (https://github.com/OpenGene/fastp) program to raw data filter, which is much faster.
+
+Don't forget to cite the program when you use this function:
+
+- Shifu Chen, Yanqing Zhou, Yaru Chen, Jia Gu; fastp: an ultra-fast all-in-one FASTQ preprocessor, Bioinformatics, Volume 34, Issue 17, 1 September 2018, Pages i884–i890, https://doi.org/10.1093/bioinformatics/bty560
+
+# 2. Two new assemblers 
+
+Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't.
+
+Don't forget to cite them when you use them for mitogenome assembly:
+
+- Li, Dinghua, et al. "MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph." Bioinformatics 31.10 (2015): 1674-1676. https://doi.org/10.1093/bioinformatics/btv033
+
+- Nurk, Sergey, et al. "metaSPAdes: a new versatile metagenomic assembler." Genome research 27.5 (2017): 824-834. http://www.genome.org/cgi/doi/10.1101/gr.213959.116.
+
+# 3. Multi-kmers for MitoAssemble
+
+You can now set multiple kmers for the MitoAssemble program, for example, `--kmers 51 71 91`. Depending on your data, some kmers might achieve better results than others sometimes. In this case, MitoZ simply performs independent runs of MitoAssemble with different kmers.
+
+# 4. Customizing the annotation database
+
+Sometimes, MitoZ fails to annotate some protein-coding genes, mainly due to a lack of a more closely related annotation database. When this is the case, users now can easily customize the annotation database for their own samples. Please refer to https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ's-database for more details.
+
+
