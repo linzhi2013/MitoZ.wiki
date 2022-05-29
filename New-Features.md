@@ -2,6 +2,8 @@
 
 Now we use the Fastp (https://github.com/OpenGene/fastp) program to raw data filter, which is much faster.
 
+By default, MitoZ only uses a subset (5 Gb) of the input fastq data for mitogenome assembly. You can change the portion of data to be used via the `--data_size_for_mt_assembly` option, or set `--data_size_for_mt_assembly 0` to tell MitoZ to use all input fastq data for assembly.
+
 Don't forget to cite the program when you use this function:
 
 - Shifu Chen, Yanqing Zhou, Yaru Chen, Jia Gu; fastp: an ultra-fast all-in-one FASTQ preprocessor, Bioinformatics, Volume 34, Issue 17, 1 September 2018, Pages i884–i890, https://doi.org/10.1093/bioinformatics/bty560
