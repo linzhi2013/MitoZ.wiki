@@ -21,7 +21,7 @@ Meng, G., Li, Y., Yang, C., & Liu, S. (2019). MitoZ: a toolkit for
 animal mitochondrial genome assembly, annotation and visualization.
 Nucleic acids research, 47(11), e63-e63. https://doi.org/10.1093/nar/gkz173
 ```
-Additionaly, you SHOULD also CITE related software invoked by MitoZ,
+Additionally, you SHOULD also CITE related software invoked by MitoZ,
 without them, MitoZ will not make its way. 
 
 - fastp # for the `all` or `filter` subcommand (MitoZ version >= 3.0)
@@ -37,4 +37,4 @@ without them, MitoZ will not make its way.
 - bwa # for the `all` or `annotate` or `visualize` subcommand and you draw the sequencing coverage distribution track
 - samtools # for the `annotate` or `visualize` subcommand and you draw the sequencing coverage distribution track
 
-Please refer to the MitoZ paper for the reference details.
+Please refer to the MitoZ paper and related publications for the reference details.
