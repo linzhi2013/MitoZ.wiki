@@ -23,6 +23,8 @@ $ pip install ./mitoz-3.3.tar.gz # please download the newest version
 $ tar -zxvf mitoz-3.3.tar.gz
 $ cd mitoz-3.3
 $ python3 setup.py install
+$ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
+
 ```
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
