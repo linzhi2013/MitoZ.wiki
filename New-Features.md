@@ -10,9 +10,11 @@ Don't forget to cite the program when you use this function:
 
 # 2. Two new assemblers 
 
-Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't.
+Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't. 
 
 The two programs also support limiting the RAM usage via the `--memory` option, this is useful when the users' servers do not have enough memory. But remember that, if this value is too small (especially when you use a big `--thread_number`, e.g. `24`), the two programs may fail to run.
+
+To specify a specific assembler, use the `--assembler` option.
 
 Don't forget to cite them when you use them for mitogenome assembly:
 
