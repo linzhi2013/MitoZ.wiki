@@ -25,13 +25,13 @@ without them, MitoZ will not make its way.
     - Shifu Chen, Yanqing Zhou, Yaru Chen, Jia Gu; fastp: an ultra-fast all-in-one FASTQ preprocessor, Bioinformatics, Volume 34, Issue 17, 1 September 2018, Pages i884–i890, https://doi.org/10.1093/bioinformatics/bty560
 
 - **MitoAssemble (soapdenovo-trans)** # for the `all` or `assemble` subcommand
-    - 34.Xie Y., Wu G., Tang J., Luo R., Patterson J., Liu S., Huang W., He G., Gu S., Li S. et al. . SOAPdenovo-Trans: de novo transcriptome assembly with short RNA-Seq reads. Bioinformatics. 2014; 30:1660–1666.
+    - Xie Y., Wu G., Tang J., Luo R., Patterson J., Liu S., Huang W., He G., Gu S., Li S. et al. . SOAPdenovo-Trans: de novo transcriptome assembly with short RNA-Seq reads. Bioinformatics. 2014; 30:1660–1666.
 
-- **Megahit** # for the `all` or `assemble` subcommand
+- **Megahit** # for the `all` or `assemble` subcommand (MitoZ version >= 3.3)
     - Li, Dinghua, et al. "MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph." Bioinformatics 31.10 (2015): 1674-1676. https://doi.org/10.1093/bioinformatics/btv033
 
 
-- **SPAdes** # for the `all` or `assemble` subcommand
+- **SPAdes** # for the `all` or `assemble` subcommand (MitoZ version >= 3.3)
     - Nurk, Sergey, et al. "metaSPAdes: a new versatile metagenomic assembler." Genome research 27.5 (2017): 824-834. http://www.genome.org/cgi/doi/10.1101/gr.213959.116.
 
 
