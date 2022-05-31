@@ -41,5 +41,6 @@ If the region around the internal stop codons has high sequencing coverage,
    See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ's-database.
 
 **5. Can my result sequences be contaminations or NUMTs?**
+
    Blast your result sequences again NCBI NT database.
 
