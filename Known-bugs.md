@@ -94,7 +94,7 @@ $ cd /my/project/ # go to the project directory containing the assembly director
 
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 
-$ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../ ; done
+$ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../../ ; done
 # the '*' here will match your sample IDs
 
 # to list the resulting files:
