@@ -69,7 +69,7 @@ Have a look at https://github.com/linzhi2013/MitoZ/issues/146.
 
 If your samples belong to arthropods, then you should add the new protein sequences into this file:
 ```bash
-/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa
+~/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa
 ```
 
 For example, add the following sequences to this file:
