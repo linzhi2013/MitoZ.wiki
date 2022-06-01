@@ -2,6 +2,8 @@
 
 ```bash
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
+$ mamba clean -y -a # in case something unknown interferes with our installation
+$ conda clean -y -a # in case something unknown interferes with our installation
 $ mamba create -n mitozEnv -c bioconda mitoz=3.3
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 
@@ -16,13 +18,18 @@ $ mitoz-tools # some useful tools for mitochondrial genome analysis
 If the above installation method does not work for you, you can try
 ```bash
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
+$ mamba clean -y -a # in case something unknown interferes with our installation
+$ conda clean -y -a # in case something unknown interferes with our installation
 $ mamba env create -n mitozEnv  -f mitozEnv.yaml
 $ conda activate mitozEnv
+
 $ pip install ./mitoz-3.3.tar.gz # please download the newest version
 # or 
 $ tar -zxvf mitoz-3.3.tar.gz
 $ cd mitoz-3.3
 $ python3 setup.py install
+
+# finally, check
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 
 ```
@@ -67,7 +74,8 @@ The following packages are causing the inconsistency:
 Possible solutions:
 
 ```bash
-$ conda clean -a -y
+$ mamba clean -y -a # in case something unknown interferes with our installation
+$ conda clean -y -a # in case something unknown interferes with our installation
 ```
 and try again.
 
@@ -91,7 +99,7 @@ After the `mamba create -n mitozEnv -c bioconda mitoz` command, you should check
 $ source activate mitozEnv
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 
-# For me, the Perl modules "GD" and "GD::Polyline" were missing (although conda said they have been installed already when I ran 'conda install perl-gd'), I fixed them by running following three commands:
+# For me, the Perl modules "GD" and "GD::Polyline" were missing (although conda said they have been installed already when I ran 'conda install perl-gd'), I fixed them by running the following three commands:
 $ mamba install -c conda-forge pkg-config
 $ mamba install -c anaconda gcc_linux-64
 $ cpanm install GD
