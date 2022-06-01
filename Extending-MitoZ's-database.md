@@ -95,7 +95,7 @@ For example, you can use some mitogenomes on NCBI that belongs to the same genus
 1. Download the protein sequences of some more closely related species:
 <img width="1067" alt="image" src="https://user-images.githubusercontent.com/6203542/169999796-26bf9d3f-68d9-49a7-a684-be9dbff397a5.png">
 
-2. Add these new protein sequences into the annotation database file: `/home/guanliang/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa`
+2. Add these new protein sequences into the annotation database file: `~/mitoz_custom_db/profiles/MT_database/Arthropoda_CDS_protein.fa`
 <img width="924" alt="image" src="https://user-images.githubusercontent.com/6203542/170000003-8898353d-17bd-45f6-a9f2-6b903c8457b1.png">
 
 **The header line format must follow this style.** 
@@ -112,4 +112,4 @@ For example, you can use some mitogenomes on NCBI that belongs to the same genus
 Here shown is the ND1 gene only. You can do the same thing for the other PCGs. But you do NOT have to add all 13 PCGs. For example, the ATP8 gene is usually very divergent, and thus difficult to be annotated by MitoZ, in this case, you can simply add a new ATP8 protein sequence to your custom MitoZ's database.
 
 
-**Finally, if your samples belong to another clade, say Chordata, then you should edit the `/home/guanliang/mitoz_db/profiles/MT_database/Chordata_CDS_protein.fa` instead.**
+**Finally, if your samples belong to another clade, say Chordata, then you should edit the `~/mitoz_db/profiles/MT_database/Chordata_CDS_protein.fa` instead.**
