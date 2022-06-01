@@ -87,4 +87,18 @@ $ ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do c
 $ ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
 ```
 
+If you have multiple specimens within the same directory, for example, `/my/project/SampleID_1`, `/my/project/SampleID_2`, 
+
+```bash
+$ cd /my/project/ # change the project directory containing the assembly directory of each specimen
+
+$ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
+
+$ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../ ; done
+# the '*' here will match your sample IDs
+
+# to list the resulting files:
+$ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
+```
+
 
