@@ -61,3 +61,28 @@ In this case, it is dubious that the assembled mt genome is circular. In this ca
 
 During testing, when I submitted the job to SGE for running, sometimes it generated a core dump file (e.g. `core.81923`) in the annotation step, I do not know the exact reason yet. But when I locally re-ran the command, the problem resolved. Complicated Conda environments can also induce problems, e.g. I once used a `conda` installed by another person to create the `mitozEnv` environment, and I always got missing PCGs in the annotation step.
 
+# 4. No Circos images generated
+
+Do not know why sometimes even `circos --modules` shows every required Perl module is installed, MitoZ still fails to run Circos (thus no `circos.svg` and `circos.png` files), which results in something like this in the stderr output:
+```
+2022-06-01 17:18:53,822 - mitoz.utility.utility - INFO -
+cp -r /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.png /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.svg /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.depth.txt /home/gmeng/test/sing/mt_annotation/ttt.ttt.megahit.mitogenome.fa.result
+cp: der Aufruf von stat für „/home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.png“ ist nicht möglich: Datei oder Verzeichnis nicht gefunden
+cp: der Aufruf von stat für „/home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.svg“ ist nicht möglich: Datei oder Verzeichnis nicht gefunden
+
+2022-06-01 17:18:53,842 - mitoz.utility.utility - ERROR -
+Error occured when running command:
+cp -r /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.png /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.svg /home/gmeng/test/sing/mt_annotation/tmp_ttt_ttt.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.depth.txt /home/gmeng/test/sing/mt_annotation/ttt.ttt.megahit.mitogenome.fa.result
+```
+
+Solution:
+
+For each specimen, find the `mt_annotation` directory:
+```bash
+ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../ ; done
+
+# to list the resulting files:
+$ ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
+```
+
+
