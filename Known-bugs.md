@@ -79,7 +79,9 @@ Solution:
 
 For each specimen, find the `mt_annotation` directory:
 ```bash
-ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../ ; done
+$ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
+
+$ ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do cd $f ; circos ; cd ../../../ ; done
 
 # to list the resulting files:
 $ ls  mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
