@@ -179,7 +179,7 @@ Singularity> exit
 
 # 3. The Etetoolkit database
 
-If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
+If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
 
 Then execute:
 ```bash
@@ -188,9 +188,7 @@ $ cd ~
 $ rm -rf .etetoolkit/
 $ tar -zxvf etetoolkit.tar.gz
 $ ls -lhrt ~/.etetoolkit/
-total 13M
--rw-rw-r-- 1 guanliang guanliang 13M Apr 26 00:19 taxa.sqlite.traverse.pkl
--rw-r--r-- 1 guanliang guanliang 40K Apr 26 00:23 taxa.sqlite
+
 ```
 
 # 4. About the thread number
