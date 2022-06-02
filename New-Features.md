@@ -14,7 +14,8 @@ Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://g
 
 The two programs also support limiting the RAM usage via the `--memory` option, this is useful when the users' servers do not have enough memory. But remember that, if this value is too small (especially when you use a big `--thread_number`, e.g. `24`), the two programs may fail to run.
 
-To specify a specific assembler, use the `--assembler` option.
+To specify a specific assembler, use the `--assembler` option. 
+**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both '--fq1` and `--fq2`!**
 
 Don't forget to cite them when you use them for mitogenome assembly:
 
