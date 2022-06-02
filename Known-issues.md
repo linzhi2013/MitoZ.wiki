@@ -115,3 +115,10 @@ The Singularity version (MitoZ version 3.3) seems good to me, indicating the abo
 To specify a specific assembler, use the `--assembler` option.
 
 **Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+
+# 7. `can not find taxid for XXX, maybe it's a misspelling.`
+
+This can happen if:
+1. typo for the value of the `--requiring_taxa` option.
+2. Your etetoolkit database is broken. Please re-install it by checking https://github.com/linzhi2013/MitoZ/wiki/Installation#3-the-etetoolkit-database.
+
