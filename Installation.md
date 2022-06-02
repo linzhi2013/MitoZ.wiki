@@ -271,7 +271,7 @@ $ tar -zxvf etetoolkit.tgz
 ```
 **OR, you can re-install MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
-- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (I hope when you do this, Bioconda has generated a new build for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`
+- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (Assuming that when you do this, Bioconda has generated a new build for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`
 
 
 ## Upgrading the local database
