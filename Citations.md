@@ -60,4 +60,8 @@ without them, MitoZ will not make its way.
 - **SAMtools** # for the `annotate` or `visualize` subcommand and you draw the sequencing coverage distribution track
    - Li H., Handsaker B., Wysoker A., Fennell T., Ruan J., Homer N., Marth G., Abecasis G., Durbin R. The sequence alignment/map format and SAMtools. Bioinformatics. 2009; 25:2078–2079.
 
+- **ete3** # for the `all` or `assemble` or `findmitoscaf` subcommand
+   - ETE 3: Reconstruction, analysis and visualization of phylogenomic data.
+Jaime Huerta-Cepas, Francois Serra and Peer Bork.
+Mol Biol Evol 2016;[ doi: 10.1093/molbev/msw046](http://mbe.oxfordjournals.org/content/early/2016/03/21/molbev.msw046)
 Please refer to the MitoZ paper and related publications for the reference details.
