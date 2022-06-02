@@ -216,33 +216,6 @@ total 1171272
 -rw-r--r--  1 gmeng  staff   558M Jun  2 11:36 taxa.sqlite
 ```
 
-## Upgrading the local database
-
-See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
-
-```bash
-$ python3
-Python 3.9.7 (default, Sep 16 2021, 08:50:36)
-[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from ete3 import NCBITaxa
->>> ncbi = NCBITaxa()
->>> ncbi.update_taxonomy_database()
->>> exit()
-```
-
-Or you can also download the latest file from `https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz`, 
-```bash
-$ wget -c https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
-
-$ python3
-Python 3.9.7 (default, Sep 16 2021, 08:50:36)
-[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
-Type "help", "copyright", "credits" or "license" for more information.
->>> from ete3 import NCBITaxa
->>> ncbi = NCBITaxa(taxdump_file='/path/to/downloaded/taxdump.tar.gz')
->>> exit()
-```
 
 **However, if you got something like this:**
 ```bash
@@ -284,6 +257,35 @@ $ tar -zxvf etetoolkit.tgz
 **OR, you can re-install MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
 - via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (I hope when you do this, Bioconda has generated a new build for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`
+
+
+## Upgrading the local database
+
+See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
+
+```bash
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa()
+>>> ncbi.update_taxonomy_database()
+>>> exit()
+```
+
+Or you can also download the latest file from `https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz`, 
+```bash
+$ wget -c https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa(taxdump_file='/path/to/downloaded/taxdump.tar.gz')
+>>> exit()
+```
 
 # 4. About the thread number
 
