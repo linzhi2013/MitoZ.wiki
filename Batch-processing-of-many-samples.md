@@ -79,7 +79,7 @@ my $sample=(split /\./, $b)[0]; # to get the sample ID, e.g. "sampleID_1". You m
 mkdir $sample; 
 chdir $sample;
 
-`echo "mitoz annotate --fq1 $a[0] --fq2 $a[1] --outprefix $sample --thread_number 8 --clade Chordata --requiring_taxa Chordata" > mitoz.sh`;
+`echo "mitoz annotate --outprefix $sample --fastafiles $_ --thread_number 8 --clade Chordata --requiring_taxa Chordata" > mitoz.sh`;
 
 `qsub -cwd -l vf=100g -q all.q -pe smp 8 mitoz.sh` ; 
 
