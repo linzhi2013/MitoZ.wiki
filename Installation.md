@@ -182,6 +182,21 @@ Singularity> exit
 
 # 3. The Etetoolkit database
 
+After you install MitoZ, you still need to install the etetoolkit database. Firstly try:
+```bash
+$ conda activate mitozEnv
+
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa()
+>>> exit()
+```
+If the above works for you, then you are finished. Otherwise, please read the below instructions.
+
+
 If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d).
 
 Then execute:
