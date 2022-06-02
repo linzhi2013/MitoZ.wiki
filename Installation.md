@@ -179,16 +179,66 @@ Singularity> exit
 
 # 3. The Etetoolkit database
 
-If you have trouble downloading and installing the Etetoolkit database, you can download my built Etetoolkit database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
+If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
 
 Then execute:
 ```bash
-$ cp /path/to/etetoolkit.tar.gz ~
-$ cd ~
-$ rm -rf .etetoolkit/
-$ tar -zxvf etetoolkit.tar.gz
-$ ls -lhrt ~/.etetoolkit/
+$ conda activate mitozEnv
 
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa(taxdump_file='/path/to/downloaded/taxdump.tar.gz')
+Loading node names...
+2424313 names loaded.
+277227 synonyms loaded.
+Loading nodes...
+2424313 nodes loaded.
+Linking nodes...
+Tree is loaded.
+Updating database: /Users/gmeng/.etetoolkit/taxa.sqlite ...
+ 2424000 generating entries...
+Uploading to /Users/gmeng/.etetoolkit/taxa.sqlite
+
+Inserting synonyms:      275000
+Inserting taxid merges:  65000
+Inserting taxids:       2420000
+>>> exit()
+
+$ ls -lhrt ~/.etetoolkit/
+total 1171272
+-rw-r--r--  1 gmeng  staff    12M Jun  2 11:35 taxa.sqlite.traverse.pkl
+-rw-r--r--  1 gmeng  staff   558M Jun  2 11:36 taxa.sqlite
+```
+
+## Upgrading the local database
+
+See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
+
+```bash
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa()
+>>> ncbi.update_taxonomy_database()
+>>> exit()
+```
+
+Or you can also download the latest file from `https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz`, 
+```bash
+$ wget -c https://ftp.ncbi.nlm.nih.gov/pub/taxonomy/taxdump.tar.gz
+
+$ python3
+Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+[Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Type "help", "copyright", "credits" or "license" for more information.
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa(taxdump_file='/path/to/downloaded/taxdump.tar.gz')
+>>> exit()
 ```
 
 # 4. About the thread number
