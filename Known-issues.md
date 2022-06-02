@@ -57,7 +57,7 @@ C3252271       16262  >16598 337        +          CDS    ND3        NADH dehydr
 
 Here, the **ND3** cannot find its stop codon, but because this sequence is actually circular already, the stop codon of ND3 is at the 5' end of this sequence.
 
-In this case, you can simply manually change the breakpoint of the mitochondrial genome. But be careful, you should find a breakpoint where there is no gene (especially overlapping regions of different genes), for example, here `16262` is not a good position. Instead, Any positions between `14722` and `14729` can be chosen. 
+In this case, you can simply manually change the breakpoint of the mitochondrial genome. But be careful, you should find a breakpoint where there is no gene (especially overlapping regions of different genes), for example, here sites between `14772` and `14729`, or the site `16262` are not good positions. Instead, Any positions between `15410` and `16193` can be chosen. 
 
 After this, you can re-annotate the sequence using the `mitoz annotate` command, by also providing the fastq files (`--fq1` and/or `--fq2` options), MitoZ will calculate the sequencing depth of all sites along the mitogenome, which in turn provides more evidence to show if the mitogenome is really complete or not (check the abundance track on the `circos.svg` and `cirvos.png` files) --- if the sequencing depth (abundance) around the **original** breakpoint is normally high like other sites of the mitogenome, not sudden dropping or increasing a lot (which indicates repeats), then the mitogenome is complete.
 
