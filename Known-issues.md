@@ -110,4 +110,8 @@ $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
 **updates:**.  
 The Singularity version (MitoZ version 3.3) seems good to me, indicating the above problem is probably because my environmental variables on the cluster are somehow complicated (and I do not know the exact reason), if you have the same problem, please try to install `mitozEnv` into a clean environment or try the Singularity version.
 
+# 6. The option `--assembler megahit` fails
 
+To specify a specific assembler, use the `--assembler` option.
+
+**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
