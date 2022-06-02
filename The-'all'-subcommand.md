@@ -73,6 +73,8 @@ Search mitochondrial sequences arguments:
 
 
 To specify a specific assembler, use the `--assembler` option.   
+
+
 **Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
 
 Firstly, create a directory for the analysis of your sample (it is better each sample has its own directory:
