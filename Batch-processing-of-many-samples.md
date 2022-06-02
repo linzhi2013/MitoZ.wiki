@@ -51,7 +51,12 @@ qsub -cwd -l vf=100g -l h='!(node1|node2|node3)' -q all.q -pe smp 8 mitoz.sh
 
 # Batch annotation 
 
-If you want to `annotate` a lot of samples, you can provide many fasta files to the `--fastafiles` option of the `mitoz annotate` command, see https://github.com/linzhi2013/MitoZ/wiki/The-'annotate'-subcommand.
+If you want to `annotate` a lot of samples, you can provide many fasta files to the `--fastafiles` option of the `mitoz annotate` command, e.g.
+
+```bash
+--fastafiles /abspath/to/mitogenome/sampleID_1.fasta /abspath/to/mitogenome/sampleID_2.fasta
+```
+see https://github.com/linzhi2013/MitoZ/wiki/The-'annotate'-subcommand.
 
 Or you can do similar things as the above:
 
