@@ -56,6 +56,9 @@ drwxrwxr-x 2 guanliang 4.0K May 24 16:06 rRNA_CM
 drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 ```
+## The etetoolkit database
+
+See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
 
 ## Problems
 ### mamba installation
@@ -179,7 +182,7 @@ Singularity> exit
 
 # 3. The Etetoolkit database
 
-If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) .
+If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d).
 
 Then execute:
 ```bash
@@ -239,6 +242,44 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> from ete3 import NCBITaxa
 >>> ncbi = NCBITaxa(taxdump_file='/path/to/downloaded/taxdump.tar.gz')
 >>> exit()
+```
+
+**However, if you got something like this:**
+```bash
+>>> from ete3 import NCBITaxa
+>>> ncbi = NCBITaxa(taxdump_file='taxdump.tar.gz')
+Loading node names...
+2424313 names loaded.
+277265 synonyms loaded.
+Loading nodes...
+2424313 nodes loaded.
+Linking nodes...
+Tree is loaded.
+Updating database: /home/guanliang/.etetoolkit/taxa.sqlite ...
+ 2424000 generating entries...
+Uploading to /home/guanliang/.etetoolkit/taxa.sqlite
+
+Inserting synonyms:      75000 Traceback (most recent call last):
+  File "<stdin>", line 1, in <module>
+  File "/app/anaconda/lib/python3.9/site-packages/ete3/ncbi_taxonomy/ncbiquery.py", line 106, in __init__
+    self.update_taxonomy_database(taxdump_file)
+  File "/app/anaconda/lib/python3.9/site-packages/ete3/ncbi_taxonomy/ncbiquery.py", line 131, in update_taxonomy_database
+    update_db(self.dbfile, taxdump_file)
+  File "/app/anaconda/lib/python3.9/site-packages/ete3/ncbi_taxonomy/ncbiquery.py", line 760, in update_db
+    upload_data(dbfile)
+  File "/app/anaconda/lib/python3.9/site-packages/ete3/ncbi_taxonomy/ncbiquery.py", line 802, in upload_data
+    db.execute("INSERT INTO synonym (taxid, spname) VALUES (?, ?);", (taxid, spname))
+sqlite3.IntegrityError: UNIQUE constraint failed: synonym.spname, synonym.taxid
+```
+
+There are some bugs in the ETE 3.1.1 package, you got this problem because you installed MitoZ via `conda` or `mamba` commands, and unfortunately, at the early builds on BioConda, I wrongly specified `ete3=3.1.1`, I should use `ete3>=3.1.2` instead. 
+
+In this case, you can download my pre-build version of the etetoolkit (filename: `etetoolkit.tgz`) from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
+```bash
+$ mv /path/to/etetoolkit.tgz ~
+$ cd ~
+$ rm -rf ~/.etetoolkit
+$ tar -zxvf etetoolkit.tgz
 ```
 
 # 4. About the thread number
