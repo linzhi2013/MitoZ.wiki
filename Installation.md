@@ -274,13 +274,16 @@ sqlite3.IntegrityError: UNIQUE constraint failed: synonym.spname, synonym.taxid
 
 There are some bugs in the ETE 3.1.1 package, you got this problem because you installed MitoZ via `conda` or `mamba` commands, and unfortunately, at the early builds on BioConda, I wrongly specified `ete3=3.1.1`, I should use `ete3>=3.1.2` instead. 
 
-In this case, you can download my pre-build version of the etetoolkit (filename: `etetoolkit.tgz`) from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
+In this case, you can download my **pre-build version of the etetoolkit database** (filename: `etetoolkit.tgz`) from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
 ```bash
 $ mv /path/to/etetoolkit.tgz ~
 $ cd ~
 $ rm -rf ~/.etetoolkit
 $ tar -zxvf etetoolkit.tgz
 ```
+**OR, you can re-install MitoZ** 
+- via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
+- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (I hope when you do this, Bioconda has generated a new build for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`
 
 # 4. About the thread number
 
