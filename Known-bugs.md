@@ -104,6 +104,10 @@ $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do
 
 # to list the resulting files:
 $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
+
 ```
+
+**updates:**.  
+The Singularity version (MitoZ version 3.3) seems good to me, indicating the above problem is probably because my environmental variables on the cluster are somehow complicated (and I do not know the exact reason), if you have the same problem, please try to install `mitozEnv` into a clean environment or try the Singularity version.
 
 
