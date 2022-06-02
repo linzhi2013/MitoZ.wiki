@@ -71,6 +71,10 @@ Search mitochondrial sequences arguments:
 ```
 **Now MitoZ uses three _de novo_ assemblers, MitoAssemble, Megahit, and SPAdes. The users are encouraged to test different assemblers when one of the assemblers fails to deliver a good mitogenome. If your server does not have enough memory, you can try to set the `--memory` option and use Megahit or SPAdes for assembly.** For example, `--memory 50` means limiting the assembler to use a maximum of 50 GB RAM.
 
+
+To specify a specific assembler, use the `--assembler` option.   
+**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+
 Firstly, create a directory for the analysis of your sample (it is better each sample has its own directory:
 
 ```bash
