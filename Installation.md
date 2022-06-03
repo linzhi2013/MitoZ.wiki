@@ -271,7 +271,7 @@ $ tar -zxvf etetoolkit.tgz
 ```
 **OR, you can re-install MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
-- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (Assuming that when you do this, Bioconda has generated a new build for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`
+- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (Bioconda has generated a new build (https://github.com/bioconda/bioconda-recipes/pull/35186) for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`)
 - get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database.
 
 
