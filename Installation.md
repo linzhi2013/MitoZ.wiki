@@ -58,7 +58,7 @@ drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 ```
 ## The etetoolkit database
 
-See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
+After the installation of MitoZ, you can also manually install the etetoolkit database, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
 
 ## Problems
 ### mamba installation
