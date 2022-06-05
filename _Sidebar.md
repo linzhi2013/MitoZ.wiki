@@ -1,7 +1,8 @@
+About:
 * [[Home]]
 * [[New Features]]
-* [[Installation]]
 * [[Citations]]
+
 
 Commands:
 * [[The 'all' subcommand]]
@@ -9,10 +10,9 @@ Commands:
 * [[The 'assemble' subcommand]]
 * [[The 'findmitoscaf' subcommand]]
 * [[The 'visualize' subcommand]]
-* [[]]
-
 
 Usages:
+* [[Installation]]
 * [[Extending MitoZ's database]]
 * [[Batch processing of many samples]]
 * [[Known issues]]
