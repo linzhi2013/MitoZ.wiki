@@ -17,6 +17,7 @@ Usages:
 * [[Batch processing of many samples]]
 * [[Known issues]]
 * [[FAQ]]
+* [[Some important intermediate files]]
 
 MitoZ-tools:
 * [[The 'mitoz tools' command]]
