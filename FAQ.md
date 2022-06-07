@@ -53,3 +53,12 @@ However, some of my runs also show that MitoZ is able to assemble mitogenomes fr
 I haven't officially tested MitoZ on transcriptome data yet, also we did try it for some specimens already:
 
 - Song, Hojun, et al. "Phylogenomic analysis sheds light on the evolutionary pathways towards acoustic communication in Orthoptera." Nature communications 11.1 (2020): 1-16. https://doi.org/10.1038/s41467-020-18739-4
+
+# Can I apply MitoZ to metagenomic (multiple species) dataset?
+
+MitoZ performs best when the WGS data consisting a single species. However, MitoZ has the ability to output any scaffolds with five or more protein-coding genes (PCGs), and in theory, all three *de novo* assemblers (Megahit, SPAdes, mitoAssemble) should work for datasets with multiple species. For example, we used SOAPdenovo-Trans (mitoAssemble was modified from SOAPdenovo-Trans) to assemble mitogenomes from a single dataset containing 49 species (other assemblers were used as well):
+
+- Tang, Min, et al. "Multiplex sequencing of pooled mitochondrial genomes—a crucial step toward biodiversity analysis using mito-metagenomics." Nucleic acids research 42.22 (2014): e166-e166. https://doi.org/10.1093/nar/gku917 
+
+So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` each sequence separately, they might correspond to different species.
+
