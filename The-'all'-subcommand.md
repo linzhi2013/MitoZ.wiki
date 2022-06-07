@@ -75,7 +75,11 @@ Search mitochondrial sequences arguments:
 To specify a specific assembler, use the `--assembler` option.   
 
 
-**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+**Warning**: 
+- **`--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+
+- **Use `--data_size_for_mt_assembly 0` if you want to use ALL your fastq data for mitogenome assembly (no matter which assembler you are going to use)!!**
+
 
 Firstly, create a directory for the analysis of your sample (it is better each sample has its own directory:
 
