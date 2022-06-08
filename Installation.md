@@ -117,6 +117,9 @@ $ cpanm install GD
 You can download a pre-built Singularity image from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**) or https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**).
 
+After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
+
+
 Within the Singularity image, 
 MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
 
@@ -327,4 +330,17 @@ Using 8 to 16 threads is good enough, for example `--thread_number 8`, or `--thr
 
 
 
+# 5. Running the test dataset
 
+Before applying MitoZ to your own samples, it is important to run MitoZ on the test dataset.
+
+```bash
+$ mkdir ~/test
+$ cd ~/test
+
+$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.1.fq.gz 
+$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.2.fq.gz
+
+$ conda activate mitozEnv
+$ mitoz all --fq1 test.1.fq.gz  --fq2 test.2.fq.gz --outprefix ttt --clade Arthropoda --data_size_for_mt_assembly 0 --assembler megahit --requiring_taxa Arthropoda
+```
