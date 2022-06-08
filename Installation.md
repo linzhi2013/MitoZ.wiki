@@ -36,6 +36,8 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
 
+**Next step, go to** https://github.com/linzhi2013/MitoZ/wiki/Installation#the-etetoolkit-database
+
 ### Location of the installation
 
 If you want to find the path where MitoZ is installed, execute:
