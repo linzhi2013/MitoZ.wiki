@@ -60,6 +60,8 @@ drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 
 After the installation of MitoZ, you can also manually install the etetoolkit database, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
 
+**Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated, or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.**
+
 ## Problems
 ### mamba installation
 ```bash
