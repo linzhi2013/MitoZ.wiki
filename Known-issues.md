@@ -105,6 +105,10 @@ $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/ -d | while read f ; do
 # to list the resulting files:
 $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{svg,png}
 
+# to copy the SVG/PNG files to the resulting directories
+# Warning: The below command assumes there is NO '_' in your sample ID
+$ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{png,svg} | perl -a -F'/' -ne 'chomp;  $F[2]=~s/tmp\_//; $F[2]=~s/\_mitoscaf\.fa//; my $sample=(split(/\_/,$F[2]))[0]; $F[2]=~s/$sample\_$sample\.//; my $result_dir="$sample/$sample.result/$sample.$sample.$F[2].result"; `$_ $result_dir`; '
+
 ```
 
 **updates:**.  
