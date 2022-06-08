@@ -36,7 +36,10 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel. Thus, in this case, you may want to use the second method for installation.**
 
-**Next step, go to** https://github.com/linzhi2013/MitoZ/wiki/Installation#the-etetoolkit-database
+After the installation of MitoZ, you still need to install the **etetoolkit database**, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
+
+**Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated, or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.**
+
 
 ### Location of the installation
 
@@ -58,11 +61,6 @@ drwxrwxr-x 2 guanliang 4.0K May 24 16:06 rRNA_CM
 drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 ```
-## The etetoolkit database
-
-After the installation of MitoZ, you can also manually install the etetoolkit database, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
-
-**Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated, or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.**
 
 ## Problems
 ### mamba installation
