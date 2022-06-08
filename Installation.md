@@ -196,6 +196,22 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> ncbi = NCBITaxa()
 >>> exit()
 ```
+
+If you are using the Singularity image, you need to shell into the container first:
+
+```bash
+$ singularity shell /path/to/MitoZ_v3.2.sif
+Singularity> python3
+Singularity> Python 3.9.7 (default, Sep 16 2021, 08:50:36)
+Singularity> [Clang 10.0.0 ] :: Anaconda, Inc. on darwin
+Singularity> Type "help", "copyright", "credits" or "license" for more information.
+Singularity> >>> from ete3 import NCBITaxa
+Singularity> >>> ncbi = NCBITaxa()
+Singularity> >>> exit()
+
+Singularity> exit
+```
+
 If the above works for you, then you are finished. Otherwise, please read the below instructions.
 
 
