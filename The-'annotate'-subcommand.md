@@ -30,4 +30,4 @@ optional arguments:
 **Note:**
 - The `--fastafiles` option allows you to provide multiple fasta files (i.e., multiple samples, one fasta file containing ONE mitogenome). This is convenient if you want to annotate many mitogenomes with MitoZ.
 
-- The length of sequence id should be <= 13 characters, and each sequence should have 'topology=linear' or 'topology=circular' at the header line, otherwise, it is assumed to be 'topology=linear'. For example, '>Contig1 topology=linear' 
+- The **length of sequence id** should be <= 13 characters, and each sequence should have '**topology=linear**' or '**topology=circular**' at the header line, otherwise, it is **assumed** to be '**topology=linear**'. For example, '>Contig1 topology=linear' 
