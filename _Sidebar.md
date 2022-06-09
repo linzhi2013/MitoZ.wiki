@@ -9,6 +9,7 @@ Commands:
 * [[The 'filter' subcommand]]
 * [[The 'assemble' subcommand]]
 * [[The 'findmitoscaf' subcommand]]
+* [[The 'annotate' subcommand]]
 * [[The 'visualize' subcommand]]
 
 Usages:
