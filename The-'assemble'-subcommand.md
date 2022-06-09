@@ -1,3 +1,5 @@
+You can use this subcommand to assemble mitogenomes from your fastq files.
+
 ```bash
 $ mitoz assemble -h
 usage: mitoz assemble [-h] [--workdir <STR>] --outprefix <STR> [--thread_number <INT>] --fq1 <file>
