@@ -17,7 +17,7 @@ Next, install MitoZ:
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba create -n mitozEnv -c bioconda mitoz=3.3
+$ mamba create -n mitozEnv -c bioconda mitoz=3.4
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
@@ -33,13 +33,13 @@ If the above installation method does not work for you, you can try
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba env create -n mitozEnv  -f https://github.com/linzhi2013/MitoZ/releases/download/3.3/mitozEnv.yml
+$ mamba env create -n mitozEnv  -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yaml
 $ conda activate mitozEnv
 
-$ pip install ./mitoz-3.3.tar.gz # please download the newest version
+$ pip install ./mitoz-3.4.tar.gz # please download the newest version
 # or 
-$ tar -zxvf mitoz-3.3.tar.gz
-$ cd mitoz-3.3
+$ tar -zxvf mitoz-3.4.tar.gz
+$ cd mitoz-3.4
 $ python3 setup.py install
 
 # finally, check
@@ -296,7 +296,7 @@ Inserting synonyms:      75000 Traceback (most recent call last):
 sqlite3.IntegrityError: UNIQUE constraint failed: synonym.spname, synonym.taxid
 ```
 
-There are some bugs in the ETE 3.1.1 package, you got this problem because you installed MitoZ via `conda` or `mamba` commands, and unfortunately, at the early builds on BioConda, I wrongly specified `ete3=3.1.1`, I should use `ete3>=3.1.2` instead. 
+There are some bugs in the ETE 3.1.1 package, you got this problem because you installed MitoZ (**<= 3.3**) via `conda` or `mamba` commands, and unfortunately, at the early builds on BioConda, I wrongly specified `ete3=3.1.1`, I should use `ete3>=3.1.2` instead. 
 
 In this case, you can download my **pre-build version of the etetoolkit database** (filename: `etetoolkit.tgz`) from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
 ```bash
@@ -305,9 +305,9 @@ $ cd ~
 $ rm -rf ~/.etetoolkit
 $ tar -zxvf etetoolkit.tgz
 ```
-**OR, you can re-install MitoZ** 
+**OR, you can upgrade MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
-- via the `mamba create -n mitozEnv -c bioconda mitoz=3.3` command (see the beginning) (Bioconda has generated a new build (https://github.com/bioconda/bioconda-recipes/pull/35186 ; https://anaconda.org/bioconda/mitoz/files) for MitoZ instead of these `Versions: 3.3-0,  3.2-0,  3.1-0,  3.0-0`)
+- via the `mamba create -n mitozEnv -c bioconda mitoz=3.4` command (see the beginning) 
 - get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database.
 
 
