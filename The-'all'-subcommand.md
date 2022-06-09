@@ -1,3 +1,5 @@
+You can provide this subcommand with single-end or paired-end fastq data, MitoZ will try to give you annotated mitogenomes directly.
+
 ```bash
 $ mitoz all -h
 usage: mitoz all [-h] [--outprefix <str>] [--thread_number <int>] [--workdir <directory>]
