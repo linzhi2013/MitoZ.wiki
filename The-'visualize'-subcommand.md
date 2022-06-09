@@ -1,3 +1,5 @@
+You can use this subcommand to visualize a GenBank format file.
+
 ```bash
 $ mitoz visualize -h
 usage: mitoz visualize [-h] [--circos <str>] --gb <file> [--gc {yes,no}]
