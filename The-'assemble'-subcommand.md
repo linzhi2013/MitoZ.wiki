@@ -1,4 +1,4 @@
-You can use this subcommand to assemble mitogenomes (not-annotated!) from your fastq files.
+You can use this subcommand to assemble mitogenomes (not-yet-annotated!) from your fastq files.
 
 ```bash
 $ mitoz assemble -h
