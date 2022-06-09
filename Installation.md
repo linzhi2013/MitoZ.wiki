@@ -230,6 +230,19 @@ Singularity> >>> exit()
 Singularity> exit
 ```
 
+**Now verify the database:**
+```bash
+$ conda activate mitozEnv
+# or shell into the singularity container:
+# $ singularity shell /path/to/MitoZ_v3.2.sif
+
+$ python3
+>>> from ete3 import NCBITaxa
+>>> a = NCBITaxa()
+>>> a.get_name_translator(["Arthropoda"])
+{'Arthropoda': [6656]}
+```
+
 If the above works for you, then you are finished. Otherwise, please read the below instructions.
 
 
