@@ -1,5 +1,18 @@
 # 1. Conda
 
+Firstly, install Miniconda (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) :
+
+```bash
+$ curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
+$ sh Miniconda3-latest-Linux-x86_64.sh
+# setup channels
+$ conda config --add channels defaults
+$ conda config --add channels bioconda
+$ conda config --add channels conda-forge
+```
+
+Next, install MitoZ:
+
 ```bash
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
@@ -91,6 +104,8 @@ $ conda create -n mambaEnv -c conda-forge mamba
 # and then use the `mamba` command within this env:
 $ conda activate mambaEnv
 ```
+
+**Finally, you can try to install a new Miniconda** (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) **at a totally different place**.
 
 Please use Google to find the solution that works for you. 
 
