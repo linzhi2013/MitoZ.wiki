@@ -5,7 +5,7 @@ Welcome to the MitoZ wiki!
 $ mitoz
 usage: mitoz [-h] [--version] [--debug] {filter,assemble,findmitoscaf,annotate,visualize,all} ...
 
-MitoZ 3.3
+MitoZ 3.4
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
 REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
