@@ -1,4 +1,4 @@
-You can provide this subcommand with single-end or paired-end fastq data, MitoZ will try to give you annotated mitogenomes directly.
+You can provide this subcommand with single-end or paired-end fastq data (raw data or clean data), MitoZ will try to give you annotated mitogenomes directly.
 
 ```bash
 $ mitoz all -h
