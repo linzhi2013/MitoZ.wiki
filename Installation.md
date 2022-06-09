@@ -20,7 +20,7 @@ If the above installation method does not work for you, you can try
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba env create -n mitozEnv  -f mitozEnv.yaml
+$ mamba env create -n mitozEnv  -f https://github.com/linzhi2013/MitoZ/releases/download/3.3/mitozEnv.yml
 $ conda activate mitozEnv
 
 $ pip install ./mitoz-3.3.tar.gz # please download the newest version
