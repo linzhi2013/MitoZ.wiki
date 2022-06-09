@@ -1,3 +1,5 @@
+You can use this subcommand to filter your raw fastq data, and subsample part of the resulting clean data (via the `--data_size_for_mt_assembly` option).
+
 ```bash
 $ mitoz filter  -h
 usage: mitoz filter [-h] --fq1 <file> [--fq2 <file>] [--phred64]
