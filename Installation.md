@@ -51,7 +51,7 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
 
-**Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated, or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.**
+**Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
 
 
 ### Location of the installation
