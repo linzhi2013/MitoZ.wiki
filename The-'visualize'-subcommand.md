@@ -1,4 +1,4 @@
-You can use this subcommand to visualize a GenBank format file.
+You can use this subcommand to visualize a GenBank format file. Read the help below to learn about the meanings for each track.
 
 ```bash
 $ mitoz visualize -h
