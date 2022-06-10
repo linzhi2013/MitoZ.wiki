@@ -61,4 +61,4 @@ The sequence header lines of your input fasta files should have abundance inform
 
 For example, if your sequence header lines look like `>Congtig1 coverage:38.2`, you can set `--abundance_pattern 'coverage\:([0-9]+\.*[0-9]*)'. `
 
-However, if your sequence header lines do not have the abundance information, you then have to set the `--fq1` and `--fq2` options.
+However, if your sequence header lines do not have the abundance information, you can then set the `--fq1` and `--fq2` options if you want to filter the sequences by abundance (you don't have to though).
