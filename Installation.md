@@ -199,6 +199,7 @@ Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
 
+See https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 # 3. The Etetoolkit database
 
