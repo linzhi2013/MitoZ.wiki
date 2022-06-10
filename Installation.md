@@ -74,6 +74,7 @@ drwxrwxr-x 2 guanliang 4.0K May 24 16:06 rRNA_CM
 drwxrwxr-x 2 guanliang 4.0K May 24 16:06 __pycache__
 drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 ```
+See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 ## Problems
 ### mamba installation
