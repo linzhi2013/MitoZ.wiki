@@ -60,3 +60,5 @@ optional arguments:
 The sequence header lines of your input fasta files should have abundance information, for example, `>Congtig1 abun=38.2`. If your fasta file has abundance information, but does not match the regular expression `abun\=([0-9]+\.*[0-9]*)`, then you can modify the value of `--abundance_pattern `, to make MitoZ extract the abundance information from your sequence header line.
 
 For example, if your sequence header lines look like `>Congtig1 coverage:38.2`, you can set `--abundance_pattern 'coverage\:([0-9]+\.*[0-9]*)'. `
+
+However, if your sequence header lines do not have the abundance information, you then have to set the `--fq1` and `--fq2` options.
