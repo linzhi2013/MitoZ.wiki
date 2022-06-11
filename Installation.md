@@ -17,7 +17,7 @@ Next, install MitoZ:
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba create -n mitozEnv -c bioconda mitoz=3.4
+$ mamba create -n mitozEnv -c bioconda mitoz=3.4=pypl5321hdfd78af_1 # specify the new build version
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
@@ -322,7 +322,7 @@ $ tar -zxvf etetoolkit.tgz
 ```
 **OR, you can upgrade MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
-- via the `mamba create -n mitozEnv -c bioconda mitoz=3.4` command (see the beginning) 
+- via the `mamba create -n mitozEnv -c bioconda mitoz=3.4=pypl5321hdfd78af_1` command (see the beginning) 
 - get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database.
 
 
