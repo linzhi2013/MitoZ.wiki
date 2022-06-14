@@ -53,6 +53,7 @@ After the installation of MitoZ, you still need to install the **etetoolkit (NCB
 
 **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
 
+It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See https://github.com/linzhi2013/MitoZ/wiki/Installation#5-running-the-test-dataset.
 
 ### Location of the installation
 
@@ -245,7 +246,7 @@ $ python3
 {'Arthropoda': [6656]}
 ```
 
-If the above works for you, then you are finished. Otherwise, please read the below instructions.
+If the above works for you, then you are finished and can go to https://github.com/linzhi2013/MitoZ/wiki/Installation#5-running-the-test-dataset. Otherwise, please read the below instructions.
 
 
 If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d).
