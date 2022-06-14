@@ -17,7 +17,7 @@ Next, install MitoZ:
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba create -n mitozEnv -c bioconda mitoz=3.4 # specify the new build version
+$ mamba create -n mitozEnv -c bioconda mitoz=3.4 # It's recommended to specify the version you want to install!
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
