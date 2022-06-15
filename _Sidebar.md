@@ -19,6 +19,7 @@ Usages:
 * [[Known issues]]
 * [[FAQ]]
 * [[Some important intermediate files]]
+* [[Upload to GenBank]]
 
 MitoZ-tools:
 * [[The 'mitoz tools' command]]
