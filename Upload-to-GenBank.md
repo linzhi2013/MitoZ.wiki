@@ -33,7 +33,7 @@ $ less sampleID_sampleID.mitoAssemble.K51.mitogenome.fa_mitoscaf.fa.gbf.fasta
 TTTTTTTTCCTTTGTTAATGTAGCTTATAGAAAGCAAAGCACTGAAA
 ```
 
-However, `*_mitoscaf.fa.tbl` and  `*_mitoscaf.fa.gbf.fasta` files  must have the same sequence IDs, so we need to modify the sequence ID line of the `*_mitoscaf.fa.gbf.fasta` file a bit, changing it to:
+However, `*_mitoscaf.fa.tbl` and  `*_mitoscaf.fa.gbf.fasta` files  must have the same sequence IDs, so we need to modify the sequence ID line of the `*_mitoscaf.fa.gbf.fasta` file a bit (via the `vim` command or any plain text editor, e.g. Notepad++ or Sublime text), changing it to:
 
 ```bash
 $ less sampleID_sampleID.mitoAssemble.K51.mitogenome.fa_mitoscaf.fa.gbf.fasta
