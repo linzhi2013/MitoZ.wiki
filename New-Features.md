@@ -14,7 +14,7 @@ Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://g
 
 - **With the two new *de novo* assemblers and the multi-kmer mode for MitoAssemble (see below), it is also more possible to achieve better mitogenome assembly results from UCE/target-enrichment/hybrid-enrichment/transcriptome/etc data** (https://github.com/linzhi2013/MitoZ/wiki/FAQ#can-i-use-mitoz-for-mitogenome-assembly-based-on-ucetarget-enrichmenttranscriptome-data)
 
-- See also https://github.com/linzhi2013/MitoZ/wiki/FAQ#can-i-apply-mitoz-to-metagenomic-multiple-species-dataset
+- **Multiple-species pooling dataset**? See https://github.com/linzhi2013/MitoZ/wiki/FAQ#can-i-apply-mitoz-to-metagenomic-multiple-species-dataset
 
 The two programs also support limiting the RAM usage via the `--memory` option, this is useful when the users' servers do not have enough memory. But remember that, if this value is too small (especially when you use a big `--thread_number`, e.g. `24`), the two programs may fail to run.
 
