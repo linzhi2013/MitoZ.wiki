@@ -35,6 +35,6 @@ You can now set multiple kmers for the MitoAssemble program, for example, `--kme
 
 # 4. Customizing the annotation database
 
-Sometimes, MitoZ fails to annotate some protein-coding genes, mainly due to a lack of a more closely related annotation database. When this is the case, users now can easily customize the annotation database for their own samples. Please refer to https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ's-database for more details.
+Sometimes, MitoZ fails to annotate some protein-coding genes (e.g. ATP8 is very divergent for some clades), mainly due to a lack of a more closely related annotation database. When this is the case, users now can easily customize the annotation database for their own samples. Please refer to https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ's-database for more details.
 
 
