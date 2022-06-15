@@ -36,7 +36,8 @@ $ conda clean -y -a # in case something unknown interferes with our installation
 $ mamba env create -n mitozEnv  -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yaml
 $ conda activate mitozEnv
 
-$ pip install ./mitoz-3.4.tar.gz # please download the newest version
+# please download the newest version of MitoZ source code from https://github.com/linzhi2013/MitoZ/releases/
+$ pip install ./mitoz-3.4.tar.gz 
 # or 
 $ tar -zxvf mitoz-3.4.tar.gz
 $ cd mitoz-3.4
