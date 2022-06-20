@@ -20,7 +20,7 @@ $ conda clean -y -a # in case something unknown interferes with our installation
 
 # It is a good idea to install MitoZ into an independent environment, i.e. 'mitozEnv' here!
 $ mamba create -n mitozEnv -c bioconda mitoz=3.4 # It's recommended to specify the version you want to install!
-# Note: You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4'. 
+# Note: You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4', so you can do 'mamba create -n mitoz3.4 -c bioconda mitoz=3.4'
 
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 # If your MitoZ environment name is 'mitoz3.4', then you should do 'source activate mitoz3.4'!
