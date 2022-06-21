@@ -366,6 +366,10 @@ Type "help", "copyright", "credits" or "license" for more information.
 
 Using 8 to 16 threads is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM for the assembly step.
 
+## How to check how much RAM MitoZ uses?
+
+You can use the `top` or `htop` (recommended; https://anaconda.org/conda-forge/htop) to check how many resources MitoZ uses if you are running MitoZ on your server; or you can use the `qstat` command if you are using an SGE cluster.
+
 
 
 # 5. Running the test dataset
