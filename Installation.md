@@ -85,6 +85,9 @@ drwxrwxr-x 2 guanliang 4.0K May 24 17:36 MT_database
 See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 ## Problems
+
+**Make sure that you are the owner of the `conda`/`mamba` commands**, it happened to me that when I used another user's `conda` command I got a lot of trouble. In this case, you can follow the very beginning instruction of this page and install your own Miniconda/Anaconda.
+
 ### mamba installation
 ```bash
 $ conda install mamba -n base -c conda-forge
