@@ -52,6 +52,12 @@ $ python3 setup.py install
 # finally, check
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 
+# A user proposed this solution: https://github.com/linzhi2013/MitoZ/issues/152 for the missing GD module problem
+# You can test this solution and see if it works, and then
+# leave some comments at https://github.com/linzhi2013/MitoZ/issues/152
+# so the other users and I can know if this is a universal solution.
+# Thanks a lot for helping to improve the software!
+
 ```
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
