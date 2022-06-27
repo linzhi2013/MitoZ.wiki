@@ -83,7 +83,7 @@ To specify a specific assembler, use the `--assembler` option.
 - **Use `--data_size_for_mt_assembly 0` if you want to use ALL your fastq data for mitogenome assembly (no matter which assembler you are going to use)!!**
 
 
-Firstly, create a directory for the analysis of your sample (it is better each sample has its own directory:
+Firstly, create a directory for the analysis of your sample (it is better if each sample has its own directory):
 
 ```bash
 mkdir -p /home/gmeng/work/sampleID   # change this path to your own working path
@@ -101,13 +101,15 @@ out=YourSampleID
 mitoz all \
 --outprefix $out \
 --clade Chordata \
+--requiring_taxa Chordata \
 --genetic_code 2 \
 --fq1 $fq1 \
 --fq2 $fq2 \
+--assembler mitoassemble \
 --fastq_read_length 151 \
 --kmers 91 71 51
 ```
-Please change the `--fastq_read_length 151` and `--clade Chordata` and `--genetic_code 2` according to your fastq files and samples. You can also try any other different kmer sizes (odd numbers), say `65`, or using more different kmers, say `--kmers 91 65 71 51`
+Please change the `--fastq_read_length 151` and `--clade Chordata` and `--requiring_taxa` and `--genetic_code 2` according to your fastq files and samples. You can also try any other different kmer sizes (odd numbers), say `65`, or using more different kmers, say `--kmers 91 65 71 51`
 
 The above will run mitochondrial genome assembly using kmer 91, 71, and 51 separately using the mitoAssemble assembler and 8 threads by default.
 
@@ -123,9 +125,11 @@ out=YourSampleID
 mitoz all \
 --outprefix $out \
 --clade Chordata \
+--requiring_taxa Chordata \
 --genetic_code 2 \
 --fq1 $fq1 \
 --fq2 $fq2 \
+--assembler mitoassemble \
 --fastq_read_length 151 \
 --kmers 91 71 51 \
 --skip_filter
@@ -137,5 +141,23 @@ You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and 
 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
 
+Another example:
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+
+```
 
 
