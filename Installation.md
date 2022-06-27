@@ -55,11 +55,6 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 ```
 
-- News: A user proposed this solution: https://github.com/linzhi2013/MitoZ/issues/152 for the missing GD module problem.
-You can test this solution and see if it works, and then leave some comments at https://github.com/linzhi2013/MitoZ/issues/152, so the other users and I can know if this is a universal solution. Thanks a lot for helping to improve the software!
-
-- Another user reported that after she installed a new Conda, the problem got solved without changing the Perl version (i.e. using 5.26).
-
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
 
 After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database
@@ -145,6 +140,12 @@ $ cpanm install GD
 # You can use the ”cpanm“ command to install other missing Perl modules if necessary. 
 ```
 
+- A user proposed this solution: https://github.com/linzhi2013/MitoZ/issues/152 for the missing GD module problem.
+You can test this solution and see if it works, and then leave some comments at https://github.com/linzhi2013/MitoZ/issues/152, so the other users and I can know if this is a universal solution. Thanks a lot for helping to improve the software!
+
+- Another user reported that after she installed a new Conda, the problem got solved without changing the Perl version (i.e. using 5.26).
+
+
 
 # 2. Singularity
 
@@ -210,6 +211,8 @@ $ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.2.sif
 
 ## Copy MitoZ's database out of the Singularity container
 
+Do this only if you want to **customize your PCG annotation database**, see https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database for more details.
+
 ```bash
 $ mkidr ~/mitoz_custom_db/
 $ singularity shell /path/to/MitoZ_v3.2.sif
@@ -218,7 +221,6 @@ Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
 
-See https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 # 3. The Etetoolkit database
 
