@@ -210,6 +210,7 @@ mitoz all \
 
     - SE data does not work with the `--assembler megahit ` option.
 
+Use mitoassemble for assembly:
 ```bash
 source activate mitozEnv
 
