@@ -164,7 +164,7 @@ mitoz all \
 
 ```
 
-Or if you want to skip raw data filter step (assuming your data is already clean data):
+Or if you want to skip the raw data filter step (assuming your data is already clean data):
 ```bash
 source activate mitozEnv
 
@@ -184,7 +184,7 @@ mitoz all \
 
 ```
 
-Or if you want to limit the resource the software going to use:
+Or if you want to limit the resource the software going to use (works with `--assembler megahit` and `--assembler spades` only):
 ```bash
 source activate mitozEnv
 
@@ -204,7 +204,9 @@ mitoz all \
 
 ```
 
-2. Use single-end fastq data and megahit for assembly
+2. Use single-end (SE) fastq data and  spades  for assembly
+
+    - SE data does not work with the `--assembler megahit ` option.
 
 ```bash
 source activate mitozEnv
@@ -218,8 +220,24 @@ mitoz all \
 --requiring_taxa Chordata \
 --genetic_code 2 \
 --fq1 $fq1 \
---assembler megahit \
-
+--assembler mitoassemble \
+--fastq_read_length 151 \
+--kmers 91 71 51
 ```
 
+Or use spades for assembly:
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--assembler spades \
+```
 
