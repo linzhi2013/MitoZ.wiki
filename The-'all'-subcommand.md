@@ -162,7 +162,7 @@ mitoz all \
 --genetic_code 2 \
 --fq1 $fq1 \
 --fq2 $fq2 \
---assembler megahit \
+--assembler megahit
 
 ```
 
@@ -240,6 +240,6 @@ mitoz all \
 --requiring_taxa Chordata \
 --genetic_code 2 \
 --fq1 $fq1 \
---assembler spades \
+--assembler spades
 ```
 
