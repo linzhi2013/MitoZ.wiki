@@ -66,3 +66,15 @@ Search mitochondrial sequences arguments:
   --clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}
                         which clade does your species belong to? [Arthropoda]
 ```
+
+Single-end (SE）data: set `--fq1` only.
+
+Paired-end (PE) data: set both `--fq1` and `--fq2`.
+
+
+Example:
+```bash
+mitoz assemble --fq1 test.1.fq.gz --fq2 test.2.fq.gz --assembler megahit  --requiring_taxa Arthropoda --genetic_code 5 --clade Arthropoda
+```
+
+
