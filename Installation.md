@@ -89,7 +89,7 @@ See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 **Make sure that you are the owner of the `conda`/`mamba` commands**, it happened to me that when I used another user's `conda` command I got a lot of trouble. In this case, you can follow the very beginning instruction of this page and install your own Miniconda/Anaconda.
 
-### mamba installation
+### 1. mamba installation
 ```bash
 $ conda install mamba -n base -c conda-forge
 Collecting package metadata (current_repodata.json): done
@@ -124,7 +124,7 @@ Please use Google to find the solution that works for you.
 
 **Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ, which might cost you extra time though.**
 
-### Circos Missing Perl Modules
+### 2. Circos Missing Perl Modules
 
 After the `mamba create -n mitozEnv -c bioconda mitoz` command, you should check if there are some missing Perl modules required by Circos, sometimes they are missing, and I do not know the exact reason.
  
