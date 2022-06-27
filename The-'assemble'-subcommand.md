@@ -74,7 +74,13 @@ Paired-end (PE) data: set both `--fq1` and `--fq2`.
 
 Example:
 ```bash
-mitoz assemble --fq1 test.1.fq.gz --fq2 test.2.fq.gz --assembler megahit  --requiring_taxa Arthropoda --genetic_code 5 --clade Arthropoda
+mitoz assemble \
+--fq1 test.1.fq.gz \
+--fq2 test.2.fq.gz \
+--assembler megahit  \
+--requiring_taxa Arthropoda \
+--genetic_code 5 \
+--clade Arthropoda
 ```
 
 
