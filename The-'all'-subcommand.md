@@ -141,7 +141,11 @@ You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and 
 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
 
-Another example:
+
+## examples
+
+1. Use paired-end fastq data and megahit for assembly
+
 ```bash
 source activate mitozEnv
 
@@ -156,6 +160,64 @@ mitoz all \
 --genetic_code 2 \
 --fq1 $fq1 \
 --fq2 $fq2 \
+--assembler megahit \
+
+```
+
+Or if you want to skip raw data filter step (assuming your data is already clean data):
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+--skip_filter
+
+```
+
+Or if you want to limit the resource the software going to use:
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+--memory 80
+
+```
+
+2. Use single-end fastq data and megahit for assembly
+
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
 --assembler megahit \
 
 ```
