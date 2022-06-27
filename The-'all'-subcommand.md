@@ -83,6 +83,8 @@ To specify a specific assembler, use the `--assembler` option.
 - **Use `--data_size_for_mt_assembly 0` if you want to use ALL your fastq data for mitogenome assembly (no matter which assembler you are going to use)!!**
 
 
+## mitoassemble
+
 Firstly, create a directory for the analysis of your sample (it is better if each sample has its own directory):
 
 ```bash
@@ -142,7 +144,7 @@ You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
 
 
-## examples
+## More examples
 
 1. Use paired-end fastq data and megahit for assembly
 
