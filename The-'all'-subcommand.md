@@ -146,7 +146,9 @@ But of course, you can also let the above command run until it finishes, some km
 
 ## More examples
 
-1. Use paired-end fastq data and megahit for assembly
+1. Paired-end (PE) fastq data
+- PE data works with all three assemblers (`--assembler megahit`, `--assembler spades` and `--assembler mitoassemble`)
+
 
 ```bash
 source activate mitozEnv
@@ -186,7 +188,7 @@ mitoz all \
 
 ```
 
-Or if you want to limit the resource the software going to use (works with `--assembler megahit` and `--assembler spades` only):
+Or if you want to limit the resource the software going to use (`--memory` works with `--assembler megahit` and `--assembler spades` only):
 ```bash
 source activate mitozEnv
 
@@ -206,7 +208,7 @@ mitoz all \
 
 ```
 
-2. Use single-end (SE) fastq data and  spades  for assembly
+2. Single-end (SE) fastq data
 
     - SE data does not work with the `--assembler megahit ` option.
 
