@@ -82,8 +82,7 @@ To specify a specific assembler, use the `--assembler` option.
 
 - **Use `--data_size_for_mt_assembly 0` if you want to use ALL your fastq data for mitogenome assembly (no matter which assembler you are going to use)!!**
 
-
-## mitoassemble
+## Examples
 
 Firstly, create a directory for the analysis of your sample (it is better if each sample has its own directory):
 
@@ -91,7 +90,128 @@ Firstly, create a directory for the analysis of your sample (it is better if eac
 mkdir -p /home/gmeng/work/sampleID   # change this path to your own working path
 cd /home/gmeng/work/sampleID
 ```
-Then, we can perform MitoZ analysis:
+
+### 1. Paired-end (PE) fastq data
+- PE data works with all three assemblers (`--assembler megahit`, `--assembler spades` and `--assembler mitoassemble`)
+
+
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit
+
+```
+
+Or use `--skip_filter` if you want to **skip the raw data filter step** (assuming your data is already clean data):
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+--skip_filter
+
+```
+
+Or if you want to limit the resource the software going to use (`--memory` works with `--assembler megahit` and `--assembler spades` only):
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+--memory 80
+
+```
+
+By default, MitoZ only extracts 5 Gbp clean data for mitogenome assembly. To force MitoZ to use all your input fastq data for assembly, use the `--data_size_for_mt_assembly  0` option:
+
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+fq2=/path/to/read.2.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--fq2 $fq2 \
+--assembler megahit \
+--data_size_for_mt_assembly  0
+```
+
+### 2. Single-end (SE) fastq data
+
+- SE data does not work with the `--assembler megahit ` option.
+
+Use mitoassemble for assembly:
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--assembler mitoassemble \
+--fastq_read_length 151 \
+--kmers 91 71 51
+```
+
+Or use spades for assembly:
+```bash
+source activate mitozEnv
+
+fq1=/path/to/read.1.fq.gz
+out=YourSampleID
+
+mitoz all \
+--outprefix $out \
+--clade Chordata \
+--requiring_taxa Chordata \
+--genetic_code 2 \
+--fq1 $fq1 \
+--assembler spades
+```
+
+### More about mitoassemble
 
 ```bash
 source activate mitozEnv
@@ -142,107 +262,3 @@ Please keep in mind that, each kmer assembly is quite time-consuming. If the pre
 You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and check the `sampleID.mitoAssemble.K*.result` directories.
 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
-
-
-## More examples
-
-1. Paired-end (PE) fastq data
-- PE data works with all three assemblers (`--assembler megahit`, `--assembler spades` and `--assembler mitoassemble`)
-
-
-```bash
-source activate mitozEnv
-
-fq1=/path/to/read.1.fq.gz
-fq2=/path/to/read.2.fq.gz
-out=YourSampleID
-
-mitoz all \
---outprefix $out \
---clade Chordata \
---requiring_taxa Chordata \
---genetic_code 2 \
---fq1 $fq1 \
---fq2 $fq2 \
---assembler megahit
-
-```
-
-Or if you want to skip the raw data filter step (assuming your data is already clean data):
-```bash
-source activate mitozEnv
-
-fq1=/path/to/read.1.fq.gz
-fq2=/path/to/read.2.fq.gz
-out=YourSampleID
-
-mitoz all \
---outprefix $out \
---clade Chordata \
---requiring_taxa Chordata \
---genetic_code 2 \
---fq1 $fq1 \
---fq2 $fq2 \
---assembler megahit \
---skip_filter
-
-```
-
-Or if you want to limit the resource the software going to use (`--memory` works with `--assembler megahit` and `--assembler spades` only):
-```bash
-source activate mitozEnv
-
-fq1=/path/to/read.1.fq.gz
-fq2=/path/to/read.2.fq.gz
-out=YourSampleID
-
-mitoz all \
---outprefix $out \
---clade Chordata \
---requiring_taxa Chordata \
---genetic_code 2 \
---fq1 $fq1 \
---fq2 $fq2 \
---assembler megahit \
---memory 80
-
-```
-
-2. Single-end (SE) fastq data
-
-    - SE data does not work with the `--assembler megahit ` option.
-
-Use mitoassemble for assembly:
-```bash
-source activate mitozEnv
-
-fq1=/path/to/read.1.fq.gz
-out=YourSampleID
-
-mitoz all \
---outprefix $out \
---clade Chordata \
---requiring_taxa Chordata \
---genetic_code 2 \
---fq1 $fq1 \
---assembler mitoassemble \
---fastq_read_length 151 \
---kmers 91 71 51
-```
-
-Or use spades for assembly:
-```bash
-source activate mitozEnv
-
-fq1=/path/to/read.1.fq.gz
-out=YourSampleID
-
-mitoz all \
---outprefix $out \
---clade Chordata \
---requiring_taxa Chordata \
---genetic_code 2 \
---fq1 $fq1 \
---assembler spades
-```
-
