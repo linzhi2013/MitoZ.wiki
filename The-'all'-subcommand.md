@@ -263,5 +263,4 @@ You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and 
 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
 
-# Resulting files
-to do.
+
