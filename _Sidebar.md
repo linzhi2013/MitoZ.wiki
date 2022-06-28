@@ -14,6 +14,7 @@ Commands:
 
 Usages:
 * [[Installation]]
+* [[Tutorial]]
 * [[Extending MitoZ's database]]
 * [[Batch processing of many samples]]
 * [[Known issues]]
