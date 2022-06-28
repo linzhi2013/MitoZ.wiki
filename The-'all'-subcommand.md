@@ -262,3 +262,6 @@ Please keep in mind that, each kmer assembly is quite time-consuming. If the pre
 You can go to check the `/home/gmeng/work/sampleID/mt_assembly/` directory, and check the `sampleID.mitoAssemble.K*.result` directories.
 
 But of course, you can also let the above command run until it finishes, some kmer assemblies could give better results.
+
+# Resulting files
+to do.
