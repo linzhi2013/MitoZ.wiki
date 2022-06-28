@@ -29,12 +29,12 @@ mitoz all  \
 --requiring_taxa Chordata
 ```
 
-Because I used the SGE cluster, I submitted the job with:
+Because I used the SGE cluster to run the job, I submitted the job with:
 ```bash
 $ qsub -cwd -l vf=50g -q small.q,medium.q,large.q -pe smp 16 -N DM01 all.sh
 ```
 
-If you are going to run it locally, do:
+However, if you are going to run it locally, do:
 ```bash
 $ nohup sh all.sh >m.log 2>m.err &
 ```
