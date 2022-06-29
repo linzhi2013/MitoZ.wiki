@@ -522,6 +522,9 @@ total 5.7M
 ```
 
 ## 5. The final resulting files
+
+**Users normally look at these files only.**
+
 ```bash
 $ ls -lhrt DM01.result/
 total 8.0K
