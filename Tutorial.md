@@ -258,7 +258,7 @@ If there are some very high or very low coverage, which may indicate there are N
 
 ## 3. The annotation step
 
-The **mt_annotation* directory:
+The **mt_annotation** directory:
 ```bash
 $ ls -hlrt mt_annotation/
 total 8.0K
@@ -307,6 +307,38 @@ total 404K
 -rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
 -rw-rw-r-- 1 gmeng 4.3K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
 drwxrwxr-x 2 gmeng 4.0K Jun 29 06:02 mt_visualization
+```
+
+## 4. The visualization step
+
+In the sub-sub-sub directory called **mt_visualization**:
+```bash
+$ ls -lhrt mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/
+total 27M
+-rw-rw-r-- 1 gmeng  36K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.sortedByLength
+-rw-rw-r-- 1 gmeng 1.2K Jun 29 05:54 visual_config.txt
+-rw-rw-r-- 1 gmeng 1.4K Jun 29 05:54 circos.map.sh
+-rw-rw-r-- 1 gmeng   34 Jun 29 05:54 circos.strand.text.txt
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 circos.mito.fa
+-rw-rw-r-- 1 gmeng   36 Jun 29 05:54 circos.karyotype.txt
+-rw-rw-r-- 1 gmeng  828 Jun 29 05:54 circos.gene.text.txt
+-rw-rw-r-- 1 gmeng 5.4K Jun 29 05:54 circos.features.txt
+-rw-rw-r-- 1 gmeng  13M Jun 29 06:02 circos.bam
+-rw-rw-r-- 1 gmeng 8.3M Jun 29 06:02 circos.sorted.bam
+-rw-rw-r-- 1 gmeng 231K Jun 29 06:02 circos.dep
+-rw-rw-r-- 1 gmeng 316K Jun 29 06:02 circos.depth.txt
+-rw-rw-r-- 1 gmeng 3.7K Jun 29 06:02 circos.conf
+-rw-rw-r-- 1 gmeng 342K Jun 29 06:02 circos.png
+-rw-rw-r-- 1 gmeng 4.9M Jun 29 06:02 circos.svg
+```
+
+
+## 5. The final resulting files
+```bash
+$ ls -lhrt DM01.result/
+total 8.0K
+drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.megahit.result
+drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.result
 ```
 
 
