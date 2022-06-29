@@ -268,7 +268,7 @@ drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.resul
 
 Let's have a look at the `mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa` first:
 ```bash
-$ ll mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
+$ ls -lhrt mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
 total 404K
 -rw-rw-r-- 1 gmeng  17K Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
 -rw-rw-r-- 1 gmeng   20 Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.not
