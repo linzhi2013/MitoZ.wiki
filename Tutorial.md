@@ -160,6 +160,8 @@ drwxrwxr-x 3 gmeng gmeng  195 Jun 29 05:37 megahit_out
 -rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:50 DM01.megahit.start2end_for-circular-mt-only
 ```
 
+In this directory, **somes of the most useful files could be `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim` and `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim.fa`, are the initial resulting files output by HMMER, which can be used for checking cross-contamination in your big projects**. See https://github.com/linzhi2013/MitoZ/wiki/Some-important-intermediate-files.
+
 Meanwhile, **MitoZ collected the import resulting files to the `DM01.megahit.result` directory**. Have a look at it:
 ```bash
 $ ls -lhrt mt_assembly/DM01.megahit.result/
@@ -173,7 +175,7 @@ total 64K
 -rw-rw-r-- 1 gmeng gmeng  191 Jun 29 05:50 DM01.megahit.overlap_information
 ```
 
-MitoZ uses the HMMER program to fish out the candidate mitochondrial sequences, and then further filter them by the taxonomic assignment, sequences belonging to non-target-taxon are discarded (`--requiring_taxa Chordata`). Next, MitoZ separates the remained sequences by the abundance information, low-coverage sequences are output to `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance` and `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance.fasta`, in case the users want to search for some missing genes from them.
+MitoZ uses the HMMER program to fish out the candidate mitochondrial sequences, and then further filter them by the taxonomic assignment, sequences belonging to non-target-taxon are discarded (`--requiring_taxa Chordata`). Next, MitoZ separates the remained sequences by the abundance information, **low-coverage sequences are output to `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance` and `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance.fasta`, in case the users want to search for some missing genes from them.**
 
 ```bash
 $ cat mt_assembly/DM01.megahit.result/DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance
