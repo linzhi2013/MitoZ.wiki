@@ -11,9 +11,15 @@ $ ls -hrtl
 
 The raw data 
 - Can be paired-end (PE) or single-end (SE)
+
 - Generated typically by Illumina or BGISEQ
-- Typically by whole genome shotgun (WGS) sequencing of total DNA, but I suppose long-range PCR + NGS data is also great.
+
+- Typically from whole-genome shotgun (WGS) sequencing of total DNA of a single species, but I suppose long-range PCR + NGS data is also great.
+
 - Target-enrichment data or transcriptome data might also work, but the success rate might not be as high as DNA data.
+
+- Fastq data of pooled multiple species might also work, since MitoZ will output any sequences with >= 5 protein-coding genes (PCGs)
+
 - **You do NOT need to trim and filter the raw data by yourself**, just provide MitoZ with them directly (you can do it of courses, but it may be just wasting your time).
     - If you want to skip the filtering step, add the `--skip_filter` option.
 
