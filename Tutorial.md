@@ -19,7 +19,7 @@ mitoz all  \
 --thread_number 16 \
 --clade Chordata \
 --genetic_code 2 \
---species_name "Oryzias setnai" \
+--species_name "homo sapiens" \
 --fq1 DM01_1.fastq.gz \
 --fq2 DM01_2.fastq.gz \
 --fastq_read_length 151 \
