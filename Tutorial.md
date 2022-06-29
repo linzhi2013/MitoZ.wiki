@@ -15,6 +15,7 @@ The raw data
 - Typically by whole genome shotgun (WGS) sequencing of total DNA, but I suppose long-range PCR + NGS data is also great.
 - Target-enrichment data or transcriptome data might also work, but the success rate might not be as high as DNA data.
 - **You do NOT need to trim and filter the raw data by yourself**, just provide MitoZ with them directly (you can do it of courses, but it may be just wasting your time).
+    - If you want to skip the filtering step, add the `--skip_filter` option.
 
 Have a look at the command we are going to use:
 
@@ -117,9 +118,49 @@ drwxrwxr-x 3 gmeng gmeng 4.0K Jun 29 05:50 megahit
 drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 05:50 DM01.megahit.result
 ```
 
-In the `all.sh` script, we asked MitoZ to use Megahit to perform assembly, so MitoZ created a subdirectory called `megahit` here.
+In the `all.sh` script, we asked MitoZ to use Megahit to perform assembly (`--assembler megahit`), so MitoZ created a subdirectory called `megahit` here.
 
-Meanwhile, MitoZ collected the import resulting files to the `DM01.megahit.result` directory. Have a look at it:
+**Temporary files for getting the mitochondrial genomes** are in the `mt_assembly/megahit/` directory:
+```bash
+$ ls -lhrt mt_assembly/megahit/
+total 74M
+drwxrwxr-x 3 gmeng gmeng  195 Jun 29 05:37 megahit_out
+-rw-rw-r-- 1 gmeng gmeng 102K Jun 29 05:40 DM01.megahit.hmmout
+-rw-rw-r-- 1 gmeng gmeng 6.6K Jun 29 05:40 DM01.megahit.hmmtblout
+-rw-rw-r-- 1 gmeng gmeng 5.5K Jun 29 05:40 DM01.megahit.hmmtblout.besthit
+-rw-rw-r-- 1 gmeng gmeng 1.8K Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim
+-rw-rw-r-- 1 gmeng gmeng 272K Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim.fa
+-rw-rw-r-- 1 gmeng gmeng  20K Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim.fa.ndb
+-rw-rw-r-- 1 gmeng gmeng   80 Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim.fa.nto
+-rw-rw-r-- 1 gmeng gmeng  16K Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim.fa.ntf
+-rw-rw-r-- 1 gmeng gmeng  236 Jun 29 05:40 DM01.megahit.hmmtblout.besthit.sim.fa.not
+-rw-rw-r-- 1 gmeng gmeng  15K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.fa.solar.genewise.gff.cds.position.cds
+-rw-rw-r-- 1 gmeng gmeng 6.7K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.fa.solar.genewise.gff.pep
+-rw-rw-r-- 1 gmeng gmeng 2.4K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.fa.solar.genewise.gff.cds.position.cds.taxa
+-rw-rw-r-- 1 gmeng gmeng 1.5K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.fa.solar.genewise.gff.cds.position.cds.taxa.sorted.uniq
+-rw-rw-r-- 1 gmeng gmeng  14K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.fa.solar.genewise.gff.cds.position.cds.filtered
+-rw-rw-r-- 1 gmeng gmeng  23K Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa
+-rw-rw-r-- 1 gmeng gmeng  884 Jun 29 05:43 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa
+-rw-rw-r-- 1 gmeng gmeng  73M Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa.bwa.bam
+-rw-rw-r-- 1 gmeng gmeng 490K Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa.depth
+-rw-rw-r-- 1 gmeng gmeng  23K Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa.abun.fa
+-rw-rw-r-- 1 gmeng gmeng   97 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance
+-rw-rw-r-- 1 gmeng gmeng  787 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.high_abundance_10.0X
+-rw-rw-r-- 1 gmeng gmeng  548 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.low_abundance.fasta
+-rw-rw-r-- 1 gmeng gmeng  407 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like
+-rw-rw-r-- 1 gmeng gmeng  463 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted
+-rw-rw-r-- 1 gmeng gmeng  219 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.dotted
+-rw-rw-r-- 1 gmeng gmeng  388 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.picked
+-rw-rw-r-- 1 gmeng gmeng  166 Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.picked.stat
+-rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:49 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.picked.fa
+-rw-rw-r-- 1 gmeng gmeng 5.9K Jun 29 05:50 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.Not-picked.fa
+-rw-rw-r-- 1 gmeng gmeng   75 Jun 29 05:50 DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.Not-picked
+-rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:50 DM01.megahit.mitogenome.fa
+-rw-rw-r-- 1 gmeng gmeng  191 Jun 29 05:50 DM01.megahit.overlap_information
+-rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:50 DM01.megahit.start2end_for-circular-mt-only
+```
+
+Meanwhile, **MitoZ collected the import resulting files to the `DM01.megahit.result` directory**. Have a look at it:
 ```bash
 $ ls -lhrt mt_assembly/DM01.megahit.result/
 total 64K
@@ -222,3 +263,49 @@ total 8.0K
 drwxrwxr-x 3 gmeng gmeng 4.0K Jun 29 05:54 tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
 drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.result
 ```
+
+Let's have a look at the `mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa` first:
+```bash
+$ ll mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
+total 404K
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
+-rw-rw-r-- 1 gmeng   20 Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.not
+-rw-rw-r-- 1 gmeng  20K Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.ndb
+-rw-rw-r-- 1 gmeng    8 Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.nto
+-rw-rw-r-- 1 gmeng  16K Jun 29 05:50 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.ntf
+-rw-rw-r-- 1 gmeng  13K Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.solar.genewise.gff.cds.position.cds
+-rw-rw-r-- 1 gmeng 5.4K Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.solar.genewise.gff.pep
+-rw-rw-r-- 1 gmeng  503 Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.position
+-rw-rw-r-- 1 gmeng 1.5K Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.solar.genewise.gff.cds.position.cds.taxa
+-rw-rw-r-- 1 gmeng   29 Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.most_related_species.txt
+-rw-rw-r-- 1 gmeng  503 Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.position.sorted
+-rw-rw-r-- 1 gmeng  388 Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.position.sorted.revised
+-rw-rw-r-- 1 gmeng  378 Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.position.sorted.revised.filtered
+-rw-rw-r-- 1 gmeng 1.5K Jun 29 05:51 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.ft
+-rw-rw-r-- 1 gmeng 1.4K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.trna
+-rw-rw-r-- 1 gmeng 1.6K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.trna.ft
+-rw-rw-r-- 1 gmeng 1.4K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.s-rRNA.tbl
+-rw-rw-r-- 1 gmeng  11K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.s-rRNA.out
+-rw-rw-r-- 1 gmeng   95 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.s-rRNA.ft
+-rw-rw-r-- 1 gmeng 1.5K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.l-rRNA.tbl
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.l-rRNA.out
+-rw-rw-r-- 1 gmeng   95 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.l-rRNA.ft
+-rw-rw-r-- 1 gmeng   77 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.control_region.ft
+-rw-rw-r-- 1 gmeng 3.2K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.fsa
+-rw-rw-r-- 1 gmeng  79K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.sqn
+-rw-rw-r-- 1 gmeng  36K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf
+-rw-rw-r-- 1 gmeng  494 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.val
+-rw-rw-r-- 1 gmeng   79 Jun 29 05:54 errorsummary.val
+-rw-rw-r-- 1 gmeng 4.9K Jun 29 05:54 summary.txt
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
+-rw-rw-r-- 1 gmeng  12K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+-rw-rw-r-- 1 gmeng 2.6K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
+-rw-rw-r-- 1 gmeng 2.7K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.rrna.fasta
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+-rw-rw-r-- 1 gmeng 4.3K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+drwxrwxr-x 2 gmeng 4.0K Jun 29 06:02 mt_visualization
+```
+
+
+To do.
