@@ -29,7 +29,7 @@ mitoz all  \
 --thread_number 16 \
 --clade Chordata \
 --genetic_code 2 \
---species_name "homo sapiens" \
+--species_name "Homo sapiens" \
 --fq1 DM01_1.fastq.gz \
 --fq2 DM01_2.fastq.gz \
 --fastq_read_length 151 \
@@ -309,6 +309,139 @@ total 404K
 drwxrwxr-x 2 gmeng 4.0K Jun 29 06:02 mt_visualization
 ```
 
+The input mitogenome file is renamed as `mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa`.
+
+The initial PCG annotation result file: 
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.solar.genewise.gff.cds.position.cds`
+>gi_NC_004387_ATP8_Oryzias_latipes_55_aa_Ref1:55aa	[mRNA]	locus=k141_250555:1840:2004:-
+ATGCCCCAGTTAAATCCCGCCCCCTGATTTGCTATTATAATCTTTTCATG
+ACTAATCTTTTTAACAGTTATTCCACCTAAAGTCTTAGCTCACCACTTTC
+CTAATGAACCTACCCCCCAAAACGTAAAAAAATCAAAATCAGAAACCTGA
+ACCTGACCATGACTG
+>gi_NC_004387_ND2_Oryzias_latipes_350_aa_Ref1:347aa	[mRNA]	locus=k141_250555:4891:5928:-
+ATGAATCCTTACGTCCTCTCAGCCTTACTAATAGGCCTAGGCCTTGGAAC
+CACAGTTACATTTGCTAGCTCCCACTGGTTATTAGCCTGGATAGGCCTTG
+AAATAAACACACTGGCCATCCTCCCTCTCATAGCACAACACCACCACCCC
+CGAGCCATTGAAGCTACAACCAAATACTTCTTAATTCAAGCATCCGCTGC
+CGCTACCATCTTGTTTGCCAGCTCAACAAATGCCTGACTGTCCGGACAAT
+GAGAAATTCAACAAATTACTCACCCCCTTCCCATTGTTATAATCACCATT
+...
+```
+
+The CDS feature table:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.cds.ft
+>Feature k141_250555
+309	>1	gene
+			gene	ND3
+309	>1	CDS
+			product	NADH dehydrogenase subunit 3
+			transl_table	2
+1163	379	gene
+			gene	COX3
+1163	379	CDS
+			product	cytochrome c oxidase subunit III
+			transl_table	2
+			note	TAA stop codon is completed by the addition of 3' Aresidues to the mRNA
+...
+```
+
+The tRNA feature table:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.trna.ft
+>Feature k141_250555
+379	310	gene
+			gene	trnG(ucc)
+379	310	tRNA
+			product	tRNA-Gly
+2078	2006	gene
+			gene	trnK(uuu)
+...
+```
+
+The s-rRNA feature table:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.s-rRNA.ft
+>Feature k141_250555
+9891	8945	gene
+			gene	s-rRNA
+9891	8945	rRNA
+			product	12S ribosomal RNA
+```
+
+The l-rRNA feature table:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.l-rRNA.ft
+>Feature k141_250555
+8871	7188	gene
+			gene	l-rRNA
+8871	7188	rRNA
+			product	16S ribosomal RNA
+```
+
+The control region feature table:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.control_region.ft
+>Feature k141_250555
+9961	10745	misc_feature
+			note	putative control region
+```
+
+The combined feature table:
+```bash
+$ cat  mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl
+>Feature k141_250555
+309	>1	gene
+			gene	ND3
+309	>1	CDS
+			product	NADH dehydrogenase subunit 3
+			transl_table	2
+```
+which will be copied to `mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl`.
+
+Some information about the mitogenome:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.val
+ERROR: valid [SEQ_FEAT.NoStop] Missing stop codon FEATURE: CDS: cytochrome c oxidase subunit III [lcl|k141_250555:c1163-379] [lcl|k141_250555: raw, dna len= 16453] -> [lcl|k141_250555_2]
+ERROR: valid [SEQ_FEAT.NoStop] Missing stop codon FEATURE: CDS: cytochrome b [lcl|k141_250555:c12027-10887] [lcl|k141_250555: raw, dna len= 16453] -> [lcl|k141_250555_9]
+WARNING: valid [SEQ_INST.CompleteCircleProblem] Circular topology without complete flag set BIOSEQ: lcl|k141_250555: raw, dna len= 16453
+```
+
+and 
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/errorsummary.val
+     2 ERROR:   SEQ_FEAT.NoStop
+     1 WARNING: SEQ_INST.CompleteCircleProblem
+```
+
+**The most important files generated at the annotation step are copied to the directory:** 
+```bash
+$ ls -lhrt mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/
+total 5.7M
+-rw-rw-r-- 1 gmeng gmeng   29 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.most_related_species.txt
+-rw-rw-r-- 1 gmeng gmeng 3.2K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl
+-rw-rw-r-- 1 gmeng gmeng   79 Jun 29 05:54 errorsummary.val
+-rw-rw-r-- 1 gmeng gmeng  36K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf
+-rw-rw-r-- 1 gmeng gmeng  12K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+-rw-rw-r-- 1 gmeng gmeng 4.3K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+-rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+-rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
+-rw-rw-r-- 1 gmeng gmeng 2.7K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.rrna.fasta
+-rw-rw-r-- 1 gmeng gmeng 2.6K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
+-rw-rw-r-- 1 gmeng gmeng 4.9K Jun 29 05:54 summary.txt
+```
+
+The GenBank file generated at this step will be used for visualization.
+```bash
+$ head mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf
+LOCUS       k141_250555            16453 bp    DNA     circular     29-JUN-2022
+DEFINITION  topology=circular.
+ACCESSION
+VERSION
+KEYWORDS    .
+```
+
 ## 4. The visualization step
 
 In the sub-sub-sub directory called **mt_visualization**:
@@ -332,6 +465,53 @@ total 27M
 -rw-rw-r-- 1 gmeng 4.9M Jun 29 06:02 circos.svg
 ```
 
+A fasta mitogenome file (called `circos.mito.fa`) was extracted from `mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf` from last step.
+
+The subsampled 3G bp clean data were then mapped against this mitogenome: `circos.map.sh`.
+
+Finally, MitoZ creates a `circos.conf` file the Circos program to run with:
+```bash
+$ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.conf
+
+<<include etc/colors_fonts_patterns.conf>>
+
+#-----------------image------------------
+<image>
+###<<include etc/image.conf>>
+dir   = /share/pool/guanliang/test/DM01/mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization
+file  = circos.png
+png   = yes
+svg   = yes
+...
+```
+
+The most important result files in this step are:
+```bash
+$ ls -lhrt mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/{circos.depth.txt,circos.png,circos.svg}
+-rw-rw-r-- 1 gmeng gmeng 316K Jun 29 06:02 mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.depth.txt
+-rw-rw-r-- 1 gmeng gmeng 342K Jun 29 06:02 mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.png
+-rw-rw-r-- 1 gmeng gmeng 4.9M Jun 29 06:02 mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/mt_visualization/circos.svg
+```
+
+They have been copied to the `mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/` directory. Therefore, **now we have annotation and visualization result files together**:
+```bash
+$ ls -rlht mt_annotation/DM01.DM01.megahit.mitogenome.fa.result/
+total 5.7M
+-rw-rw-r-- 1 gmeng   29 Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.most_related_species.txt
+-rw-rw-r-- 1 gmeng 3.2K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl
+-rw-rw-r-- 1 gmeng   79 Jun 29 05:54 errorsummary.val
+-rw-rw-r-- 1 gmeng  36K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf
+-rw-rw-r-- 1 gmeng  12K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+-rw-rw-r-- 1 gmeng 4.3K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+-rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
+-rw-rw-r-- 1 gmeng 2.7K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.rrna.fasta
+-rw-rw-r-- 1 gmeng 2.6K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
+-rw-rw-r-- 1 gmeng 4.9K Jun 29 05:54 summary.txt
+-rw-rw-r-- 1 gmeng 342K Jun 29 06:02 circos.png
+-rw-rw-r-- 1 gmeng 4.9M Jun 29 06:02 circos.svg
+-rw-rw-r-- 1 gmeng 316K Jun 29 06:02 circos.depth.txt
+```
 
 ## 5. The final resulting files
 ```bash
@@ -341,5 +521,276 @@ drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.megahit.result
 drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.result
 ```
 
+The `DM01.result/DM01.megahit.result` directory is copied directly from the **2. The mitogenome assembly step** step.
 
-To do.
+The `DM01.result/DM01.DM01.megahit.mitogenome.fa.result` directory is copied directly from the **3. The annotation step** and **4. The visualization step**.
+
+The **summary file**:
+```
+$ cat summary.txt
+#Seq_id        Length(bp)     Circularity    Closely_related_species
+k141_250555    16453          yes            Homo sapiens
+
+
+#Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
+--------------------------------------------------------------------------------------------------------------------------
+k141_250555    <1     309    309        -          CDS    ND3        NADH dehydrogenase subunit 3      1
+k141_250555    310    379    70         -          tRNA   trnG(ucc)  tRNA-Gly                          1
+k141_250555    379    1163   785        -          CDS    COX3       cytochrome c oxidase subunit III  1
+k141_250555    1163   1846   684        -          CDS    ATP6       ATP synthase F0 subunit 6         1
+k141_250555    1837   2004   168        -          CDS    ATP8       ATP synthase F0 subunit 8         1
+k141_250555    2006   2078   73         -          tRNA   trnK(uuu)  tRNA-Lys                          1
+k141_250555    2065   2769   705        -          CDS    COX2       cytochrome c oxidase subunit II   1
+k141_250555    2774   2843   70         -          tRNA   trnD(guc)  tRNA-Asp                          1
+k141_250555    2853   2924   72         +          tRNA   trnS(uga)  tRNA-Ser                          2
+k141_250555    2926   4482   1557       -          CDS    COX1       cytochrome c oxidase subunit I    1
+k141_250555    4484   4552   69         +          tRNA   trnY(gua)  tRNA-Tyr                          1
+k141_250555    4553   4619   67         +          tRNA   trnC(gca)  tRNA-Cys                          1
+k141_250555    4655   4727   73         +          tRNA   trnN(guu)  tRNA-Asn                          1
+k141_250555    4729   4797   69         +          tRNA   trnA(ugc)  tRNA-Ala                          1
+k141_250555    4799   4870   72         -          tRNA   trnW(uca)  tRNA-Trp                          1
+k141_250555    4879   5928   1050       -          CDS    ND2        NADH dehydrogenase subunit 2      1
+k141_250555    5929   5998   70         -          tRNA   trnM(cau)  tRNA-Met                          1
+k141_250555    5998   6068   71         +          tRNA   trnQ(uug)  tRNA-Gln                          1
+k141_250555    6068   6135   68         -          tRNA   trnI(gau)  tRNA-Ile                          1
+k141_250555    6139   7113   975        -          CDS    ND1        NADH dehydrogenase subunit 1      1
+k141_250555    7114   7187   74         -          tRNA   trnL(uaa)  tRNA-Leu                          2
+k141_250555    7188   8871   1684       -          rRNA   l-rRNA     16S ribosomal RNA                 1
+k141_250555    8873   8944   72         -          tRNA   trnV(uac)  tRNA-Val                          1
+k141_250555    8945   9891   947        -          rRNA   s-rRNA     12S ribosomal RNA                 1
+k141_250555    9892   9960   69         -          tRNA   trnF(gaa)  tRNA-Phe                          1
+k141_250555    10746  10815  70         +          tRNA   trnP(ugg)  tRNA-Pro                          1
+k141_250555    10815  10886  72         -          tRNA   trnT(ugu)  tRNA-Thr                          1
+k141_250555    10887  12027  1141       -          CDS    CYTB       cytochrome b                      1
+k141_250555    12031  12098  68         +          tRNA   trnE(uuc)  tRNA-Glu                          1
+k141_250555    12099  12620  522        +          CDS    ND6        NADH dehydrogenase subunit 6      1
+k141_250555    12616  14454  1839       -          CDS    ND5        NADH dehydrogenase subunit 5      1
+k141_250555    14455  14527  73         -          tRNA   trnL(uag)  tRNA-Leu                          2
+k141_250555    14534  14603  70         -          tRNA   trnS(gcu)  tRNA-Ser                          2
+k141_250555    14604  14673  70         -          tRNA   trnH(gug)  tRNA-His                          1
+k141_250555    14669  16054  1386       -          CDS    ND4        NADH dehydrogenase subunit 4      1
+k141_250555    16048  16344  297        -          CDS    ND4L       NADH dehydrogenase subunit 4L     1
+k141_250555    16345  16413  69         -          tRNA   trnR(ucg)  tRNA-Arg                          1
+
+
+Protein coding genes totally found: 13
+tRNA genes totally found:           22
+rRNA genes totally found:            2
+--------------------------------------
+Genes totally found:                37
+```
+
+**The Genbank file**:
+```bash
+$ head DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf
+LOCUS       k141_250555            16453 bp    DNA     circular     29-JUN-2022
+DEFINITION  topology=circular.
+ACCESSION
+VERSION
+KEYWORDS    .
+SOURCE      mitochondrion Homo sapiens
+  ORGANISM  Oryzias setnai
+            Unclassified.
+REFERENCE   1  (bases 1 to 16453)
+  AUTHORS   MENG,G.
+```
+
+
+The mitogenome in fasta format: `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta`.
+
+**The most closely related species in MitoZ's PCG annotation database**:
+```bash
+$ cat DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.most_related_species.txt
+k141_250555	Homo sapiens
+```
+
+The combined feature tables (including PCGs, tRNAs, rRNA genes and control region if there is):
+```bash
+$ head DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.tbl
+>Feature k141_250555
+309	>1	gene
+			gene	ND3
+309	>1	CDS
+			product	NADH dehydrogenase subunit 3
+			transl_table	2
+1163	379	gene
+			gene	COX3
+1163	379	CDS
+			product	cytochrome c oxidase subunit III
+```
+
+The summary file generated by `tbl2asn`:
+```bash
+$ cat errorsummary.val
+     2 ERROR:   SEQ_FEAT.NoStop
+     1 WARNING: SEQ_INST.CompleteCircleProblem
+```
+
+**The CDS sequences in fasta format for the PCGs**:
+```bash
+$ grep '>'  DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+>k141_250555;ND3;len=309;[<0:309](-)
+>k141_250555;COX3;len=785;[378:1163](-)
+>k141_250555;ATP6;len=684;[1162:1846](-)
+>k141_250555;ATP8;len=168;[1836:2004](-)
+>k141_250555;COX2;len=705;[2064:2769](-)
+>k141_250555;COX1;len=1557;[2925:4482](-)
+>k141_250555;ND2;len=1050;[4878:5928](-)
+>k141_250555;ND1;len=975;[6138:7113](-)
+>k141_250555;CYTB;len=1141;[10886:12027](-)
+>k141_250555;ND6;len=522;[12098:12620](+)
+>k141_250555;ND5;len=1839;[12615:14454](-)
+>k141_250555;ND4;len=1386;[14668:16054](-)
+>k141_250555;ND4L;len=297;[16047:16344](-)
+```
+
+and **the corresponding protein sequences of CDS in fasta format**:
+```bash
+$ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+>k141_250555;ND3;len=103;[<0:309](-)
+>k141_250555;COX3;len=261;[378:1163](-)
+>k141_250555;ATP6;len=227;[1162:1846](-)
+>k141_250555;ATP8;len=55;[1836:2004](-)
+>k141_250555;COX2;len=234;[2064:2769](-)
+>k141_250555;COX1;len=518;[2925:4482](-)
+>k141_250555;ND2;len=349;[4878:5928](-)
+>k141_250555;ND1;len=324;[6138:7113](-)
+>k141_250555;CYTB;len=380;[10886:12027](-)
+>k141_250555;ND6;len=173;[12098:12620](+)
+>k141_250555;ND5;len=612;[12615:14454](-)
+>k141_250555;ND4;len=461;[14668:16054](-)
+>k141_250555;ND4L;len=98;[16047:16344](-)
+```
+
+All the gene (PCGs, tRNA, rRNA) sequences:
+```bash
+$ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
+>k141_250555;ND3;len=309;[<0:309](-)
+>k141_250555;trnG(ucc);len=70;[309:379](-)
+>k141_250555;COX3;len=785;[378:1163](-)
+>k141_250555;ATP6;len=684;[1162:1846](-)
+>k141_250555;ATP8;len=168;[1836:2004](-)
+>k141_250555;trnK(uuu);len=73;[2005:2078](-)
+>k141_250555;COX2;len=705;[2064:2769](-)
+>k141_250555;trnD(guc);len=70;[2773:2843](-)
+>k141_250555;trnS(uga);len=72;[2852:2924](+)
+>k141_250555;COX1;len=1557;[2925:4482](-)
+>k141_250555;trnY(gua);len=69;[4483:4552](+)
+```
+
+The rRNA sequences:
+```bash
+$ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.rrna.fasta
+>k141_250555;l-rRNA;len=1684;[7187:8871](-)
+>k141_250555;s-rRNA;len=947;[8944:9891](-)
+```
+
+The tRNA sequences:
+```bash
+$ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
+>k141_250555;trnG(ucc);len=70;[309:379](-)
+>k141_250555;trnK(uuu);len=73;[2005:2078](-)
+>k141_250555;trnD(guc);len=70;[2773:2843](-)
+>k141_250555;trnS(uga);len=72;[2852:2924](+)
+>k141_250555;trnY(gua);len=69;[4483:4552](+)
+>k141_250555;trnC(gca);len=67;[4552:4619](+)
+>k141_250555;trnN(guu);len=73;[4654:4727](+)
+...
+```
+
+The sequence coverage distribution file:
+```bash
+$ head circos.depth.txt
+mt1 1 1 1084
+mt1 2 2 1092
+mt1 3 3 1102
+mt1 4 4 1113
+mt1 5 5 1129
+mt1 6 6 1139
+```
+
+Finally, the visualized mitogenome is in `circos.svg` and `circos.png`:
+![circos](https://user-images.githubusercontent.com/6203542/176428863-f1eb6d3e-de72-46e1-bf92-39f5192fbcc7.png)
+
+
+## 6. Broken genes
+Have a look at the `summary.txt` file:
+```
+$ cat summary.txt
+#Seq_id        Length(bp)     Circularity    Closely_related_species
+k141_250555    16453          yes            Homo sapiens
+
+
+#Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
+--------------------------------------------------------------------------------------------------------------------------
+k141_250555    <1     309    309        -          CDS    ND3        NADH dehydrogenase subunit 3      1
+k141_250555    310    379    70         -          tRNA   trnG(ucc)  tRNA-Gly                          1
+k141_250555    379    1163   785        -          CDS    COX3       cytochrome c oxidase subunit III  1
+```
+
+The ND3 gene is not complete, but the mitogenome is complete ('Circularity yes'), this happens since the assembler just "randomly" determines the breakpoint.
+
+In this case, we need to change the breakpoint and re-annotate the mitogenome. See also https://github.com/linzhi2013/MitoZ/wiki/Known-issues#3-breakpoint-and-incomplete-genes.
+
+Here I will make the breakpoint as the beginning of the ND1 gene because between `6135` and `6139`, there are no genes:
+```
+k141_250555    6068   6135   68         -          tRNA   trnI(gau)  tRNA-Ile                          1
+k141_250555    6139   7113   975        -          CDS    ND1        NADH dehydrogenase subunit 1      1
+```
+
+```bash
+$ mdkir -p /share/pool/guanliang/test/DM01/moved_breakpoint
+$ cd /share/pool/guanliang/test/DM01/moved_breakpoint
+
+# the 'genbank_file_tool.py' script can be found in release_MitoZ_v2.4-alpha.
+# I will add it into the mitoz-tools command later
+
+$ python3 /path/to/genbank_file_tool.py sort \
+-i ../DM01.result/DM01.DM01.megahit.mitogenome.fa.result/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf \
+-o DM01.moved-breakpoint.gbf \
+-g ND1
+```
+
+```bash
+$ ls -lhrt
+total 36K
+-rw-rw-r-- 1 gmeng gmeng 35K Jun 29 13:59 DM01.moved-breakpoint.gbf
+```
+
+And then extract the re-arranged mitogenome to a fasta file:
+```bash
+$ mitoz-tools gbseqextractor -f DM01.moved-breakpoint.gbf -prefix DM01.moved-breakpoint -types wholeseq
+
+$ ll
+total 56K
+-rw-rw-r-- 1 gmeng 35K Jun 29 13:59 DM01.moved-breakpoint.gbf
+-rw-rw-r-- 1 gmeng 17K Jun 29 14:03 DM01.moved-breakpoint.fasta
+
+```
+
+Because we know the mitogenome is circular, we need to add this information (`topology=circular`) to the header of the `DM01.moved-breakpoint.fasta` file (you can do this via `vim` command or any text editor):
+```
+>k141_250555 topology=circular
+```
+
+Finally, we re-annotate the new mitogenome `DM01.moved-breakpoint.fasta`.
+```bash
+mitoz annotate \
+--thread_number 16  \
+--outprefix DM01 \
+--fastafiles DM01.moved-breakpoint.fasta \
+--fq1 ../clean_data/sampling_5.0GB.clean_R1.fq.gz \
+--fq2 ../clean_data/sampling_5.0GB.clean_R2.fq.gz \
+--species_name "Homo sapiens" \
+--genetic_code 2 \
+--clade Chordata
+```
+
+The final result will be in `DM01.result` under the `moved_breakpoint` directory.
+
+**What now?**
+
+- Use the gene sequences for your analysis
+
+- Upload the mitogenome to GenBank (https://github.com/linzhi2013/MitoZ/wiki/Upload-to-GenBank)
+
