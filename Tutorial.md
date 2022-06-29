@@ -802,8 +802,11 @@ mitoz annotate \
 The final result will be in `DM01.result` under the `moved_breakpoint` directory.
 
 **What now?**
+- Further, confirm if the resulting mitogenome belongs to your target species (MitoZ may not be able to exclude contamination of closely related species, depending on whether they are both present in MitoZ's database).
+    - e.g. by blasting the COX1 gene or CYTB gene or whole mitogenome to the NCBI NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), or the BOLD database (http://www.boldsystems.org/index.php/IDS_OpenIdEngine)
+    - If you are going to use the BOLD database (NB: BOLD database only has COX1 barcodes for animals), actually you can use the `mitoz-tools bold_identification` command directly.
 
-- Use the gene sequences for your analysis
+- Use the gene sequences for your analysis.
 
-- Upload the mitogenome to GenBank (https://github.com/linzhi2013/MitoZ/wiki/Upload-to-GenBank)
+- Upload the mitogenome to GenBank (https://github.com/linzhi2013/MitoZ/wiki/Upload-to-GenBank).
 
