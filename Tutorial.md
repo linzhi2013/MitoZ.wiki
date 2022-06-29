@@ -604,7 +604,7 @@ REFERENCE   1  (bases 1 to 16453)
 ```
 
 
-The mitogenome in fasta format: `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta`.
+**The mitogenome in fasta format**: `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta`.
 
 **The most closely related species in MitoZ's PCG annotation database**:
 ```bash
@@ -758,6 +758,8 @@ $ python3 /path/to/genbank_file_tool.py sort \
 -o DM01.moved-breakpoint.gbf \
 -g ND1
 ```
+
+- Tips: You can also do this by hand with the `vim` command or any text editor by working on the `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta` file directly.
 
 ```bash
 $ ls -lhrt
