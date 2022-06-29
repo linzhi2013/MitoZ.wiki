@@ -84,6 +84,8 @@ drwxrwxr-x 4 gmeng   91 Jun 29 06:02 DM01.result
 -rw-r--r-- 1 gmeng 3.3M Jun 29 06:02 all.sh.e563317
 ```
 
+## 1. The raw data filtering step
+
 The **clean_data** directory:
 ```bash
 $ ls -lhrt clean_data/
@@ -105,6 +107,7 @@ You can have a look at the filter report files `DM01.QC.json` and `DM01.QC.html`
 
 In the `all.sh` script, we set `--data_size_for_mt_assembly 3`, so MitoZ extracted 3G bp data for us automatically from the clean data files, they are `sampling_3.0GB.clean_R1.fq.gz` and `sampling_3.0GB.clean_R2.fq.gz`, which were used for subsequent mitogenome assembly.
 
+## 2. The mitogenome assembly step
 
 The **mt_assembly** directory:
 ```bash
@@ -210,4 +213,12 @@ The header's meaning: `seqid position_of_the_sequence coverage`.
 If there are some very high or very low coverage, which may indicate there are Ns or repeats and need further check. The completeness will be further verified in the final visualization step, from the SVG/PNG files you can see the coverage distribution clearly (see later section). 
 
 
+## 3. The annotation step
 
+The **mt_annotation* directory:
+```bash
+$ ls -hlrt mt_annotation/
+total 8.0K
+drwxrwxr-x 3 gmeng gmeng 4.0K Jun 29 05:54 tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa
+drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.result
+```
