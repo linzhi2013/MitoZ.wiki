@@ -220,13 +220,13 @@ $ ls -lhrt  mt_assembly/DM01.megahit.result/DM01.megahit.overlap_information mt_
 -rw-rw-r-- 1 gmeng 17K Jun 29 05:50 mt_assembly/DM01.megahit.result/DM01.megahit.mitogenome.fa
 -rw-rw-r-- 1 gmeng 191 Jun 29 05:50 mt_assembly/DM01.megahit.result/DM01.megahit.overlap_information
 ```
-The `DM01.megahit.mitogenome.fa` file is the mitochondrial genome file, which will be used for subsequent analysis.
+**The `DM01.megahit.mitogenome.fa` file is the mitochondrial genome file, which will be used for subsequent analysis**.
 ```bash
 $ grep '>' mt_assembly/DM01.megahit.result/DM01.megahit.mitogenome.fa
 >k141_250555 topology=circular
 ```
 
-The `DM01.megahit.overlap_information` shows the overlapping information:
+**The `DM01.megahit.overlap_information` shows the overlapping information**:
 ```bash
 $ cat mt_assembly/DM01.megahit.result/DM01.megahit.overlap_information
 >k141_250555 overlap between 5' and 3' are 142bp
