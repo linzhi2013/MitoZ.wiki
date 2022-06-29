@@ -314,12 +314,12 @@ The input mitogenome file is renamed as `mt_annotation/tmp_DM01_DM01.megahit.mit
 The initial PCG annotation result file: 
 ```bash
 $ cat mt_annotation/tmp_DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.solar.genewise.gff.cds.position.cds`
->gi_NC_004387_ATP8_Oryzias_latipes_55_aa_Ref1:55aa	[mRNA]	locus=k141_250555:1840:2004:-
+>gi_NC_004387_ATP8_Homo_sapiens_55_aa_Ref1:55aa	[mRNA]	locus=k141_250555:1840:2004:-
 ATGCCCCAGTTAAATCCCGCCCCCTGATTTGCTATTATAATCTTTTCATG
 ACTAATCTTTTTAACAGTTATTCCACCTAAAGTCTTAGCTCACCACTTTC
 CTAATGAACCTACCCCCCAAAACGTAAAAAAATCAAAATCAGAAACCTGA
 ACCTGACCATGACTG
->gi_NC_004387_ND2_Oryzias_latipes_350_aa_Ref1:347aa	[mRNA]	locus=k141_250555:4891:5928:-
+>gi_NC_004387_ND2_Homo_sapiens_350_aa_Ref1:347aa	[mRNA]	locus=k141_250555:4891:5928:-
 ATGAATCCTTACGTCCTCTCAGCCTTACTAATAGGCCTAGGCCTTGGAAC
 CACAGTTACATTTGCTAGCTCCCACTGGTTATTAGCCTGGATAGGCCTTG
 AAATAAACACACTGGCCATCCTCCCTCTCATAGCACAACACCACCACCCC
@@ -589,7 +589,7 @@ ACCESSION
 VERSION
 KEYWORDS    .
 SOURCE      mitochondrion Homo sapiens
-  ORGANISM  Oryzias setnai
+  ORGANISM  Homo sapiens
             Unclassified.
 REFERENCE   1  (bases 1 to 16453)
   AUTHORS   MENG,G.
