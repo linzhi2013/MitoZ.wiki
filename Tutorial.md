@@ -91,6 +91,8 @@ drwxrwxr-x 4 gmeng   91 Jun 29 06:02 DM01.result
 -rw-r--r-- 1 gmeng 3.3M Jun 29 06:02 all.sh.e563317
 ```
 
+I will explain these files step by step.
+
 ## 1. The raw data filtering step
 
 The **clean_data** directory:
