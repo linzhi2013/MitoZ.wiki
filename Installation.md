@@ -380,7 +380,7 @@ Type "help", "copyright", "credits" or "license" for more information.
     - More data does not necessarily mean better mitogenome
     - Too many threads do not necessarily mean faster.
 
-- For Megahit (`--assembler megahit`), I tested with 16 threads and 15 G bp fastq data, and it took around 50 GB RAM, so you can use more data and threads with Megahit. While memory usage with more data seems not to be a big problem for Megahit, using more data does take more time, so  it is recommended to use less data to save time.
+- For Megahit (`--assembler megahit`), I tested with 16 threads and 15 G bp fastq data, and set `--memory 50`, and it took around 50 GB RAM, so you can use more data and threads with Megahit. While memory usage with more data seems not to be a big problem for Megahit, using more data does take more time, so  it is recommended to use less data to save time.
 
 - For Spades (`--assembler spades`), I did not record the RAM usage, may be similar to Megahit?
 
