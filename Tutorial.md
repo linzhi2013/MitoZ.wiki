@@ -72,7 +72,7 @@ You can then use the `top` or `htop` (https://anaconda.org/conda-forge/htop) com
 
 And wait for the running to finish.
 
-_Why do we check how much RAM MitoZ is using?_ Just to make sure if your servers have enough resources for it, and to know how many specimens you can run at the same time (especially if you run MitoZ locally).
+_Why do we check how much RAM MitoZ is using?_ Just to make sure if your servers have enough resources for it, and to know how many specimens you can run at the same time (especially if you run MitoZ locally). See also https://github.com/linzhi2013/MitoZ/wiki/Installation#4-about-the-thread-number-and-data-size.
 
 
 When the run finished, I got:
