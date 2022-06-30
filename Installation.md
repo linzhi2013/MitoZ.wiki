@@ -374,9 +374,17 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> exit()
 ```
 
-# 4. About the thread number
+# 4. About the thread number and data size
 
-Using 8 to 16 threads is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM for the assembly step.
+- For MitoAssemble (`--assembler mitoassemble`), using 8 to 16 threads + 2 to 8 G bp fastq data is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM (e.g. 150 GB) for the assembly step.
+    - More data does not necessarily mean better mitogenome
+    - Too many threads do not necessarily mean faster.
+
+- For Megahit (`--assembler megahit`), I tested with 16 threads and 15 G bp fastq data, and it took around 50 GB RAM, so you can use more data and threads with Megahit. While memory usage with more data seems not to be a big problem for Megahit, using more data does take more time, so  it is recommended to use less data to save time.
+
+- For Spades (`--assembler spades`), I did not record the RAM usage, may be similar to Megahit?
+
+
 
 ## How to check how much RAM MitoZ uses?
 
