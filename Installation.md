@@ -20,7 +20,15 @@ $ conda clean -y -a # in case something unknown interferes with our installation
 
 # It is a good idea to install MitoZ into an independent environment, i.e. 'mitozEnv' here!
 $ mamba create -n mitozEnv -c bioconda mitoz=3.4 # It's recommended to specify the version you want to install!
-# Note: You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4', so you can do 'mamba create -n mitoz3.4 -c bioconda mitoz=3.4'
+
+# Note: 
+# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4', 
+#.   so you can do 'mamba create -n mitoz3.4 -c bioconda mitoz=3.4'
+#
+# 2. You can also install MitoZ to a specific path, 
+#    like 'mamba create -p /share/pool/guanliang/soft/mitoz3.4 -c bioconda mitoz=3.4',
+#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.4' to activate the environment. 
+
 
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
 # If your MitoZ environment name is 'mitoz3.4', then you should do 'source activate mitoz3.4'!
@@ -39,10 +47,19 @@ If the above installation method does not work for you, you can try
 $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba env create -n mitozEnv  -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml
+$ mamba env create -n mitozEnv -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml
 $ conda activate mitozEnv
 
-# please download the newest version of MitoZ source code from https://github.com/linzhi2013/MitoZ/releases/
+# Note: 
+# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4', 
+#.   so you can do 'mamba env create -n mitoz3.4 -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml'
+#
+# 2. You can also install MitoZ to a specific path, 
+#    like 'mamba env create -p /share/pool/guanliang/soft/mitoz3.4 -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml',
+#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.4' to activate the environment. 
+
+
+# Next, please download the newest version of MitoZ source code from https://github.com/linzhi2013/MitoZ/releases/
 $ pip install ./mitoz-3.4.tar.gz 
 # or 
 $ tar -zxvf mitoz-3.4.tar.gz
