@@ -11,6 +11,7 @@ $ ls -hrtl
 
 The raw data 
 - Can be paired-end (PE) or single-end (SE)
+    - SE data does not work with the `--assembler megahit` option.
 
 - Generated typically by Illumina or BGISEQ
 
