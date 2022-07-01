@@ -732,6 +732,7 @@ mt1 6 6 1139
 Finally, the visualized mitogenome is in `circos.svg` and `circos.png`:
 ![circos](https://user-images.githubusercontent.com/6203542/176428863-f1eb6d3e-de72-46e1-bf92-39f5192fbcc7.png)
 
+See [Meanings of the different tracks on the Circos plot](https://github.com/linzhi2013/MitoZ/wiki/FAQ#meanings-of-the-different-tracks-on-the-circos-plot)
 
 ## 6. Broken genes
 Have a look at the `summary.txt` file:
