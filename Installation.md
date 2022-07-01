@@ -74,13 +74,11 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
 
-- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](#3-the-etetoolkit-database)
-
-# (https://github.com/linzhi2013/MitoZ/wiki/Installation#3-the-etetoolkit-database) section below.
+- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](#3-the-etetoolkit-database) section below.
 
     **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
 
-- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**5. Running the test dataset**](https://github.com/linzhi2013/MitoZ/wiki/Installation#5-running-the-test-dataset).
+- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**5. Running the test dataset**](#5-running-the-test-dataset).
 
 ### Location of the installation
 
@@ -171,7 +169,7 @@ You can test this solution and see if it works, and then leave some comments at 
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
 
-- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database) section below.
+- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](#3-the-etetoolkit-database) section below.
 
 
 Within the Singularity image, 
@@ -284,7 +282,7 @@ $ python3
 {'Arthropoda': [6656]}
 ```
 
-If the above works for you, then you are finished and can go to [**5. Running the test dataset**](https://github.com/linzhi2013/MitoZ/wiki/Installation#5-running-the-test-dataset). Otherwise, please read the below instructions.
+If the above works for you, then you are finished and can go to [**5. Running the test dataset**](#5-running-the-test-dataset). Otherwise, please read the below instructions.
 
 
 If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0
@@ -364,7 +362,7 @@ $ tar -zxvf etetoolkit.tgz
 **OR, you can upgrade MitoZ** 
 - via the `mamba env create -n mitozEnv -f mitozEnv.yaml` method (see the beginning) 
 - via the `mamba create -n mitozEnv -c bioconda mitoz=3.4` command (see the beginning) 
-- get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database.
+- get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of [**3-the-etetoolkit-database**](#3-the-etetoolkit-database).
 
 
 ## Upgrading the local database
