@@ -277,6 +277,7 @@ In your working directory (i.e. `$PWD`) (the fastq files should be in there),
 shell into the container:
 
     $ sudo docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz -h
+    $ sudo docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz-tools -h
 
 The `-v $PWD:$PWD` here means mounting your current host directory into `$PWD` of the Docker container. Multiple `-v` options can be used at the same time. **Only in this way, you can access the files under the `$PWD` within the docker container.** But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory.
 
