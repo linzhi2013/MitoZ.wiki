@@ -200,23 +200,23 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 
 ## Usage 1
 ```bash
-$ /path/to/MitoZ_v3.2.sif -h
+$ /path/to/MitoZ_v3.4.sif -h
 # for example, to use the `all` subcommand:
-$ /path/to/MitoZ_v3.2.sif all -h
+$ /path/to/MitoZ_v3.4.sif all -h
 
 # or 
-$ singularity run /path/to/MitoZ_v3.2.sif -h
-$ singularity run /path/to/MitoZ_v3.2.sif all -h
+$ singularity run /path/to/MitoZ_v3.4.sif -h
+$ singularity run /path/to/MitoZ_v3.4.sif all -h
 
 ```
 
 However, if you want to use the `mitoz-tools` command, you need to do it this way:
 ```bash
-$ singularity exec /path/to/MitoZ_v3.2.sif mitoz
-$ singularity exec /path/to/MitoZ_v3.2.sif mitoz-tools
+$ singularity exec /path/to/MitoZ_v3.4.sif mitoz
+$ singularity exec /path/to/MitoZ_v3.4.sif mitoz-tools
 
 # to use the `all` command of MitoZ with the `exec` command, do this:
-$ singularity exec /path/to/MitoZ_v3.2.sif mitoz all -h
+$ singularity exec /path/to/MitoZ_v3.4.sif mitoz all -h
 
 ```
 
@@ -231,7 +231,7 @@ $ cd /my/workdir/projectID
 
 # the below command assume your fastq files are located under the `/my/workdir/projectID` directory,
 # so within Singularity' shell, you can access these fastq files directly.
-$ singularity shell /path/to/MitoZ_v3.2.sif
+$ singularity shell /path/to/MitoZ_v3.4.sif
 # after login the container, it is just like you are in anther Linux machine,
 # so you can use the `mitoz` command directly:
 Singularity> which mitoz
@@ -245,7 +245,7 @@ Singularity> exit
 # However, if your fastq files are located at another places, say `/my/workdir/raw_data_dir`,
 # to let MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
 $ cd /my/workdir/projectID
-$ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.2.sif
+$ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.4.sif
 
 ```
 
@@ -255,7 +255,7 @@ Do this only if you want to **customize your PCG annotation database**, see http
 
 ```bash
 $ mkidr ~/mitoz_custom_db/
-$ singularity shell /path/to/MitoZ_v3.2.sif
+$ singularity shell /path/to/MitoZ_v3.4.sif
 Singularity> cp -r /app/anaconda/lib/python3.9/site-packages/mitoz/profiles ~/mitoz_custom_db
 Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
@@ -318,7 +318,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 If you are using the Singularity image, you need to shell into the container first:
 
 ```bash
-$ singularity shell /path/to/MitoZ_v3.2.sif
+$ singularity shell /path/to/MitoZ_v3.4.sif
 Singularity> python3
 Singularity> Python 3.9.7 (default, Sep 16 2021, 08:50:36)
 Singularity> [Clang 10.0.0 ] :: Anaconda, Inc. on darwin
@@ -334,7 +334,7 @@ Singularity> exit
 ```bash
 $ conda activate mitozEnv
 # or shell into the singularity container:
-# $ singularity shell /path/to/MitoZ_v3.2.sif
+# $ singularity shell /path/to/MitoZ_v3.4.sif
 
 $ python3
 >>> from ete3 import NCBITaxa
