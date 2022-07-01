@@ -285,7 +285,8 @@ $ python3
 If the above works for you, then you are finished and can go to [**5. Running the test dataset**](https://github.com/linzhi2013/MitoZ/wiki/Installation#5-running-the-test-dataset). Otherwise, please read the below instructions.
 
 
-If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d).
+If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0
+ or from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d).
 
 Then execute:
 ```bash
@@ -350,7 +351,8 @@ sqlite3.IntegrityError: UNIQUE constraint failed: synonym.spname, synonym.taxid
 
 There are some bugs in the ETE 3.1.1 package, you got this problem because you installed MitoZ (**<= 3.3**) via `conda` or `mamba` commands, and unfortunately, at the early builds on BioConda, I wrongly specified `ete3=3.1.1`, I should use `ete3>=3.1.2` instead. 
 
-In this case, you can download my **pre-build version of the etetoolkit database** (filename: `etetoolkit.tgz`) from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
+In this case, you can download my **pre-build version of the etetoolkit database** (filename: `etetoolkit.tgz`) from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0
+ or from https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d), and then:
 ```bash
 $ mv /path/to/etetoolkit.tgz ~
 $ cd ~
