@@ -74,7 +74,7 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
 
-- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](https://github.com/linzhi2013/MitoZ/wiki/Installation/#3-the-etetoolkit-database) section below.
+- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**3. The Etetoolkit database**](https://github.com/linzhi2013/MitoZ/wiki/Installation#3-the-etetoolkit-database) section below.
 
     **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
 
