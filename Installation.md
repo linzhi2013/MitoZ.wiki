@@ -173,6 +173,18 @@ Note: according to the official documentation (Oct. 2019), the Singularity must 
 
 And the Singularity installed via conda (e.g. `conda install -c bioconda singularity`) may not work (at least when installing as normal users)!
 
+_How about Singularity on Mac and Windows?_
+
+MitoZ only runs on Linux systems, although some of its functions can now run on Mac or Windows.
+
+*Why do we want to run MitoZ on Mac and Windows?* There are two main reasons: 
+(1) With the two new [*de novo* assemblers](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) and small datasets, it is now possible to perform mitogenome assembly on a Mac or Windows with 16GB or 32GB RAM theoretically; 
+(2) and actually only the `mitoz all` and `mitoz assemble` commands need much memory, all the other commands (`mitoz filter/findmitoscaf/annotate/visualize or `mitoz-tools`) need very little memory and thus can run on normal Mac or Windows (e.g. with 8GB RAM), and sometimes for these analyses, you do not want to upload the data to a Linux server.
+
+The easiest way to run fully functional MitoZ on Mac and Windows is to use Singularity (https://sylabs.io/). Any platform on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](#3-docker).
+
+For the installation of Singularity on Mac or Windows, please refer to https://docs.sylabs.io/guides/3.2/user-guide/installation.html#install-on-windows-or-mac.
+
 ## 2.2 Download the MitoZ image
 
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
@@ -247,17 +259,7 @@ Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
 
-## Singularity on Mac and Windows
 
-MitoZ only runs on Linux systems, although some of its functions can now run on Mac or Windows.
-
-*Why do we want to run MitoZ on Mac and Windows?* There are two main reasons: 
-(1) With the two new [*de novo* assemblers](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) and small datasets, it is now possible to perform mitogenome assembly on a Mac or Windows with 16GB or 32GB RAM theoretically; 
-(2) and actually only the `mitoz all` and `mitoz assemble` commands need much memory, all the other commands (`mitoz filter/findmitoscaf/annotate/visualize or `mitoz-tools`) need very little memory and thus can run on normal Mac or Windows (e.g. with 8GB RAM), and sometimes for these analyses, you do not want to upload the data to a Linux server.
-
-The easiest way to run fully functional MitoZ on Mac and Windows is to use Singularity (https://sylabs.io/). Any platform on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](https://www.docker.com/).
-
-For the installation of Singularity on Mac or Windows, please refer to https://docs.sylabs.io/guides/3.2/user-guide/installation.html#install-on-windows-or-mac.
 
 # 3. Docker
 
