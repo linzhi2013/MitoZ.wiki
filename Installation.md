@@ -78,7 +78,7 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
     **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
 
-- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**5. Running the test dataset**](#5-running-the-test-dataset).
+- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**6. Running the test dataset**](#6-running-the-test-dataset).
 
 ### Location of the installation
 
@@ -341,7 +341,7 @@ $ python3
 {'Arthropoda': [6656]}
 ```
 
-If the above works for you, then you are finished and can go to [**5. Running the test dataset**](#5-running-the-test-dataset). Otherwise, please read the below instructions.
+If the above works for you, then you are finished and can go to [**6. Running the test dataset**](#6-running-the-test-dataset). Otherwise, please read the below instructions.
 
 
 If you have trouble downloading and installing the Etetoolkit database, you can download the `taxdump.tar.gz` file or my pre-built database from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0
@@ -452,7 +452,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> exit()
 ```
 
-# 4. About the thread number and data size
+# 5. About the thread number and data size
 
 - For MitoAssemble (`--assembler mitoassemble`), using 8 to 16 threads + 2 to 8 G bp fastq data is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM (e.g. 150 GB) for the assembly step.
     - More data does not necessarily mean better mitogenome
@@ -472,7 +472,7 @@ You can use the `top` or `htop` (recommended; https://anaconda.org/conda-forge/h
 
 
 
-# 5. Running the test dataset
+# 6. Running the test dataset
 
 Before applying MitoZ to your own samples, it is important to run MitoZ on the test dataset.
 
