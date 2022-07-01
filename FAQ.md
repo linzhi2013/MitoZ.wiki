@@ -62,3 +62,7 @@ MitoZ performs best when the WGS data consisting a single species. However, Mito
 
 So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` each sequence separately, they might correspond to different species.
 
+# Meanings of the different tracks on the Circos plot
+
+They are explained at the help instruction of the `mitoz visualize` command, see https://github.com/linzhi2013/MitoZ/wiki/The-%27visualize%27-subcommand or execute `$ mitoz visualize -h` to see it.
+
