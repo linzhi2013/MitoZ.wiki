@@ -163,7 +163,7 @@ You can test this solution and see if it works, and then leave some comments at 
 - Another user reported that after she installed a new Conda, the problem got solved without changing the Perl version (i.e. using 5.26).
 
 
-**Finally, if the above methods don't work with you, then don't waste your time on them, try to use the [Singularity images](#2-singularity) or [Docker images](#3-docker) instead.**
+_**Finally, if the above methods don't work for you, then don't waste your time on them, try to use the [Singularity images](#2-singularity) or [Docker images](#3-docker) instead.**_
 
 
 # 2. Singularity
