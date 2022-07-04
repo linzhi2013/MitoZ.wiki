@@ -167,7 +167,7 @@ _**Finally, if the above methods don't work for you, then don't waste your time 
 
 # 2. Conda-Pack
 
-If you don't want to deal with the Perl module missing problems, you can try this method before going to [Singularity images](#2-singularity) or [Docker images](#3-docker).
+If you don't want to deal with the Perl module missing problems, you can try this method before going to [Singularity images](#2-singularity) or [Docker images](#3-docker). This method is also useful if your server is not able to access the Internet.
 
 Here I packaged the whole conda environment (including all files) into a file named `mitoz3.4.tar.gz` using the Conda-Pack tool (https://conda.github.io/conda-pack/).
 
