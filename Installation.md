@@ -529,3 +529,5 @@ $ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.2.
 $ conda activate mitozEnv
 $ mitoz all --fq1 test.1.fq.gz  --fq2 test.2.fq.gz --outprefix ttt --clade Arthropoda --data_size_for_mt_assembly 0 --assembler megahit --requiring_taxa Arthropoda
 ```
+
+You can then analyze your samples by following the [Tutorial](https://github.com/linzhi2013/MitoZ/wiki/Tutorial)
