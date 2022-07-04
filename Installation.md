@@ -165,6 +165,45 @@ You can test this solution and see if it works, and then leave some comments at 
 
 _**Finally, if the above methods don't work for you, then don't waste your time on them, try to use the [Singularity images](#2-singularity) or [Docker images](#3-docker) instead.**_
 
+# 2. Conda-Pack
+
+If you don't want to deal with the Perl module missing problems, you can try this method before going to [Singularity images](#2-singularity) or [Docker images](#3-docker).
+
+Here I packaged the whole conda environment (including all files) into a file named `mitoz3.4.tar.gz` using the Conda-Pack tool (https://conda.github.io/conda-pack/).
+
+I created this environment on a Linux machine, thus it should also work on another Linux machine.
+
+Firstly, can download the `mitoz3.4.tar.gz` file from Dropbox (https://www.dropbox.com/sh/lcrz1cufew8ormx/AAA6sR23IxajzpdEapMCtHALa?dl=0).
+
+Next, 
+
+```bash
+
+# Choose a directory on your machine for the installation of MitoZ, e.g. '~/soft/mitoz3.4'
+$ mkdir -p ~/soft/mitoz3.4
+
+# then unpack mitoz3.4.tar.gz into this target directory 
+$ tar -xzf /path/to/downloaded/mitoz3.4.tar.gz -C ~/soft/mitoz3.4
+
+# Activate the environment
+$ source ~/soft/mitoz3.4/bin/activate
+
+# Cleanup prefixes from in the active environment.
+# Note that this command can also be run without activating the environment
+# as long as some version of python is already installed on the machine.
+(mitoz3.4) $ conda-unpack
+
+# At this point the environment is exactly as if you installed it here
+# using conda directly. All scripts should work fine.
+(mitoz3.4) $ mitoz -h
+(mitoz3.4) $ mitoz-tools -h
+
+# Deactivate the environment to remove it from your path when your finish MitoZ analysis
+(mitoz3.4) $ source ~/soft/mitoz3.4/bin/deactivate
+```
+
+Please refer to https://conda.github.io/conda-pack/ for more details.
+
 
 # 2. Singularity
 
