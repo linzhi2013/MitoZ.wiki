@@ -377,15 +377,15 @@ The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/pyt
 
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
 
-- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**4. The Etetoolkit database**](#4-the-etetoolkit-database) section below.
-
-    **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
-
-- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**6. Running the test dataset**](#6-running-the-test-dataset).
-
-
 
 # 6. The Etetoolkit database
+
+- After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. 
+
+- **Warning: it is reported that a broken etetoolkit (NCBI Taxonomy) database would result in some PCGs not annotated (https://github.com/linzhi2013/MitoZ/issues/89), or MitoZ getting "Error" during the run (e.g. during the `findmitoscaf` step). Thus, please make sure this database works well before running MitoZ.** 
+
+- It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**8. Running the test dataset**](#8-running-the-test-dataset).
+
 
 ## 6.1 Installation of the etetoolkit database
 
