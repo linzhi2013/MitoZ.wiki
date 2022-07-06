@@ -26,7 +26,7 @@ For the installation of Singularity on Mac or Windows, please refer to https://d
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
 
-- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**4. The Etetoolkit database**](#4-the-etetoolkit-database) section below.
+- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#6-the-etetoolkit-database) section below.
 
 
 Within the Singularity image, 
@@ -172,7 +172,7 @@ $ source ~/soft/mitoz3.4/bin/activate
 
 Please refer to https://conda.github.io/conda-pack/ for more details.
 
-Now you can go to install the [Etetoolkit database](#4-the-etetoolkit-database)
+Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
 
 
 
@@ -221,6 +221,9 @@ $ mitoz # all subcommands are within this command now!
 
 $ mitoz-tools # some useful tools for mitochondrial genome analysis
 ```
+
+Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
+
 
 ## 4.3 Location of the installation
 
@@ -356,6 +359,8 @@ $ python3 setup.py install
 # finally, check
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 ```
+
+Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
 
 ## 5.4 Location of the installation
 
