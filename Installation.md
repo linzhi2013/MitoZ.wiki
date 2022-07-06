@@ -516,8 +516,7 @@ $ tar -zxvf etetoolkit.tgz
 
 
 ## 6.2 Upgrading the local database
-
-See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
+When you want to upgrade the etetoolkit database you can check this. See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
 
 ```bash
 $ python3
