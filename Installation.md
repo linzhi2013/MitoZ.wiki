@@ -1,4 +1,4 @@
-The easiest way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of installation troubles.
+The easiest way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of potential installation troubles.
 
 # 1. Docker
 
