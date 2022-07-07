@@ -40,6 +40,57 @@ In the container,
 
 To learn more about Docker usage, please go to https://docs.docker.com/.
 
+## 1.5 Installation location with the Docker image
+
+With the Docker image, MitoZ is installed `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`:
+```bash
+root@cb99de738f74:/Users/gmeng# ls -lhrt /app/anaconda/lib/python3.9/site-packages/mitoz
+total 48K
+-rw-rw-r-- 2 root root   12 Jun 10 08:54 __init__.py
+-rw-rw-r-- 2 root root 3.2K Jun 10 08:54 MitoZ.py
+drwxr-xr-x 4 root root 4.0K Jul  1 13:47 annotate
+drwxr-xr-x 3 root root 4.0K Jul  1 13:47 utility
+drwxr-xr-x 4 root root 4.0K Jul  1 13:47 assemble
+drwxr-xr-x 3 root root 4.0K Jul  1 13:47 all
+drwxr-xr-x 3 root root 4.0K Jul  1 13:47 visualize
+drwxr-xr-x 7 root root 4.0K Jul  1 13:47 tools
+drwxr-xr-x 6 root root 4.0K Jul  1 13:47 profiles
+drwxr-xr-x 4 root root 4.0K Jul  1 13:47 findmitoscaf
+drwxr-xr-x 3 root root 4.0K Jul  1 13:47 filter
+drwxr-xr-x 2 root root 4.0K Jul  1 13:47 __pycache__
+```
+
+And MitoZ's database is at:
+```bash
+root@cb99de738f74:/Users/gmeng# ls -lhrt /app/anaconda/lib/python3.9/site-packages/mitoz/profiles/
+total 16K
+-rw-rw-r-- 2 root root    0 Jun 10 08:54 __init__.py
+drwxr-xr-x 2 root root 4.0K Jul  1 13:47 rRNA_CM
+drwxr-xr-x 2 root root 4.0K Jul  1 13:47 MT_database
+drwxr-xr-x 2 root root 4.0K Jul  1 13:47 CDS_HMM
+drwxr-xr-x 2 root root 4.0K Jul  1 13:47 __pycache__
+```
+
+If you want to copy this database out of the Docker image, do:
+```bash
+$ cd ~
+$ mkdir mitoz_custom_db
+$ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4 
+$ cp -a /app/anaconda/lib/python3.9/site-packages/mitoz/profiles mitoz_custom_db
+$ exit
+
+# this way, the 'profiles' directory is copied to the  'mitoz_custom_db' of your host machine.
+
+# Later, if you want to use the '--profiles_dir' option, you need to use the Docker's '-v' option
+# to map this host's 'mitoz_custom_db' directory into the Docker container via
+
+$ docker run -v $PWD:$PWD -v ~/mitoz_custom_db:/mitoz_custom_db -w $PWD --rm -it guanliangmeng/mitoz:3.4
+# the within the Docker container:
+$ mitoz --profiles_dir /mitoz_custom_db <other options>
+
+```
+
+See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
 # 2. Singularity
 
