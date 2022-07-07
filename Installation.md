@@ -85,9 +85,9 @@ $ exit
 # Later, if you want to use the '--profiles_dir' option, you need to use the Docker's '-v' option
 # to map this host's 'mitoz_custom_db' directory into the Docker container via
 
-$ docker run -v $PWD:$PWD -v ~/mitoz_custom_db:/mitoz_custom_db -w $PWD --rm -it guanliangmeng/mitoz:3.4
+$ docker run -v $PWD:$PWD -v ~/mitoz_custom_db:/mitoz_custom_db/ -w $PWD --rm -it guanliangmeng/mitoz:3.4
 # then within the Docker container:
-root@cb99de738f74:/Users/gmeng# mitoz --profiles_dir /mitoz_custom_db <other options>
+root@cb99de738f74:/Users/gmeng# mitoz --profiles_dir /mitoz_custom_db/profiles <other options>
 
 ```
 
