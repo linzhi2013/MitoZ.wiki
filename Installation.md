@@ -1,6 +1,9 @@
-The most easy way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of installation troubles.
+The easiest way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of installation troubles.
 
 # 1. Docker
+
+Any platform (e.g. Mac or Windows) on which Docker is able to run should be able to run MitoZ via the MitoZ Docker image. This also applies to [Singularity](#2-singularity).
+
 
 ## 1.1 Install Docker
 
@@ -56,7 +59,7 @@ MitoZ only runs on Linux systems, although some of its functions can now run on 
 (1) With the two new [*de novo* assemblers](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) and small datasets, it is now possible to perform mitogenome assembly on a Mac or Windows with 16GB or 32GB RAM theoretically; 
 (2) and actually only the `mitoz all` and `mitoz assemble` commands need much memory, all the other commands (`mitoz filter/findmitoscaf/annotate/visualize or `mitoz-tools`) need very little memory and thus can run on normal Mac or Windows (e.g. with 8GB RAM), and sometimes for these analyses, you do not want to upload the data to a Linux server.
 
-The easiest way to run fully functional MitoZ on Mac and Windows is to use Singularity (https://sylabs.io/). **Any platform on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](#3-docker)**.
+Any platform on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](#3-docker).
 
 For the installation of Singularity on Mac or Windows, please refer to https://docs.sylabs.io/guides/3.2/user-guide/installation.html#install-on-windows-or-mac.
 
