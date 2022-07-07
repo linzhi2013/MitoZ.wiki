@@ -137,7 +137,7 @@ Singularity> exit
 
 # 3. Conda-Pack
 
-The installation of MitoZ via [Conda](#4-conda) often has the missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) and [Docker images](#2-docker) methods first. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
+The installation of MitoZ via [Conda](#4-conda) often has the missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
 
 Here I packaged the whole conda environment (including all files) into a file named `mitoz3.4.tar.gz` using the Conda-Pack tool (https://conda.github.io/conda-pack/).
 
