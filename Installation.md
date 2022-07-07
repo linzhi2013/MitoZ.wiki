@@ -197,6 +197,8 @@ $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than
 
 ## 4.2 Installation of MitoZ
 
+Conda version of MitoZ currently only fully functionally runs on Linux.
+
 ```bash
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
