@@ -44,6 +44,7 @@ To learn more about Docker usage, please go to https://docs.docker.com/.
 
 With the Docker image, MitoZ is installed `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`:
 ```bash
+$ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4
 root@cb99de738f74:/Users/gmeng# ls -lhrt /app/anaconda/lib/python3.9/site-packages/mitoz
 total 48K
 -rw-rw-r-- 2 root root   12 Jun 10 08:54 __init__.py
@@ -76,7 +77,7 @@ If you want to copy this database out of the Docker image, do:
 $ cd ~
 $ mkdir mitoz_custom_db
 $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4 
-$ cp -a /app/anaconda/lib/python3.9/site-packages/mitoz/profiles mitoz_custom_db
+root@cb99de738f74:/Users/gmeng# cp -a /app/anaconda/lib/python3.9/site-packages/mitoz/profiles mitoz_custom_db
 $ exit
 
 # this way, the 'profiles' directory is copied to the  'mitoz_custom_db' of your host machine.
@@ -85,8 +86,8 @@ $ exit
 # to map this host's 'mitoz_custom_db' directory into the Docker container via
 
 $ docker run -v $PWD:$PWD -v ~/mitoz_custom_db:/mitoz_custom_db -w $PWD --rm -it guanliangmeng/mitoz:3.4
-# the within the Docker container:
-$ mitoz --profiles_dir /mitoz_custom_db <other options>
+# then within the Docker container:
+root@cb99de738f74:/Users/gmeng# mitoz --profiles_dir /mitoz_custom_db <other options>
 
 ```
 
