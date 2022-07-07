@@ -2,10 +2,9 @@ The easiest way to install MitoZ is to use Singularity and Docker MitoZ images, 
 
 # 1. Docker
 
-Any platform (e.g. Mac or Windows) on which Docker is able to run should be able to run MitoZ via the MitoZ Docker image. This also applies to [Singularity](#2-singularity).
-
-
 ## 1.1 Install Docker
+
+Any platform (e.g. Mac or Windows) on which Docker is able to run should be able to run MitoZ via the MitoZ Docker image. This also applies to [Singularity](#2-singularity).
 
 Please refer to https://docs.docker.com/.
 
