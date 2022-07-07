@@ -1,8 +1,47 @@
 The most easy way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of installation troubles.
 
-# 1. Singularity
+# 1. Docker
 
-## 1.1 Install Singularity
+## 1.1 Install Docker
+
+Please refer to https://docs.docker.com/.
+
+## 1.2 Download the MitoZ container
+
+    $ docker pull guanliangmeng/mitoz:3.4
+
+- with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
+
+## 1.3 Run the container
+
+In your working directory (i.e. `$PWD`) (the fastq files should be in there),
+shell into the container:
+
+    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz -h
+    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz-tools -h
+
+The `-v $PWD:$PWD` here means mounting your current host directory into `$PWD` of the Docker container. Multiple `-v` options can be used at the same time. **Only in this way, you can access the files under the `$PWD` within the docker container.** But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory.
+
+## 1.4 You can also `shell` into  the container
+
+In your **host** working directory (i.e. `$PWD`) (**the fastq files should be in there**),
+shell into the container:
+
+    $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4 
+
+In the container,
+
+    $ mitoz
+
+    $ mitoz-tools
+
+
+To learn more about Docker usage, please go to https://docs.docker.com/.
+
+
+# 2. Singularity
+
+## 2.1 Install Singularity
 See [https://www.sylabs.io/docs/](https://www.sylabs.io/docs/) for instructions to install Singularity.
 
 Note: according to the official documentation (Oct. 2019), the Singularity must be installed with root privilege.
@@ -21,7 +60,7 @@ The easiest way to run fully functional MitoZ on Mac and Windows is to use Singu
 
 For the installation of Singularity on Mac or Windows, please refer to https://docs.sylabs.io/guides/3.2/user-guide/installation.html#install-on-windows-or-mac.
 
-## 1.2 Download the MitoZ image
+## 2.2 Download the MitoZ image
 
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
@@ -32,7 +71,7 @@ You can download a pre-built Singularity (https://sylabs.io/) image from https:/
 Within the Singularity image, 
 MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
 
-## 1.3 Usage 1
+## 2.3 Usage 1
 ```bash
 $ /path/to/MitoZ_v3.4.sif -h
 # for example, to use the `all` subcommand:
@@ -57,7 +96,7 @@ $ singularity exec /path/to/MitoZ_v3.4.sif mitoz all -h
 Or, you can also 'shell' into the container, as shown by **Usage 2** below. 
 
 
-## 1.4 Usage 2 
+## 2.4 Usage 2 
 ```bash
 $ mkdir -p /my/workdir/projectID
 $ cd /my/workdir/projectID
@@ -82,7 +121,7 @@ $ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.4.sif
 
 ```
 
-## 1.5 Copy MitoZ's database out of the Singularity container
+## 2.5 Copy MitoZ's database out of the Singularity container
 
 Do this only if you want to **customize your PCG annotation database**, see https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database for more details.
 
@@ -93,45 +132,6 @@ Singularity> cp -r /app/anaconda/lib/python3.9/site-packages/mitoz/profiles ~/mi
 Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
-
-
-
-# 2. Docker
-
-## 2.1 Install Docker
-
-Please refer to https://docs.docker.com/.
-
-## 2.2 Download the MitoZ container
-
-    $ docker pull guanliangmeng/mitoz:3.4
-
-## 2.3 Run the container
-
-In your working directory (i.e. `$PWD`) (the fastq files should be in there),
-shell into the container:
-
-    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz -h
-    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz-tools -h
-
-The `-v $PWD:$PWD` here means mounting your current host directory into `$PWD` of the Docker container. Multiple `-v` options can be used at the same time. **Only in this way, you can access the files under the `$PWD` within the docker container.** But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory.
-
-## 2.4 You can also `shell` into  the container
-
-In your **host** working directory (i.e. `$PWD`) (**the fastq files should be in there**),
-shell into the container:
-
-    $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4 
-
-In the container,
-
-    $ mitoz
-
-    $ mitoz-tools
-
-
-To learn more about Docker usage, please go to https://docs.docker.com/.
-
 
 # 3. Conda-Pack
 
