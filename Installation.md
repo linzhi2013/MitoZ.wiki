@@ -40,7 +40,7 @@ In the container,
 
 To learn more about Docker usage, please go to https://docs.docker.com/.
 
-## 1.5 Installation location with the Docker image
+## 1.5 Installation location within the Docker image
 
 With the Docker image, MitoZ is installed `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`:
 ```bash
