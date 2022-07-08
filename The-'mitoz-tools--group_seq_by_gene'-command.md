@@ -32,7 +32,16 @@ For content format (per line) is:
 sampleID /path/to/the/fasta_file
 ```
 
-The `sampleID` of the first column will be added to the beginning of the sequencing title of the resulting files.
+- The `sampleID` of the first column will be added to the beginning of the sequencing title of the resulting files.
+- The second column is the path to the fasta format files, which can be any of them:
+    ```
+    -rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
+    -rw-rw-r-- 1 gmeng  12K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
+    -rw-rw-r-- 1 gmeng 2.6K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
+    -rw-rw-r-- 1 gmeng 2.7K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.rrna.fasta
+    -rw-rw-r-- 1 gmeng  17K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.fasta
+   -rw-rw-r-- 1 gmeng 4.3K Jun 29 05:54 DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta
+   ```
 
 Then execute:
 ```bash
