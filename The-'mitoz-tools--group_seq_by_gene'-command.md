@@ -104,8 +104,7 @@ You can change the `-p` to any other string, say, your project ID.
 You can also change the delimiter of the sequence title to other strings, for example, I don't want the `DM01` being connected to the `COX1`:
 ```bash
 $ mitoz-tools  group_seq_by_gene -r gene_f_list -d ' ' -p MitoZ
-```
-```bash
+
 $ grep '>' MitoZ.gene-COX1.fa
 >DM01 COX1;len=1557;[2925:4482](-)
 >DM02 COX1;len=1557;[2925:4482](-)
