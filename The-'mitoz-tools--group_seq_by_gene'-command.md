@@ -3,7 +3,7 @@ To group the gene sequences of different samples into different files by genes.
 
 ```bash
 $ mitoz-tools  group_seq_by_gene -h
-usage: mitoz-tools group_seq_by_gene [-h] [-r <file>] [-d <str>] [-p <str>]
+usage: mitoz-tools group_seq_by_gene [-h] [-r <file>] [-d <str>] [-p <str>] [-clean_header]
 
 To group the gene sequences of different samples into different files by genes.
 
@@ -13,11 +13,13 @@ MitoZ: a toolkit for animal mitochondrial genome assembly, annotation
 and visualization, Nucleic Acids Research, https://doi.org/10.1093/nar/gkz173
 
 optional arguments:
-  -h, --help  show this help message and exit
-  -r <file>   the gene file list. Per-line format: Abbreviation geneFilePath. The abbreviation will be added to
-              the seqid to indicate different samples.
-  -d <str>    the delimiter between the abbreviation and the seqid [;]
-  -p <str>    the prefix of all result files [MitoZ]
+  -h, --help     show this help message and exit
+  -r <file>      the gene file list. Per-line format: Abbreviation geneFilePath. The abbreviation will be added
+                 to the seqid to indicate different samples.
+  -d <str>       the delimiter between the abbreviation and the seqid [;]
+  -p <str>       the prefix of all result files [MitoZ]
+  -clean_header  Only shows the 'Abbreviation' in the sequence header [False]
+
 ```
 
 # Usage
@@ -107,6 +109,15 @@ $ mitoz-tools  group_seq_by_gene -r gene_f_list -d ' ' -p MitoZ
 $ grep '>' MitoZ.gene-COX1.fa
 >DM01 COX1;len=1557;[2925:4482](-)
 >DM02 COX1;len=1557;[2925:4482](-)
+```
+
+If you want a clean sequence header:
+```bash
+$ mitoz-tools  group_seq_by_gene -r gene_f_list -p MitoZ -clean_header
+
+$ grep '>' MitoZ.gene-COX1.fa
+>DM01
+>DM02
 ```
 
 Now you can use the `MitoZ.gene-*.fa` files for subsequent analysis, e.g. to perform multiple sequence alignment with the MAFFT program.
