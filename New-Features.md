@@ -23,7 +23,7 @@ The two programs also support limiting the RAM usage via the `--memory` option, 
 
 To specify a specific assembler, use the `--assembler` option. 
 
-**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+**Warning: `--assembler spades` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
 
 Don't forget to cite them when you use them for mitogenome assembly:
 
