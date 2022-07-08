@@ -1,4 +1,4 @@
-You need to find the following files for submitting mitogenomes to GenBank:
+You need to find the following files for submitting mitogenomes to GenBank (https://www.ncbi.nlm.nih.gov/genbank/tbl2asn2/#Template):
 
 1. `*_mitoscaf.fa.tbl`
 
@@ -43,3 +43,5 @@ TTTTTTTTCCTTTGTTAATGTAGCTTATAGAAAGCAAAGCACTGAAA
 Note that now there is a space in the `>C3892882 ;len=16309`
 
 Then go to https://submit.ncbi.nlm.nih.gov/about/bankit/ to submit your mitogenome.
+
+If you want to use the 'sqn' file for submission, please refer to https://github.com/linzhi2013/MitoZ/issues/153.
