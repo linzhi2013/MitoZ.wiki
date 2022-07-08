@@ -1,3 +1,6 @@
+To group the gene sequences of different samples into different files by genes.
+
+
 ```bash
 $ mitoz-tools  group_seq_by_gene -h
 usage: mitoz-tools group_seq_by_gene [-h] [-r <file>] [-d <str>] [-p <str>]
@@ -95,3 +98,5 @@ $ grep '>' MitoZ.gene-COX1.fa
 >DM01 COX1;len=1557;[2925:4482](-)
 >DM02 COX1;len=1557;[2925:4482](-)
 ```
+
+Now you can use the `MitoZ.gene-*.fa` files for subsequent analysis, e.g. to perform multiple sequence alignment with the MAFFT program.
