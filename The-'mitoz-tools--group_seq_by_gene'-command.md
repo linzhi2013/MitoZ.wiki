@@ -20,7 +20,8 @@ optional arguments:
   -p <str>    the prefix of all result files [MitoZ]
 ```
 
-Prepare a file (e.g. `gene_f_list`) whose content looks like this:
+# Usage
+Prepare a file (e.g. called `gene_f_list`) whose content looks like this:
 ```bash
 DM01 DM01/DM01.result/DM01.DM01.megahit.mitogenome.fa.result/DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
 DM02 DM02/DM02.result/DM02.DM02.megahit.mitogenome.fa.result/DM02_DM02.megahit.mitogenome.fa_mitoscaf.fa.gbf.gene.fasta
