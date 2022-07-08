@@ -23,7 +23,7 @@ Usages:
 * [[Upload to GenBank]]
 
 MitoZ-tools:
-* [[The 'mitoz tools' command]]
+* [[Overview: The 'mitoz tools' command]]
 * [[The-'mitoz-tools--group_seq_by_gene'-command]]
 * [[The 'mitoz tools bold_identification' command]]
 * [[The 'mitoz tools circle_check' command]]
