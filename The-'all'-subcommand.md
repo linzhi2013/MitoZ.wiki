@@ -175,7 +175,7 @@ mitoz all \
 
 ### 2. Single-end (SE) fastq data
 
-- SE data does not work with the `--assembler megahit ` option.
+- SE data does not work with the `--assembler spades ` option.
 
 Use mitoassemble for assembly:
 ```bash
@@ -208,7 +208,7 @@ mitoz all \
 --requiring_taxa Chordata \
 --genetic_code 2 \
 --fq1 $fq1 \
---assembler spades
+--assembler megahit
 ```
 
 ### More about mitoassemble
