@@ -1,3 +1,5 @@
+A quick way to check whether the sequences are circular.
+
 
 ```bash
 $ mitoz-tools circle_check -h
