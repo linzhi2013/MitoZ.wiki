@@ -163,7 +163,7 @@ $ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -h
 ```
 
 
-Or, you can also 'shell' into the container, as shown by **Usage 2** below. 
+You can also 'shell' into the container, as shown by **Usage 2** below. 
 
 
 ## 2.4 Usage 2 
@@ -171,10 +171,10 @@ Or, you can also 'shell' into the container, as shown by **Usage 2** below.
 $ mkdir -p /my/workdir/projectID
 $ cd /my/workdir/projectID
 
-# the below command assume your fastq files are located under the `/my/workdir/projectID` directory,
-# so within Singularity' shell, you can access these fastq files directly.
+# the below command assumes your fastq files are located under the `/my/workdir/projectID` directory,
+# so within Singularity's shell, you can access these fastq files directly.
 $ singularity shell /path/to/MitoZ_v3.4.sif
-# after login the container, it is just like you are in anther Linux machine,
+# after login the container, it is just like you are in another Linux machine,
 # so you can use the `mitoz` command directly:
 Singularity> which mitoz
 /app/anaconda/bin/mitoz
@@ -184,10 +184,10 @@ Singularity> mitoz-tools -h
 # After you finish the analysis, use the `exit` command to exit the container:
 Singularity> exit
 
-# However, if your fastq files are located at another places, say `/my/workdir/raw_data_dir`,
-# to let MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
+# However, if your fastq files are located at other places, say `/pool/data/`,
+# to let the MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
 $ cd /my/workdir/projectID
-$ singularity shell --bind /my/workdir/raw_data_dir  /path/to/MitoZ_v3.4.sif
+$ singularity shell --bind /pool/data/  /path/to/MitoZ_v3.4.sif
 
 ```
 
