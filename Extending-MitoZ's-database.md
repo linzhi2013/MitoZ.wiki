@@ -63,6 +63,12 @@ After you update the files within the `~/mitoz_custom_db/profiles/`, **when you 
 $ mitoz annotate --thread_number 8 --fastafiles YOUR_mito_genome.fasta --profiles_dir ~/mitoz_custom_db/profiles  --genetic_code 5 --clade Arthropoda
 ```
 
+_What if you got errors with the `--profiles_dir` option?_ For example, 
+```bash
+FileNotFoundError: [Errno 2] No such file or directory: '03_anno_Option_1_test.fasta_mitoscaf.fa.solar.genewise.gff.cds.position.cds
+```
+Make sure the value of your `--profiles_dir` option is correct, right under the path there should be `CDS_HMM`, `rRNA_CM`, and `MT_database` directories.
+
 ## Which file to be edited?
 
 Have a look at https://github.com/linzhi2013/MitoZ/issues/146.
