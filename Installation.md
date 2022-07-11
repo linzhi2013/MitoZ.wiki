@@ -159,7 +159,7 @@ By default, Singularity automatically mounts the `$PWD` and `$HOME` directories 
 
 Multiple `--bind`   options can be used at the same time, for example, if your fastq files are in `/pool/data/` and you are NOT in this directory now but you want to access these files within the container, you can do:
 ```bash
-$ singularity exec `--bind /pool/data/` /path/to/MitoZ_v3.4.sif mitoz all -h
+$ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -h
 ```
 
 
