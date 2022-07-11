@@ -130,6 +130,7 @@ You can download a pre-built Singularity (https://sylabs.io/) image from https:/
 Within the Singularity image, 
 MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
 
+
 ## 2.3 Usage 1
 ```bash
 $ /path/to/MitoZ_v3.4.sif -h
@@ -151,6 +152,16 @@ $ singularity exec /path/to/MitoZ_v3.4.sif mitoz-tools
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz all -h
 
 ```
+
+Like Docker, Singularity also has a mounting problem, to solve the problem, we use the `--bind` option instead of the `-v` as in Docker. 
+
+By default, Singularity automatically mounts the `$PWD` and `$HOME` directories into the Singularity container.
+
+Multiple `--bind`   options can be used at the same time, for example, if your fastq files are in `/pool/data/` and you are NOT in this directory now but you want to access these files within the container, you can do:
+```bash
+$ singularity exec `--bind /pool/data/` /path/to/MitoZ_v3.4.sif mitoz all -h
+```
+
 
 Or, you can also 'shell' into the container, as shown by **Usage 2** below. 
 
