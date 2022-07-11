@@ -443,6 +443,20 @@ The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/pyt
 
 - It is **recommended to run the test dataset before** applying MitoZ to your own samples, just to make sure your installation is okay. See [**8. Running the test dataset**](#8-running-the-test-dataset).
 
+- Make sure your HOME directory has more than 700 MB of space available. Otherwise, you may get some error like `sqlite3.OperationalEoor: disk I/O error`. To solve the problem, do this first:
+    1. Create a directory somewhere else that has enough space left:
+    ```bash
+    $ mkdir /other/place/myetetoolkit
+    ```
+    2. Remove the directory `~/.etetoolkit` created by ete3 before (if any):
+    ```bash
+     $ rm -rf ~/.etetoolkit
+    ```
+    3. Link your new directory to the HOME directory:
+    ```bash
+    $ ln -s /other/place/myetetoolkit ~/.etetoolkit
+    ```
+    4. Following the instructions below.
 
 ## 6.1 Installation of the etetoolkit database
 
