@@ -114,7 +114,7 @@ $ wget https://github.com/indigo-dc/udocker/releases/download/v1.3.1/udocker-1.3
 $ tar zxvf udocker-1.3.1.tar.gz
 $ export PATH=`pwd`/udocker:$PATH 
 $ which udocker
-/home/gmeng/soft/udocker/
+/home/gmeng/soft/udocker/udocker
 $ udocker install
 ```
 
@@ -137,7 +137,9 @@ $ udocker images
   guanliangmeng/mitoz:3.4 
 ```
 
-The usage of Udocker is similar to Docker. Please refer to the above Docker part.
+The usage of Udocker is similar to Docker, simply replace the `docker` command with `udocker`. Please refer to the above Docker part.
+
+Go to https://indigo-dc.github.io/udocker/user_manual.html for more detail of Udocker usage.
 
 # 3. Singularity
 
