@@ -97,9 +97,51 @@ root@cb99de738f74:/Users/gmeng# mitoz --profiles_dir /mitoz_custom_db/profiles <
 
 See also https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database.
 
-# 2. Singularity
+# 2. Udocker
 
-## 2.1 Install Singularity
+**Unlike, Singularity and Docker, you don't need root/sudo privilege to install or/and run Udocker!!**
+
+## 2.1 Installation of Udocker
+
+https://github.com/indigo-dc/udocker
+
+For example,
+
+```bash
+$ mkdir /home/gmeng/soft/
+$ cd /home/gmeng/soft/
+$ wget https://github.com/indigo-dc/udocker/releases/download/v1.3.1/udocker-1.3.1.tar.gz
+$ tar zxvf udocker-1.3.1.tar.gz
+$ export PATH=`pwd`/udocker:$PATH 
+$ which udocker
+/home/gmeng/soft/udocker/
+$ udocker install
+```
+
+You can add the `udocker` command to your `PATH` envrionmental variable:
+```bash
+$ echo 'export PATH="/home/gmeng/soft/udocker/:$PATH"' >>~/.bashrc
+$ source ~/.bashrc
+```
+
+Keep in mind that Udocker installs dependencies (and images) into your `~/.udocker/` directory. If your `HOME` directory has limited space, you can move this directory to another place, then use `ln -s` command to link it back to your `HOME` directory.
+
+Go to https://github.com/indigo-dc/udocker for more details.
+
+##  2.2 Download the MitoZ container
+
+```bash
+$ udocker pull guanliangmeng/mitoz:3.4
+$ udocker images
+  REPOSITORY
+  guanliangmeng/mitoz:3.4 
+```
+
+The usage of Udocker is similar to Docker. Please refer to the above Docker part.
+
+# 3. Singularity
+
+## 3.1 Install Singularity
 See [https://www.sylabs.io/docs/](https://www.sylabs.io/docs/) for instructions to install Singularity.
 
 Any platform (e.g. Linux, Mac or Windows) on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](#3-docker).
@@ -119,7 +161,7 @@ MitoZ only runs on Linux systems, although some of its functions can now run on 
 (2) and actually only the `mitoz all` and `mitoz assemble` commands need much memory, all the other commands (`mitoz filter/findmitoscaf/annotate/visualize or `mitoz-tools`) need very little memory and thus can run on normal Mac or Windows (e.g. with 8GB RAM), and sometimes for these analyses, you do not want to upload the data to a Linux server.
 
 
-## 2.2 Download the MitoZ image
+## 3.2 Download the MitoZ image
 
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
@@ -131,7 +173,7 @@ Within the Singularity image,
 MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`. MitoZ's annotation database is at `/app/anaconda/lib/python3.9/site-packages/mitoz/profiles`.
 
 
-## 2.3 Usage 1
+## 3.3 Usage 1
 ```bash
 $ /path/to/MitoZ_v3.4.sif -h
 # for example, to use the `all` subcommand:
@@ -166,7 +208,7 @@ $ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -h
 You can also 'shell' into the container, as shown by **Usage 2** below. 
 
 
-## 2.4 Usage 2 
+## 3.4 Usage 2 
 ```bash
 $ mkdir -p /my/workdir/projectID
 $ cd /my/workdir/projectID
@@ -191,7 +233,7 @@ $ singularity shell --bind /pool/data/  /path/to/MitoZ_v3.4.sif
 
 ```
 
-## 2.5 Copy MitoZ's database out of the Singularity container
+## 3.5 Copy MitoZ's database out of the Singularity container
 
 Do this only if you want to **customize your PCG annotation database**, see https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database for more details.
 
@@ -203,7 +245,7 @@ Singularity> exit
 # Now the `profiles` are under the `~/mitoz_custom_db` of your host machine and you can modify them to create your custom database. 
 ```
 
-# 3. Conda-Pack
+# 4. Conda-Pack
 
 The installation of MitoZ via [Conda](#4-conda) often has the missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
 
@@ -246,9 +288,9 @@ Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
 
 
 
-# 4. Conda
+# 5. Conda
 
-## 4.1 Installation of Conda and Mamba
+## 5.1 Installation of Conda and Mamba
 Firstly, install Miniconda (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) :
 
 ```bash
@@ -263,7 +305,7 @@ $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than
 
 ```
 
-## 4.2 Installation of MitoZ
+## 5.2 Installation of MitoZ
 
 Conda version of MitoZ currently only fully functionally runs on Linux.
 
@@ -297,7 +339,7 @@ $ mitoz-tools # some useful tools for mitochondrial genome analysis
 Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
 
 
-## 4.3 Location of the installation
+## 5.3 Location of the installation
 
 If you want to find the path where MitoZ is installed, execute:
 ```bash
@@ -321,11 +363,11 @@ See also  [**Extending MitoZ's database**](https://github.com/linzhi2013/MitoZ/w
 
 
 
-## 4.4 Problems
+## 5.4 Problems
 
 **Make sure that you are the owner of the `conda`/`mamba` commands**, it happened to me that when I used another user's `conda` command I got a lot of trouble. In this case, you can follow the very beginning instruction of this page and install your own Miniconda/Anaconda.
 
-### 4.4.1 mamba installation
+### 5.4.1 mamba installation
 ```bash
 $ conda install mamba -n base -c conda-forge
 Collecting package metadata (current_repodata.json): done
@@ -360,7 +402,7 @@ Please use Google to find the solution that works for you.
 
 **Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ, which might cost you extra time though.**
 
-### 4.4.2 Circos Missing Perl Modules
+### 5.4.2 Circos Missing Perl Modules
 
 After the `mamba create -n mitozEnv -c bioconda mitoz` command, you should check if there are some missing Perl modules required by Circos, sometimes they are missing, and I do not know the exact reason.
  
@@ -384,9 +426,9 @@ You can test this solution and see if it works, and then leave some comments at 
 
 _**Finally, if the above methods don't work for you, then don't waste your time on them, try to use the [Singularity images](#2-singularity) or [Docker images](#3-docker) instead.**_
 
-# 5. Source codes
+# 6. Source codes
 
-## 5.1 Installation of Conda and Mamba
+## 6.1 Installation of Conda and Mamba
 Firstly, install Miniconda (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) :
 
 ```bash
@@ -401,7 +443,7 @@ $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than
 
 ```
 
-## 5.2 Installation of dependencies
+## 6.2 Installation of dependencies
 
 ```bash
 $ mamba clean -y -a # in case something unknown interferes with our installation
@@ -418,7 +460,7 @@ $ conda activate mitozEnv
 #    and then use 'source activate /share/pool/guanliang/soft/mitoz3.4' to activate the environment. 
 ```
 
-## 5.3 Installation of MitoZ
+## 6.3 Installation of MitoZ
 
 ```bash
 # Next, please download the newest version of MitoZ source code from https://github.com/linzhi2013/MitoZ/releases/
@@ -434,7 +476,7 @@ $ circos --modules # check if all Perl modules required by circos are installed.
 
 Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
 
-## 5.4 Location of the installation
+## 6.4 Location of the installation
 
 If you want to find the path where MitoZ is installed, execute:
 ```bash
@@ -450,7 +492,7 @@ The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/pyt
 **The newest version may not always be available on bioconda, because it takes time for the bioconda team to incorporate a new version of software into the bioconda channel, besides, the [Bioconda website](https://bioconda.github.io/recipes/mitoz/README.html) often does not show the latest available versions or builds. Thus, in this case, you may want to check the https://anaconda.org/bioconda/mitoz/files or use the second method for installation.**
 
 
-# 6. The Etetoolkit database
+# 7. The Etetoolkit database
 
 - After the installation of MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. 
 
@@ -473,7 +515,7 @@ The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/pyt
     ```
     4. Following the instructions below.
 
-## 6.1 Installation of the etetoolkit database
+## 7.1 Installation of the etetoolkit database
 
 Unless you install MitoZ via the Docker method, otherwise you always need further to install the etetoolkit database. 
 
@@ -601,7 +643,7 @@ $ tar -zxvf etetoolkit.tgz
 - get out of the `mitozEnv` environment (`conda deactivate mitozEnv`), then install an ete3 in this 'base' environment via `mamba install -c conda-forge ete3>=3.1.2`. And then, use the Python and ete3 in this 'base' environment to create the etetoolkit database by following the beginning part of [**4-the-etetoolkit-database**](#4-the-etetoolkit-database).
 
 
-## 6.2 Upgrading the local database
+## 7.2 Upgrading the local database
 When you want to upgrade the etetoolkit database you can check this. See http://etetoolkit.org/docs/latest/tutorial/tutorial_ncbitaxonomy.html#upgrading-the-local-database
 
 ```bash
@@ -628,7 +670,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> exit()
 ```
 
-# 7. About the thread number and data size
+# 8. About the thread number and data size
 
 - For MitoAssemble (`--assembler mitoassemble`), using 8 to 16 threads + 2 to 8 G bp fastq data is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM (e.g. 150 GB) for the assembly step.
     - More data does not necessarily mean better mitogenome
@@ -648,7 +690,7 @@ You can use the `top` or `htop` (recommended; https://anaconda.org/conda-forge/h
 
 
 
-# 8. Running the test dataset
+# 9. Running the test dataset
 
 Before applying MitoZ to your own samples, it is important to run MitoZ on the test dataset.
 
