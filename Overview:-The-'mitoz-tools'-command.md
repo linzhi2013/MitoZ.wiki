@@ -32,4 +32,4 @@ optional arguments:
   --version             show program's version number and exit
 ```
 
-Some tools are only available at >3.5-beta-1 versions.
+Some tools are only available at >= 3.5-beta-1 versions.
