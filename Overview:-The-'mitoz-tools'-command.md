@@ -31,3 +31,5 @@ optional arguments:
   -h, --help            show this help message and exit
   --version             show program's version number and exit
 ```
+
+Some tools are only available at >3.5-beta-1 versions.
