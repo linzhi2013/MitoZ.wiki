@@ -31,6 +31,8 @@ Don't forget to cite them when you use them for mitogenome assembly:
 
 - Nurk, Sergey, et al. "metaSPAdes: a new versatile metagenomic assembler." Genome research 27.5 (2017): 824-834. http://www.genome.org/cgi/doi/10.1101/gr.213959.116.
 
+See also https://github.com/linzhi2013/MitoZ/wiki/Tutorial.
+
 # 3. Multi-kmers for MitoAssemble
 
 You can now set multiple kmers for the MitoAssemble program, for example, `--kmers 51 71 91`. Depending on your data, some kmers might achieve better results than others sometimes. In this case, MitoZ simply performs independent runs of MitoAssemble with different kmers.
