@@ -54,7 +54,7 @@ mitoz all  \
 
 - Set the read length of your fastq data with `--fastq_read_length`, here my read length is `151`.
 
-- Tell MitoZ to use only 3G bp of clean data for mitogenome assembly: `--data_size_for_mt_assembly 3`. The default value is `5`. Known bug for MitoZ 3.4: `--data_size_for_mt_assembly 3` actually means 30G bp, will be fixed in the next release; but this only costs ~ 50G RAM for me with `--assembler megahit`, which is not a problem to my server. 
+- Tell MitoZ to use only 3G bp of clean data for mitogenome assembly: `--data_size_for_mt_assembly 3`. The default value is `5`. **Known bug for MitoZ 3.4: `--data_size_for_mt_assembly 3` actually means 30G bp**, will be fixed in the next release; but this only costs ~ 50G RAM for me with `--assembler megahit`, which is not a problem to my server. 
     - set `--data_size_for_mt_assembly 0` to tell MitoZ to use all clean fastq data for assembly.
 
 - Here we use Megahit for assembly: `--assembler megahit`.
