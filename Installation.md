@@ -673,16 +673,22 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 # 8. About the thread number and data size
+- There is a bug for the `--data_size_for_mt_assembly` option. `--data_size_for_mt_assembly 5` actually means to extract 50 Gb data. **So if you want only 5 Gb data, use `--data_size_for_mt_assembly 0.5` instead**!
 
 - For MitoAssemble (`--assembler mitoassemble`), using 8 to 16 threads + 2 to 8 G bp fastq data is good enough, for example `--thread_number 8`, or `--thread_number 12`. A bigger thread could take a lot of RAM (e.g. 150 GB) for the assembly step.
     - More data does not necessarily mean better mitogenome
     - Too many threads do not necessarily mean faster.
 
-- For Megahit (`--assembler megahit`), I tested with 16 threads and 15 G bp fastq data, and set `--memory 50`, and it took around 50 GB RAM, so you can use more data and threads with Megahit. 
+- For Megahit (`--assembler megahit`), 
+    - When tested 5 Gbp data with 4 threads and set `--memory 20`, megahit actually took up to 32 G RAM.
+
+    - When tested 15 G bp fastq data with 16 threads, and set `--memory 50`, and it took around 50 GB RAM, so you can use more data and threads with Megahit. 
+
     - While memory usage with more data (e.g. 15G bp) seems not to be a big problem for Megahit, using more data does take more time, so it is recommended to use fewer data to save time.
+
     - You can also increase `--memory` usage to save time if your servers have enough RAM.
 
-- For Spades (`--assembler spades`), I did not record the RAM usage, may be similar to Megahit?
+- For Spades (`--assembler spades`), I did not record the RAM usage, which may be similar to Megahit?
 
 
 
