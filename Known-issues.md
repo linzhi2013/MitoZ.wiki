@@ -130,3 +130,84 @@ This can happen if:
 1. typo for the value of the `--requiring_taxa` option.
 2. Your etetoolkit database is broken. Please re-install it by checking https://github.com/linzhi2013/MitoZ/wiki/Installation#3-the-etetoolkit-database.
 
+
+
+# 8. Megahit gets very long sequences.
+
+While Megahit can generate circular mitogenomes, in rare cases, however, it could generate very long "mitogenomes", for example:
+```bash
+$ cat summary.txt
+#Seq_id        Length(bp)     Circularity    Closely_related_species
+k141_58720     44502          no             
+
+#Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
+--------------------------------------------------------------------------------------------------------------------------
+k141_58720     22299  22368  70         +          tRNA   trnI(gau)  tRNA-Ile                          2
+k141_58720     22367  22439  73         -          tRNA   trnQ(uug)  tRNA-Gln                          2
+k141_58720     22442  22510  69         +          tRNA   trnM(cau)  tRNA-Met                          2
+k141_58720     22511  23520  1010       +          CDS    ND2        NADH dehydrogenase subunit 2      2
+k141_58720     23523  23589  67         +          tRNA   trnW(uca)  tRNA-Trp                          2
+k141_58720     23591  23659  69         -          tRNA   trnA(ugc)  tRNA-Ala                          2
+k141_58720     23662  23731  70         -          tRNA   trnN(guu)  tRNA-Asn                          2
+k141_58720     23763  23830  68         -          tRNA   trnC(gca)  tRNA-Cys                          1
+k141_58720     23831  23897  67         -          tRNA   trnY(gua)  tRNA-Tyr                          1
+k141_58720     23899  25443  1545       +          CDS    COX1       cytochrome c oxidase subunit I    2
+k141_58720     25441  25509  69         -          tRNA   trnS(uga)  tRNA-Ser                          3
+k141_58720     25513  25580  68         +          tRNA   trnD(guc)  tRNA-Asp                          2
+k141_58720     25582  26265  684        +          CDS    COX2       cytochrome c oxidase subunit II   2
+k141_58720     26269  26332  64         +          tRNA   trnK(uuu)  tRNA-Lys                          2
+k141_58720     26333  26536  204        +          CDS    ATP8       ATP synthase F0 subunit 8         2
+k141_58720     26494  27174  681        +          CDS    ATP6       ATP synthase F0 subunit 6         2
+k141_58720     27174  27958  785        +          CDS    COX3       cytochrome c oxidase subunit III  2
+k141_58720     27958  28025  68         +          tRNA   trnG(ucc)  tRNA-Gly                          2
+k141_58720     28031  28372  342        +          CDS    ND3        NADH dehydrogenase subunit 3      1
+k141_58720     28374  28440  67         +          tRNA   trnR(ucg)  tRNA-Arg                          1
+k141_58720     28443  28739  297        +          CDS    ND4L       NADH dehydrogenase subunit 4L     1
+k141_58720     28733  30115  1383       +          CDS    ND4        NADH dehydrogenase subunit 4      1
+k141_58720     30111  30177  67         +          tRNA   trnH(gug)  tRNA-His                          1
+k141_58720     30178  30236  59         +          tRNA   trnS(gcu)  tRNA-Ser                          3
+k141_58720     30236  30305  70         +          tRNA   trnL(uag)  tRNA-Leu                          2
+k141_58720     30306  32117  1812       +          CDS    ND5        NADH dehydrogenase subunit 5      1
+k141_58720     32114  32635  522        -          CDS    ND6        NADH dehydrogenase subunit 6      1
+k141_58720     32636  32704  69         -          tRNA   trnE(uuc)  tRNA-Glu                          1
+k141_58720     32710  33852  1143       +          CDS    CYTB       cytochrome b                      1
+k141_58720     33855  33921  67         +          tRNA   trnT(ugu)  tRNA-Thr                          1
+k141_58720     33922  33989  68         -          tRNA   trnP(ugg)  tRNA-Pro                          1
+k141_58720     34957  35022  66         +          tRNA   trnF(gaa)  tRNA-Phe                          1
+k141_58720     35025  35972  948        +          rRNA   s-rRNA     12S ribosomal RNA                 1
+k141_58720     35973  36042  70         +          tRNA   trnV(uac)  tRNA-Val                          1
+k141_58720     36041  37605  1565       +          rRNA   l-rRNA     16S ribosomal RNA                 1
+k141_58720     37607  37681  75         +          tRNA   trnL(uaa)  tRNA-Leu                          2
+k141_58720     37682  38638  957        +          CDS    ND1        NADH dehydrogenase subunit 1      1
+k141_58720     38637  38704  68         +          tRNA   trnI(gau)  tRNA-Ile                          2
+k141_58720     38702  38773  72         -          tRNA   trnQ(uug)  tRNA-Gln                          2
+k141_58720     38775  38843  69         +          tRNA   trnM(cau)  tRNA-Met                          2
+k141_58720     38844  39881  1038       +          CDS    ND2        NADH dehydrogenase subunit 2      2
+k141_58720     39880  39946  67         +          tRNA   trnW(uca)  tRNA-Trp                          2
+k141_58720     39948  40016  69         -          tRNA   trnA(ugc)  tRNA-Ala                          2
+k141_58720     40019  40088  70         -          tRNA   trnN(guu)  tRNA-Asn                          2
+k141_58720     40153  41685  1533       +          CDS    COX1       cytochrome c oxidase subunit I    2
+k141_58720     41681  41749  69         -          tRNA   trnS(uga)  tRNA-Ser                          3
+k141_58720     41753  41820  68         +          tRNA   trnD(guc)  tRNA-Asp                          2
+k141_58720     41822  42505  684        +          CDS    COX2       cytochrome c oxidase subunit II   2
+k141_58720     42509  42572  64         +          tRNA   trnK(uuu)  tRNA-Lys                          2
+k141_58720     42573  42776  204        +          CDS    ATP8       ATP synthase F0 subunit 8         2
+k141_58720     42734  43414  681        +          CDS    ATP6       ATP synthase F0 subunit 6         2
+k141_58720     43414  44187  774        +          CDS    COX3       cytochrome c oxidase subunit III  2
+k141_58720     44195  44262  68         +          tRNA   trnG(ucc)  tRNA-Gly                          2
+
+
+Protein coding genes totally found: 19
+tRNA genes totally found:           32
+rRNA genes totally found:            2
+--------------------------------------
+Genes totally found:                53
+```
+
+And then I checked the duplicate genes, for example, the two COX1 genes and the two ATP8 genes, and found out they are different!
+
+For the correct COX1, it has a sequencing depth of > 40,000 X along the whole gene. But for the wrong COX1, it has sequencing depths from 30X to 200X along the whole gene.
+
+When I blast both COX1 to the NCBI NT database, they both mapped to the target genus.
+
+Thus, be cautious when using the Megahit program for mitogenome assembly! We need to fine-tune the assembly parameters for it! For now, to determine if Megahit's mitogenome is reliable, (1) check the mitogenome length, too long and not circular is definitely problematic; (2) check the sequencing depth along the mitogenome! Be cautious with very high or low regions; (3) Compare the gene sequences to NCBI NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), check if it is your target clade; (4) Compare the results to the results generated by mitoAssemble which are more reliable.
