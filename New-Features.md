@@ -10,7 +10,7 @@ Don't forget to cite the program when you use this function:
 
 # 2. Two new assemblers 
 
-Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't, or versus. 
+Now we include Megahit (https://github.com/voutcn/megahit) and SPAdes (https://github.com/ablab/spades) for mitogenome assembly. These two programs try multiple kmers during one assembly run, which might sometimes achieve better results when the MitoAssemble doesn't, or versus. See warnings here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences. 
 
 - **With the two new *de novo* assemblers and the multi-kmer mode for MitoAssemble (see below), it is also more possible to achieve better mitogenome assembly results from UCE/target-enrichment/hybrid-enrichment/transcriptome/etc data** (https://github.com/linzhi2013/MitoZ/wiki/FAQ#can-i-use-mitoz-for-mitogenome-assembly-based-on-ucetarget-enrichmenttranscriptome-data)
 
