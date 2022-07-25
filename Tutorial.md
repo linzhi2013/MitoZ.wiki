@@ -59,7 +59,7 @@ mitoz all  \
     - **Known bug for MitoZ 3.4: `--data_size_for_mt_assembly 3` actually means 30G bp**, will be fixed in the next release; but this only costs ~ 50G RAM for me with `--assembler megahit`, which is not a problem to my server. 
     - set `--data_size_for_mt_assembly 0` to tell MitoZ to use all clean fastq data for assembly.
 
-- Here we use Megahit for assembly: `--assembler megahit`. See possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences.
+- Here we use Megahit for assembly: `--assembler megahit`. **See possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**.
 
 - And we ask Megahit to use a maximum of 50 GB RAM: `--memory 50`.
 
