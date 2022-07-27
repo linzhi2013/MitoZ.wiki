@@ -1,4 +1,4 @@
-The easiest way to install MitoZ is to use Singularity and Docker MitoZ images, which can help you avoid a lot of potential installation troubles. Conda is a good tool, but may not solve all dependency problems all the time.
+The **easiest way** to install MitoZ is to use **Singularity** and **Docker** MitoZ images, which can help you avoid a lot of potential installation troubles. The **Conda-Pack** version may also help. Conda is a good tool, but may not solve all dependency problems all the time.
 
 # 1. Docker
 
