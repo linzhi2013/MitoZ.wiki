@@ -43,6 +43,7 @@ mitoz all  \
 --fastq_read_length 151 \
 --data_size_for_mt_assembly 0.3 \
 --assembler megahit \
+--kmers_megahit 59 79 99 119 141 \
 --memory 50 \
 --requiring_taxa Chordata
 ```
@@ -59,7 +60,9 @@ mitoz all  \
     - **Known bug for MitoZ 3.4: `--data_size_for_mt_assembly 3` actually means 30G bp**, will be fixed in the next release; but this only costs ~ 50G RAM for me with `--assembler megahit`, which is not a problem to my server. 
     - set `--data_size_for_mt_assembly 0` to tell MitoZ to use all clean fastq data for assembly.
 
-- Here we use Megahit for assembly: `--assembler megahit`. **See possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**.
+- Here we use Megahit for assembly: `--assembler megahit`. 
+
+- We set kmers for Megahit: `--kmers_megahit 59 79 99 119 141`, which can avoid **possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**. The default value is `--kmers_megahit 21 29 39 59 79 99 119 141`, which can cause wrong mitogenomes sometimes, therefore, I would recommend trying larger kmers first, and if they do not work, you can try smaller kmers, say `--kmers_megahit 39 59 79 99 119 141`
 
 - And we ask Megahit to use a maximum of 50 GB RAM: `--memory 50`.
 
