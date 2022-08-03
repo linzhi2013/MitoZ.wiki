@@ -214,7 +214,11 @@ Thus, **be cautious when using the Megahit program for mitogenome assembly!** We
 
 ## possible solution
 
-By adapting the used kmers. By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp), I got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`). 
+By adapting the used kmers. 
+
+One of the possible reasons for the ultra-long mitogenome (>40Kbp) is that, when using small kmers, the assembly graph is much more complex, and thus some sequences are "wrongly" connected. When larger kmers are used, the assembly graph is simplified, and these connections can be avoided. Therefore, 
+
+By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp), I got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`). For example, you can also use even larger kmers, say `--kmers_megahit 59 79 99 119 141`, depending on your maximum read length.
 
 ```
 #Seq_id        Length(bp)     Circularity    Closely_related_species
