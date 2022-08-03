@@ -218,7 +218,7 @@ By adapting the used kmers.
 
 One of the possible reasons for the ultra-long mitogenome (>40Kbp) is that, when using small kmers, the assembly graph is much more complex, and thus some sequences are "wrongly" connected. When larger kmers are used, the assembly graph is simplified, and these connections can be avoided. 
 
-By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp) or `--kmers_megahit 59 79 99 119 141`, I both got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`). The sequencing depth along the whole mitogenome now is 1600X to 7199X.
+By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp) or `--kmers_megahit 59 79 99 119 141`, I both got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`, see below summary). The sequencing depth along the whole mitogenome now is 1600X to 7199X.
 
 You can also use even larger kmers, depending on your maximum read length. I may set larger default kmers in the further versions of MitoZ, and when the assembly is not good, the users can try smaller kmers by themselves.
 
