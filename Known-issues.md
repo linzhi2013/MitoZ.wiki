@@ -218,58 +218,59 @@ By adapting the used kmers.
 
 One of the possible reasons for the ultra-long mitogenome (>40Kbp) is that, when using small kmers, the assembly graph is much more complex, and thus some sequences are "wrongly" connected. When larger kmers are used, the assembly graph is simplified, and these connections can be avoided. 
 
-By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp), I got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`). For example, you can also use even larger kmers, say `--kmers_megahit 59 79 99 119 141`, depending on your maximum read length. I may set larger default kmers in the further versions of MitoZ, and when the assembly is not good, the users can try smaller kmers by themselves.
+By default, MitoZ uses `--kmers_megahit 21 29 39 59 79 99 119 141` if you use Megahit for assembly (`--assembler megahit`). When I set `--kmers_megahit 39 59 79 99` (because my maximum read length is only 100 bp) or `--kmers_megahit 59 79 99 119 141`, I both got a correct mitogenome (all genes are 100% similar to the ones assembled by `--assembler mitoassemble`). The sequencing depth along the whole mitogenome now is 1600X to 7199X.
+
+You can also use even larger kmers, depending on your maximum read length. I may set larger default kmers in the further versions of MitoZ, and when the assembly is not good, the users can try smaller kmers by themselves.
 
 ```
 #Seq_id        Length(bp)     Circularity    Closely_related_species
-k99_57447      16359          yes            
+k141_114419    16359          yes            
 
 
 #Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
 --------------------------------------------------------------------------------------------------------------------------
-k99_57447      1      1444   1444       +          rRNA   l-rRNA     16S ribosomal RNA                 2
-k99_57447      1446   1520   75         +          tRNA   trnL(uaa)  tRNA-Leu                          2
-k99_57447      1521   2477   957        +          CDS    ND1        NADH dehydrogenase subunit 1      1
-k99_57447      2476   2543   68         +          tRNA   trnI(gau)  tRNA-Ile                          1
-k99_57447      2541   2612   72         -          tRNA   trnQ(uug)  tRNA-Gln                          1
-k99_57447      2614   2682   69         +          tRNA   trnM(cau)  tRNA-Met                          1
-k99_57447      2683   3720   1038       +          CDS    ND2        NADH dehydrogenase subunit 2      1
-k99_57447      3719   3785   67         +          tRNA   trnW(uca)  tRNA-Trp                          1
-k99_57447      3787   3855   69         -          tRNA   trnA(ugc)  tRNA-Ala                          1
-k99_57447      3858   3927   70         -          tRNA   trnN(guu)  tRNA-Asn                          1
-k99_57447      3962   4028   67         -          tRNA   trnC(gca)  tRNA-Cys                          1
-k99_57447      4029   4095   67         -          tRNA   trnY(gua)  tRNA-Tyr                          1
-k99_57447      4097   5641   1545       +          CDS    COX1       cytochrome c oxidase subunit I    1
-k99_57447      5639   5707   69         -          tRNA   trnS(uga)  tRNA-Ser                          2
-k99_57447      5711   5778   68         +          tRNA   trnD(guc)  tRNA-Asp                          1
-k99_57447      5780   6463   684        +          CDS    COX2       cytochrome c oxidase subunit II   1
-k99_57447      6467   6530   64         +          tRNA   trnK(uuu)  tRNA-Lys                          1
-k99_57447      6531   6734   204        +          CDS    ATP8       ATP synthase F0 subunit 8         1
-k99_57447      6692   7372   681        +          CDS    ATP6       ATP synthase F0 subunit 6         1
-k99_57447      7372   8156   785        +          CDS    COX3       cytochrome c oxidase subunit III  1
-k99_57447      8156   8223   68         +          tRNA   trnG(ucc)  tRNA-Gly                          1
-k99_57447      8229   8570   342        +          CDS    ND3        NADH dehydrogenase subunit 3      1
-k99_57447      8572   8638   67         +          tRNA   trnR(ucg)  tRNA-Arg                          1
-k99_57447      8641   8937   297        +          CDS    ND4L       NADH dehydrogenase subunit 4L     1
-k99_57447      8931   10313  1383       +          CDS    ND4        NADH dehydrogenase subunit 4      1
-k99_57447      10309  10375  67         +          tRNA   trnH(gug)  tRNA-His                          1
-k99_57447      10376  10434  59         +          tRNA   trnS(gcu)  tRNA-Ser                          2
-k99_57447      10434  10503  70         +          tRNA   trnL(uag)  tRNA-Leu                          2
-k99_57447      10504  12315  1812       +          CDS    ND5        NADH dehydrogenase subunit 5      1
-k99_57447      12312  12833  522        -          CDS    ND6        NADH dehydrogenase subunit 6      1
-k99_57447      12834  12902  69         -          tRNA   trnE(uuc)  tRNA-Glu                          1
-k99_57447      12908  14050  1143       +          CDS    CYTB       cytochrome b                      1
-k99_57447      14053  14119  67         +          tRNA   trnT(ugu)  tRNA-Thr                          1
-k99_57447      14120  14187  68         -          tRNA   trnP(ugg)  tRNA-Pro                          1
-k99_57447      15155  15220  66         +          tRNA   trnF(gaa)  tRNA-Phe                          1
-k99_57447      15223  16170  948        +          rRNA   s-rRNA     12S ribosomal RNA                 1
-k99_57447      16171  16240  70         +          tRNA   trnV(uac)  tRNA-Val                          1
-k99_57447      16239  16359  121        +          rRNA   l-rRNA     16S ribosomal RNA                 2
+k141_114419    67     141    75         +          tRNA   trnL(uaa)  tRNA-Leu                          2
+k141_114419    142    1098   957        +          CDS    ND1        NADH dehydrogenase subunit 1      1
+k141_114419    1097   1164   68         +          tRNA   trnI(gau)  tRNA-Ile                          1
+k141_114419    1162   1233   72         -          tRNA   trnQ(uug)  tRNA-Gln                          1
+k141_114419    1235   1303   69         +          tRNA   trnM(cau)  tRNA-Met                          1
+k141_114419    1304   2341   1038       +          CDS    ND2        NADH dehydrogenase subunit 2      1
+k141_114419    2340   2406   67         +          tRNA   trnW(uca)  tRNA-Trp                          1
+k141_114419    2408   2476   69         -          tRNA   trnA(ugc)  tRNA-Ala                          1
+k141_114419    2479   2548   70         -          tRNA   trnN(guu)  tRNA-Asn                          1
+k141_114419    2583   2649   67         -          tRNA   trnC(gca)  tRNA-Cys                          1
+k141_114419    2650   2716   67         -          tRNA   trnY(gua)  tRNA-Tyr                          1
+k141_114419    2718   4262   1545       +          CDS    COX1       cytochrome c oxidase subunit I    1
+k141_114419    4260   4328   69         -          tRNA   trnS(uga)  tRNA-Ser                          2
+k141_114419    4332   4399   68         +          tRNA   trnD(guc)  tRNA-Asp                          1
+k141_114419    4401   5084   684        +          CDS    COX2       cytochrome c oxidase subunit II   1
+k141_114419    5088   5151   64         +          tRNA   trnK(uuu)  tRNA-Lys                          1
+k141_114419    5152   5355   204        +          CDS    ATP8       ATP synthase F0 subunit 8         1
+k141_114419    5313   5993   681        +          CDS    ATP6       ATP synthase F0 subunit 6         1
+k141_114419    5993   6777   785        +          CDS    COX3       cytochrome c oxidase subunit III  1
+k141_114419    6777   6844   68         +          tRNA   trnG(ucc)  tRNA-Gly                          1
+k141_114419    6850   7191   342        +          CDS    ND3        NADH dehydrogenase subunit 3      1
+k141_114419    7193   7259   67         +          tRNA   trnR(ucg)  tRNA-Arg                          1
+k141_114419    7262   7558   297        +          CDS    ND4L       NADH dehydrogenase subunit 4L     1
+k141_114419    7552   8934   1383       +          CDS    ND4        NADH dehydrogenase subunit 4      1
+k141_114419    8930   8996   67         +          tRNA   trnH(gug)  tRNA-His                          1
+k141_114419    8997   9055   59         +          tRNA   trnS(gcu)  tRNA-Ser                          2
+k141_114419    9055   9124   70         +          tRNA   trnL(uag)  tRNA-Leu                          2
+k141_114419    9125   10936  1812       +          CDS    ND5        NADH dehydrogenase subunit 5      1
+k141_114419    10933  11454  522        -          CDS    ND6        NADH dehydrogenase subunit 6      1
+k141_114419    11455  11523  69         -          tRNA   trnE(uuc)  tRNA-Glu                          1
+k141_114419    11529  12671  1143       +          CDS    CYTB       cytochrome b                      1
+k141_114419    12674  12740  67         +          tRNA   trnT(ugu)  tRNA-Thr                          1
+k141_114419    12741  12808  68         -          tRNA   trnP(ugg)  tRNA-Pro                          1
+k141_114419    13776  13841  66         +          tRNA   trnF(gaa)  tRNA-Phe                          1
+k141_114419    13844  14791  948        +          rRNA   s-rRNA     12S ribosomal RNA                 1
+k141_114419    14792  14861  70         +          tRNA   trnV(uac)  tRNA-Val                          1
+k141_114419    14860  16359  1500       +          rRNA   l-rRNA     16S ribosomal RNA                 1
 
 
 Protein coding genes totally found: 13
 tRNA genes totally found:           22
-rRNA genes totally found:            3
+rRNA genes totally found:            2
 --------------------------------------
-Genes totally found:                38
+Genes totally found:                37
 ```
