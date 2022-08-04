@@ -651,6 +651,18 @@ $ cat errorsummary.val
      1 WARNING: SEQ_INST.CompleteCircleProblem
 ```
 
+**You should check if there are some warnings or errors in this file**. 
+
+For example, internal stop codons for PCGs. If there are internal stop codons, check the `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta` and `DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds_translation.fasta` files. 
+
+Internal stop codons can be caused by:    
+(1) Ns in the PCGs;    
+(2) assembly error;    
+(3) wrong genetic code table for translation (`--genetic_code 2`);    
+(4) nuclear mitochondrial DNA segments (NUMTs). Have a look at this paper: Paul Hebert, Dan Bock, Sean Prosser. Interrogating 1000 Insect Genomes for NUMTs: A Risk Assessment for Species Scans. Authorea. July 27, 2022. https://doi.org/10.22541/au.165893766.64488370/v1. 
+
+Check the **sequencing depth** around the problematic regions: `circos.depth.txt` and `circos.png`/`circos.svg` files.
+
 **The CDS sequences in fasta format for the PCGs**:
 ```bash
 $ grep '>'  DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.cds.fasta
