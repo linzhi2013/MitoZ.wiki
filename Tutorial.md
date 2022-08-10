@@ -546,7 +546,7 @@ drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.megahit.result
 drwxrwxr-x 2 gmeng gmeng 4.0K Jun 29 06:02 DM01.DM01.megahit.mitogenome.fa.result
 ```
 
-The `DM01.result/DM01.megahit.result` directory is copied directly from the **2. The mitogenome assembly step** step.
+The `DM01.result/DM01.megahit.result` directory is copied directly from the **2. The mitogenome assembly step**. **At least you should check the `DM01.result/DM01.megahit.result/DM01.megahit.overlap_information` file** and see if the overlapping is good enough (Please refer to **2. The mitogenome assembly step**)
 
 The `DM01.result/DM01.DM01.megahit.mitogenome.fa.result` directory is copied directly from the **3. The annotation step** and **4. The visualization step**.
 
