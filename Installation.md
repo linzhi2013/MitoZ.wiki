@@ -150,7 +150,7 @@ Any platform (e.g. Linux, Mac or Windows) on which Singularity is able to run sh
 
 For the installation of Singularity on Mac or Windows, please refer to https://docs.sylabs.io/guides/3.2/user-guide/installation.html#install-on-windows-or-mac.
 
-Note: according to the official documentation (Oct. 2019), the Singularity must be installed with root privilege.
+Note: according to the official documentation (Oct. 2019), the Singularity must be installed with root privilege. For the non-root installation, please refer to https://docs.sylabs.io/guides/3.6/admin-guide/user_namespace.html#unprivileged-installations, it has some requirements though, and you should ask your IT administrator to help you.
 
 And the Singularity installed via conda (e.g. `conda install -c bioconda singularity`) may not work (at least when installing as normal users)!
 
