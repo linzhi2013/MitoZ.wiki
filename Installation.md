@@ -168,7 +168,15 @@ MitoZ only runs on Linux systems, although some of its functions can now run on 
 You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
 
+
+Or more easily, you can pull the image from the Docker Hub directly.
+
+```bash
+$ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
+```
+
 - After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#6-the-etetoolkit-database) section below.
+
 
 
 Within the Singularity image, 
