@@ -161,6 +161,7 @@ MitoZ only runs on Linux systems, although some of its functions can now run on 
 *Why do we want to run MitoZ on Mac and Windows?* There are two main reasons: 
 (1) With the two new [*de novo* assemblers](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) and small datasets, it is now possible to perform mitogenome assembly on a Mac or Windows with 16GB or 32GB RAM theoretically; 
 (2) and actually only the `mitoz all` and `mitoz assemble` commands need much memory, all the other commands (`mitoz filter/findmitoscaf/annotate/visualize or `mitoz-tools`) need very little memory and thus can run on normal Mac or Windows (e.g. with 8GB RAM), and sometimes for these analyses, you do not want to upload the data to a Linux server.
+(3) MitoZ can now be installed on Mac via Conda (some assemblers might not work though)
 
 
 ## 3.2 Download the MitoZ image
