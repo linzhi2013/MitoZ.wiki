@@ -123,11 +123,11 @@ $ ls  */mt_annotation/tmp_*_mitoscaf.fa/mt_visualization/circos.{png,svg} | perl
 
 If the `XXX.result/XXX.XXX.megahit.mitogenome.fa.result/circos.depth.txt` file is empty, it is normal for Circos not to run properly.
 
-# 6. The option `--assembler megahit` fails
+# 6. The option `--assembler spades` fails
 
 To specify a specific assembler, use the `--assembler` option.
 
-**Warning: `--assembler megahit` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
+**Warning: `--assembler spades` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`!**
 
 # 7. `can not find taxid for XXX, maybe it's a misspelling.`
 
