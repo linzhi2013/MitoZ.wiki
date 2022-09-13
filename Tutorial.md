@@ -836,7 +836,7 @@ The final result will be in `DM01.result` under the `moved_breakpoint` directory
     - e.g. by blasting the COX1 gene or CYTB gene or whole mitogenome to the NCBI NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), or the BOLD database (http://www.boldsystems.org/index.php/IDS_OpenIdEngine)
     - If you are going to use the BOLD database (NB: BOLD database only has COX1 barcodes for animals), actually you can use the `mitoz-tools bold_identification` command directly.
 
-    - Eye-checking of the gene sequences of multiple (closely related) species (e.g. with some reliable ones from NCBI) using MEGA (https://www.megasoftware.net/) on both DNA and protein levels, respectively. They should at least have high similarity on the protein level generally.
+    - Eye-checking of the **same gene** sequences of multiple (closely related) species (e.g. with some reliable ones from NCBI) using MEGA (https://www.megasoftware.net/) on both DNA and protein levels, respectively. They should at least have high similarity on the protein level generally.
 
 - If you have multiple samples and you want to combine the same genes of different samples into single files, you can check https://github.com/linzhi2013/MitoZ/wiki/The-%27mitoz-tools--group_seq_by_gene%27-command.
 
