@@ -27,7 +27,7 @@ If the region around the internal stop codons has high sequencing coverage,
  - could be Numts?
  - could be contaminants (i.e. belonging to other clades instead of your target species)
 
-**You can align the nucleotide and/or protein sequences from MitoZ with publicly known genes of closely related species from NCBI (https://www.ncbi.nlm.nih.gov/nuccore/) using Ugene (http://ugene.net/) or MEGA (https://www.megasoftware.net/), and check if there are indels, Ns, internal stop codons, etc.**
+**You can align the nucleotide and/or protein sequences from MitoZ (in https://github.com/linzhi2013/MitoZ/wiki/Tutorial#5-the-final-resulting-files) with publicly known genes of closely related species from NCBI (https://www.ncbi.nlm.nih.gov/nuccore/) using Ugene (http://ugene.net/) or MEGA (https://www.megasoftware.net/), and check if there are indels, Ns, internal stop codons, etc.**
 
 **3. The circularity of your mitochondrial sequence**
 
