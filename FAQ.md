@@ -60,7 +60,14 @@ MitoZ performs best when the WGS data consisting a single species. However, Mito
 
 - Tang, Min, et al. "Multiplex sequencing of pooled mitochondrial genomes—a crucial step toward biodiversity analysis using mito-metagenomics." Nucleic acids research 42.22 (2014): e166-e166. https://doi.org/10.1093/nar/gku917 
 
+If your mixed sample dataset only got one mitogenome, you can check these intermediate files for other mitogenomes:
+
+<img width="968" alt="image" src="https://user-images.githubusercontent.com/6203542/193353874-cf532115-2b0f-4598-ab60-dba6f5927725.png">
+(https://github.com/linzhi2013/MitoZ/wiki/Tutorial#2-the-mitogenome-assembly-step )
+ 
 So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` each sequence separately, they might correspond to different species.
+
+
 
 # Meanings of the different tracks on the Circos plot
 
