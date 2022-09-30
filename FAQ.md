@@ -63,7 +63,8 @@ MitoZ performs best when the WGS data consisting a single species. However, Mito
 If your mixed sample dataset only got one mitogenome, you can check these intermediate files for other mitogenomes:
 
 <img width="968" alt="image" src="https://user-images.githubusercontent.com/6203542/193353874-cf532115-2b0f-4598-ab60-dba6f5927725.png">
-(https://github.com/linzhi2013/MitoZ/wiki/Tutorial#2-the-mitogenome-assembly-step )
+
+( https://github.com/linzhi2013/MitoZ/wiki/Tutorial#2-the-mitogenome-assembly-step )
  
 So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` each sequence separately, they might correspond to different species.
 
