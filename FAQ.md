@@ -60,7 +60,7 @@ MitoZ performs best when the WGS data consisting a single species. However, Mito
 
 - Tang, Min, et al. "Multiplex sequencing of pooled mitochondrial genomes—a crucial step toward biodiversity analysis using mito-metagenomics." Nucleic acids research 42.22 (2014): e166-e166. https://doi.org/10.1093/nar/gku917 
 
-If your mixed sample dataset only got one mitogenome, you can check these intermediate files for other mitogenomes:
+If your mixed sample dataset only got one mitogenome (in the `DM01.megahit.mitogenome.fa` file), you can check these intermediate files for other mitogenomes:
 
 <img width="968" alt="image" src="https://user-images.githubusercontent.com/6203542/193353874-cf532115-2b0f-4598-ab60-dba6f5927725.png">
 
