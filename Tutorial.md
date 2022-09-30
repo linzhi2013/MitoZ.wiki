@@ -182,7 +182,7 @@ drwxrwxr-x 3 gmeng gmeng  195 Jun 29 05:37 megahit_out
 -rw-rw-r-- 1 gmeng gmeng  17K Jun 29 05:50 DM01.megahit.start2end_for-circular-mt-only
 ```
 
-In this directory, **somes of the most useful files could be `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim` and `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim.fa`, which are the initial resulting files output by HMMER, and can be used for checking cross-contamination in your big projects and other mitogenomes if your dataset contains mitogenomes of multiple species**. See https://github.com/linzhi2013/MitoZ/wiki/Some-important-intermediate-files. 
+In this directory, **somes of the most useful files could be `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim` and `mt_assembly/megahit/DM01.megahit.hmmtblout.besthit.sim.fa`, which are the initial resulting files output by HMMER, and can be used for checking cross-contamination in your big projects and search for other mitogenomes if your dataset contains mitogenomes of multiple species**. See https://github.com/linzhi2013/MitoZ/wiki/Some-important-intermediate-files. 
 
 Other subsequent sequence files: `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa`, `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fa.abun.fa`, `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.picked.fa` and `DM01.megahit.hmmtblout.besthit.sim.filtered-by-taxa.fasta-like.sorted.Not-picked.fa`.
 
