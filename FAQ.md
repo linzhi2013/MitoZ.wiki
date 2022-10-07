@@ -70,6 +70,17 @@ If your mixed sample dataset only got one mitogenome (in the `mt_assembly/megahi
  
 So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` each sequence separately, they might correspond to different species.
 
+# Can I apply MitoZ to other clades?
+
+In the `--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}` optional, only a few animals clades are defined. What if my sample doesn't belong to these clades?
+
+The answer is that you can still use MitoZ.
+
+You can choose one of the clades used for mitochondrial sequence searching (the `--clade` option), and at the same time, specify a loose `--requiring_taxa` value so that it would cover your target species (e.g. Metazoa) (and thus your target species won't be filtered out, but MitoZ should still work if the mitogenome is long with >= 5 PCGs even you choose a different rank not containing your target species).
+
+And set a proper `--genetic_code` for your species.
+
+In case the existing database doesn't work well for the gene annotation, you can check out https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database
 
 
 # Meanings of the different tracks on the Circos plot
