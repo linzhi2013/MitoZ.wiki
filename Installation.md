@@ -18,6 +18,7 @@ Please refer to https://docs.docker.com/.
 
 In the working directory (i.e. `$PWD`) (the fastq files should be in there) of your terminal, execute:
 
+    $ cd /your/working/directory/
     $ echo $PWD
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz -h
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz-tools -h
