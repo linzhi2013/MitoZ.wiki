@@ -22,7 +22,7 @@ shell into the container:
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz -h
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4 mitoz-tools -h
 
-The `-v $PWD:$PWD` here means mounting your current host directory into `$PWD` of the Docker container.  **Only in this way, you can access the files under the `$PWD` within the docker container.** But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory.
+The `-v $PWD:$PWD` here means mounting your **current host directory** into the `$PWD` of the Docker **container**.  **Only in this way, can you access the files under the `$PWD` of your host machine within the docker container**. But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory of your host machine.
 
 Multiple `-v` options can be used at the same time, for example, if your fastq files are in `/pool/data/` and you are NOT in this directory now but you want to access these files within the Docker container, you can do:
 
