@@ -34,6 +34,8 @@ Multiple `-v` options can be used at the same time, for example, if your fastq f
 In your **host** working directory (i.e. `$PWD`) (**the fastq files should be in there**),
 shell into the container:
 
+    $ cd /your/working/directory/
+    $ echo $PWD
     $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4 
 
 In the container,
