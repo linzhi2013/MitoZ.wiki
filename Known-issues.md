@@ -1,7 +1,7 @@
 # 0. Additional to-do list
 
 - https://github.com/linzhi2013/MitoZ/issues/157
-
+- https://github.com/linzhi2013/MitoZ/issues/176
 
 # 1. Circularity problem and its solution
 
@@ -279,3 +279,7 @@ rRNA genes totally found:            2
 --------------------------------------
 Genes totally found:                37
 ```
+
+# 9. Megahit failed and got `PermissionError: [Errno 1] Operation not permitted`
+See https://github.com/linzhi2013/MitoZ/issues/176
+
