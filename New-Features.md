@@ -4,11 +4,13 @@ Now we use the Fastp (https://github.com/OpenGene/fastp) program to raw data fil
 
 By default, MitoZ only uses a subset (5 Gbp) of raw fastq data for mitogenome assembly. You can change the portion of data to be used via the `--data_size_for_mt_assembly` option, or set **`--data_size_for_mt_assembly 0`** to tell MitoZ to use **all** raw fastq data for assembly.
 
-In MitoZ 3.5, we use the `--data_size_for_mt_assembly <float1>,<float2>` style. The float1 means the size (Gbp) of raw data to be subsampled, while the float2 means the size of clean data must be >= float2 Gbp, otherwise MitoZ will **STOP running**! When only float1 is set, float2 is assumed to be `0`. (1) Set float1 to be `0` if you want to use ALL raw data; (2) Set `0,0` if you want to use ALL raw data and do NOT interrupt MitoZ even if you got very little clean data. 
+In MitoZ 3.5, we use the `--data_size_for_mt_assembly <float1>,<float2>` style, which can **subsample the raw data (but not clean data!)**. The float1 means the size (Gbp) of raw data to be subsampled, while the float2 means the size of clean data must be >= float2 Gbp, otherwise MitoZ will **STOP running**! When only float1 is set, float2 is assumed to be `0`. (1) Set float1 to be `0` if you want to use ALL raw data; (2) Set `0,0` if you want to use ALL raw data and do NOT interrupt MitoZ even if you got very little clean data. 
 
 Don't forget to cite the program when you use this function:
 
 - Shifu Chen, Yanqing Zhou, Yaru Chen, Jia Gu; fastp: an ultra-fast all-in-one FASTQ preprocessor, Bioinformatics, Volume 34, Issue 17, 1 September 2018, Pages i884–i890, https://doi.org/10.1093/bioinformatics/bty560
+
+In MitoZ 3.5, if you want to **subsample your input clean data**, try `--skip_filter` and `--data_size_for_mt_assembly <float1>,<float2>` at the same time. For example, `--skip_filter --data_size_for_mt_assembly 0,5` will extract 5Gbp of the input clean data.
 
 # 2. Two new assemblers 
 
