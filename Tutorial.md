@@ -23,7 +23,9 @@ The raw data
 
 - **You do NOT need to trim and filter the raw data by yourself**, just provide MitoZ with them directly (you can do it of courses, but it may be just wasting your time).
     - If you want to skip the filtering step, add the `--skip_filter` option. 
-        - **Known issue: Currently, if you set the `--skip_filter` option, then `--data_size_for_mt_assembly` option will have no effect, which means that MitoZ will use ALL fastq data for assembly, which can cause a problem if your fastq data is too big and your server doesn't have enough memory! This will be fixed in the next formal release.**
+        - **Known issue for versions <= 3.4: Currently, if you set the `--skip_filter` option, then `--data_size_for_mt_assembly` option will have no effect, which means that MitoZ will use ALL fastq data for assembly, which can cause a problem if your fastq data is too big and your server doesn't have enough memory! This will be fixed in the next formal release.**
+    - In MitoZ 3.5, we use `--data_size_for_mt_assembly <float1>,<float2>`. The float1 means the size (Gbp) of **raw data** to be subsampled, while the float2 means the size of clean data should be >= float2 Gbp, otherwise MitoZ will stop to run. When only float1 is set, float2 is assumed to be 0. Set float1 to 0 if you want to use ALL raw data. 
+    - In MitoZ 3.5, by using `--skip_filter` and `--data_size_for_mt_assembly` at the same time, you can **subsample** input **clean fastq** data. 
 
 Have a look at the command we are going to use:
 
@@ -56,9 +58,10 @@ mitoz all  \
 
 - Set the read length of your fastq data with `--fastq_read_length`, here my read length is `151`.
 
-- Tell MitoZ to use only 3G bp of clean data for mitogenome assembly: `--data_size_for_mt_assembly 0.3`. The default value is `5`. 
+- Tell MitoZ to use only 3G bp of **input fastq data** for mitogenome assembly: `--data_size_for_mt_assembly 0.3`. The default value is `5`. 
     - **Known bug for MitoZ 3.4: `--data_size_for_mt_assembly 3` actually means 30G bp**, will be fixed in the next release; but this only costs ~ 50G RAM for me with `--assembler megahit`, which is not a problem to my server. 
     - set `--data_size_for_mt_assembly 0` to tell MitoZ to use all clean fastq data for assembly.
+    - In MitoZ 3.5, we use `--data_size_for_mt_assembly <float1>,<float2>` style.
 
 - Here we use Megahit for assembly: `--assembler megahit`. 
 
