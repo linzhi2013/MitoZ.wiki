@@ -49,4 +49,11 @@ You can now set multiple kmers for the MitoAssemble program, for example, `--kme
 
 Sometimes, MitoZ fails to annotate some protein-coding genes (e.g. ATP8 is very divergent for some clades), mainly due to a lack of a more closely related annotation database. When this is the case, users now can easily customize the annotation database for their own samples. Please refer to https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ's-database for more details.
 
+# 5. Customizing Sqn template
+```
+--template_sbt <file>
+                        The sqn template to generate the resulting genbank file. Go to
+                        https://www.ncbi.nlm.nih.gov/genbank/tbl2asn2/#Template to generate your own template
+                        file if you like. ['/home/gmeng/dev/MitoZ_private/mitoz/annotate/script/template.sbt']
+```
 
