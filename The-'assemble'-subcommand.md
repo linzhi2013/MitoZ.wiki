@@ -4,7 +4,7 @@ You can use this subcommand to assemble mitogenomes (not-yet-annotated!) from yo
 $ mitoz assemble -h
 usage: mitoz assemble [-h] [--workdir <STR>] --outprefix <STR> [--thread_number <INT>] --fq1 <file>
                       [--fq2 <file>] [--insert_size <INT>] [--fastq_read_length <INT>]
-                      [--assembler {mitoassemble,spades,megahit}] [--kmers <INT> [<INT> ...]]
+                      [--assembler {mitoassemble,spades,megahit}] [--tmp_dir <STR>] [--kmers <INT> [<INT> ...]]
                       [--kmers_megahit <INT> [<INT> ...]] [--kmers_spades <INT> [<INT> ...]] [--memory <INT>]
                       [--resume_assembly] [--profiles_dir <STR>] [--filter_by_taxa] --requiring_taxa <STR>
                       [--requiring_relax {0,1,2,3,4,5,6}] [--min_abundance <float>] [--abundance_pattern <STR>]
@@ -20,8 +20,8 @@ Common arguments:
   --workdir <STR>       workdir [./]
   --outprefix <STR>     output prefix
   --thread_number <INT>
-                        thread number. Caution: For spades, --thread_number 32 can take 150 GB RAM! Setting this
-                        to 8 to 16 is typically good. [8]
+                        thread number. Caution: For spades, --thread_number 32 can take 150 GB RAM! Setting
+                        this to 8 to 16 is typically good. [8]
 
 Input fastq files:
   --fq1 <file>          fastq 1 file. Set only this option but not --fastq2 means SE data. [required]
@@ -33,6 +33,8 @@ Input fastq files:
 Assembly arguments:
   --assembler {mitoassemble,spades,megahit}
                         Assembler to be used. [megahit]
+  --tmp_dir <STR>       Set temp directory for megahit if necessary (See
+                        https://github.com/linzhi2013/MitoZ/issues/176)
   --kmers <INT> [<INT> ...]
                         kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
                         mitoassemble [71]
@@ -40,8 +42,8 @@ Assembly arguments:
                         kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
                         megahit [21 29 39 59 79 99 119 141]
   --kmers_spades <INT> [<INT> ...]
-                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for spades
-                        ['auto']
+                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
+                        spades ['auto']
   --memory <INT>        memory size limit for spades/megahit, no enough memory will make the two programs halt
                         or exit [50]
   --resume_assembly     to resume previous assembly running [False]
@@ -54,8 +56,8 @@ Search mitochondrial sequences arguments:
   --requiring_taxa <STR>
                         filtering out non-requiring taxa sequences which may be contamination [required]
   --requiring_relax {0,1,2,3,4,5,6}
-                        The relaxing threshold for filtering non-target-requiring_taxa. The larger digital means
-                        more relaxing. [0]
+                        The relaxing threshold for filtering non-target-requiring_taxa. The larger digital
+                        means more relaxing. [0]
   --min_abundance <float>
                         the minimum abundance of sequence required. Set this to any value <= 0 if you do NOT
                         want to filter sequences by abundance [10]
