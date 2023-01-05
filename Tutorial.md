@@ -25,7 +25,7 @@ The raw data
     - If you want to skip the filtering step, add the `--skip_filter` option. 
         - **Known issue for versions <= 3.4: Currently, if you set the `--skip_filter` option, then `--data_size_for_mt_assembly` option will have no effect, which means that MitoZ will use ALL fastq data for assembly, which can cause a problem if your fastq data is too big and your server doesn't have enough memory! This will be fixed in the next formal release.**
     - In MitoZ 3.5, we use `--data_size_for_mt_assembly <float1>,<float2>`. The float1 means the size (Gbp) of **raw data** to be **subsampled**, while the float2 means the size of clean data should be >= float2 Gbp, otherwise MitoZ will **STOP running**. When only float1 is set, float2 is assumed to be 0. Set float1 to 0 if you want to use ALL raw data. (1) Set float1 to be `0` if you want to use ALL raw data; (2) Set `0,0` if you want to use **ALL raw data** and **do NOT interrupt MitoZ** even if you got very little clean data.
-    - In MitoZ 3.5, by using `--skip_filter` and `--data_size_for_mt_assembly` at the same time, you can **subsample** input **clean fastq** data. 
+    - In MitoZ 3.5, by using `--skip_filter` and `--data_size_for_mt_assembly` at the same time, you can **subsample** input **clean fastq** data (via the `<float2>` number). 
 
 Have a look at the command we are going to use:
 
