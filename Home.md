@@ -2,10 +2,10 @@ Welcome to the MitoZ wiki!
 
 
 ```bash
-$ mitoz
+$ mitoz -h
 usage: mitoz [-h] [--version] [--debug] {filter,assemble,findmitoscaf,annotate,visualize,all} ...
 
-MitoZ 3.4
+MitoZ 3.5
 
 THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH
 REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY
