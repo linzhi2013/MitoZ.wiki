@@ -49,7 +49,7 @@ To learn more about Docker usage, please go to https://docs.docker.com/.
 
 ## 1.5 Installation location within the Docker image
 
-With the Docker image, MitoZ is installed `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`:
+With the Docker image, MitoZ (version 3.4) is installed `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9/site-packages/mitoz`:
 ```bash
 $ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.4
 root@cb99de738f74:/Users/gmeng# ls -lhrt /app/anaconda/lib/python3.9/site-packages/mitoz
@@ -66,6 +66,36 @@ drwxr-xr-x 6 root root 4.0K Jul  1 13:47 profiles
 drwxr-xr-x 4 root root 4.0K Jul  1 13:47 findmitoscaf
 drwxr-xr-x 3 root root 4.0K Jul  1 13:47 filter
 drwxr-xr-x 2 root root 4.0K Jul  1 13:47 __pycache__
+```
+
+Or you can find it out by yourself:
+```bash
+$ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.5
+
+# now we enter the docker container:
+
+root@67f2dbb26f08:/# alias ll='ls -lhtr'
+
+root@67f2dbb26f08:/# which mitoz
+/usr/local/bin/mitoz
+
+root@67f2dbb26f08:/# which mitoz-tools
+/usr/local/bin/mitoz-tools
+
+root@67f2dbb26f08:/# ll /usr/local/lib/python3.9/site-packages/mitoz
+total 48K
+-rw-rw-r--  1 root root   12 Jan  6 10:09 __init__.py
+-rw-rw-r--  1 root root 3.6K Jan  6 10:09 MitoZ.py
+drwxr-xr-x  3 root root 4.0K Jan  6 10:16 visualize
+drwxr-xr-x  3 root root 4.0K Jan  6 10:16 utility
+drwxr-xr-x 12 root root 4.0K Jan  6 10:16 tools
+drwxr-xr-x  6 root root 4.0K Jan  6 10:16 profiles
+drwxr-xr-x  4 root root 4.0K Jan  6 10:16 findmitoscaf
+drwxr-xr-x  3 root root 4.0K Jan  6 10:16 filter
+drwxr-xr-x  4 root root 4.0K Jan  6 10:16 assemble
+drwxr-xr-x  4 root root 4.0K Jan  6 10:16 annotate
+drwxr-xr-x  3 root root 4.0K Jan  6 10:16 all
+drwxr-xr-x  2 root root 4.0K Jan  6 10:16 __pycache__
 ```
 
 And MitoZ's database is at:
