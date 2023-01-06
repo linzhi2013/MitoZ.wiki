@@ -10,7 +10,10 @@ Please refer to https://docs.docker.com/.
 
 ## 1.2 Download the MitoZ container
 
-    $ docker pull guanliangmeng/mitoz:3.4
+    $ docker pull guanliangmeng/mitoz:3.4 
+    # or 
+    $ docker pull guanliangmeng/mitoz:3.5
+
 
 - with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
 
@@ -165,6 +168,9 @@ Go to https://github.com/indigo-dc/udocker for more details.
 
 ```bash
 $ udocker pull guanliangmeng/mitoz:3.4
+# or
+$ udocker pull guanliangmeng/mitoz:3.5
+
 $ udocker images
   REPOSITORY
   guanliangmeng/mitoz:3.4 
@@ -203,10 +209,13 @@ You can download a pre-built Singularity (https://sylabs.io/) image from https:/
  (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
 
 
-Or more easily, you can pull the image from the Docker Hub directly.
+**Or more easily, you can pull the image from the Docker Hub directly**.
 
 ```bash
 $ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
+# or
+$ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.5
+
 ```
 
 - After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#6-the-etetoolkit-database) section below.
