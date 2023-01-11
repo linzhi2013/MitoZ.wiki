@@ -205,11 +205,11 @@ MitoZ only runs on Linux systems, although some of its functions can now run on 
 
 ## 3.2 Download the MitoZ image
 
-You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for the latest version** due to limited Dropbox space); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
- (**MitoZ version 3.2 and newer versions**); or from [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.6581914.svg)](https://doi.org/10.5281/zenodo.6581914) (**MitoZ version 3.2 only**).
+You can download a pre-built Singularity (https://sylabs.io/) image from https://www.dropbox.com/sh/mqjqn656x41q2wb/AAD02t_kUCjNHbBgCeYpEM88a?dl=0 (**only for version 3.4); https://pan.baidu.com/s/1YIULJ9H3BeWKcIZdMZpcuw?pwd=7r9d (提取码:7r9d) 
+ (**MitoZ version 3.2 and newer versions**).
 
 
-**Or more easily, you can pull the image from the Docker Hub directly**.
+**More easily, you can pull the image from the Docker Hub directly (so you can get the latest version)**.
 
 ```bash
 $ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
