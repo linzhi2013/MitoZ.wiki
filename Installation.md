@@ -8,7 +8,7 @@ Any platform (e.g. Linux, Mac or Windows) on which Docker is able to run should 
 
 Please refer to https://docs.docker.com/.
 
-## 1.2 Download the MitoZ container
+## 1.2 Download the MitoZ image
 
     $ docker pull guanliangmeng/mitoz:3.4 
     # or 
