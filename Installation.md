@@ -17,6 +17,8 @@ Please refer to https://docs.docker.com/.
 
 - with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
 
+- In docker, _image_ is different from _container_, when you run an image, docker actually creates a container based on that image, therefore, you are actually running the newly created container. Multiple containers can be created and run from the same image at the same time, each with a unique container ID (use `docker ps` to check running containers)
+
 ## 1.3 Run the container
 
 In the working directory (i.e. `$PWD`) (the fastq files should be in there) of your terminal, execute:
