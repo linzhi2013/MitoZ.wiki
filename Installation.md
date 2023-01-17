@@ -17,7 +17,7 @@ Please refer to https://docs.docker.com/.
 
 - with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
 
-- In docker, _image_ is different from _container_, when you run an image, docker actually creates a container based on that image, therefore, you are actually running the newly created container. Multiple containers can be created and run from the same image at the same time, each with a unique container ID (use `docker ps` to check running containers)
+- In docker, _image_ is different from _container_, when you run an image, docker actually creates a container based on that image, therefore, you are actually running the newly created container. Multiple containers can be created and run from the same image at the same time, each with a unique container ID (use `docker ps` to check running containers). Therefore, we usually add the `--rm` option to delete the containers after we get our analysis done (the original image is still there)
 
 ## 1.3 Run the container
 
