@@ -785,6 +785,8 @@ k141_250555    6139   7113   975        -          CDS    ND1        NADH dehydr
 $ mdkir -p /share/pool/guanliang/test/DM01/moved_breakpoint
 $ cd /share/pool/guanliang/test/DM01/moved_breakpoint
 
+$ mitoz-tools gbfiletool -h # MitoZ v3.5
+
 # the 'genbank_file_tool.py' script can be found in
 # https://github.com/linzhi2013/MitoZ/tree/master/version_2.4-alpha/useful_scripts
 # I will add it into the mitoz-tools command later
