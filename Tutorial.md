@@ -785,7 +785,7 @@ k141_250555    6139   7113   975        -          CDS    ND1        NADH dehydr
 $ mdkir -p /share/pool/guanliang/test/DM01/moved_breakpoint
 $ cd /share/pool/guanliang/test/DM01/moved_breakpoint
 
-$ mitoz-tools gbfiletool -h # MitoZ v3.5
+$ mitoz-tools gbfiletool sort -h # MitoZ v3.5
 
 # the 'genbank_file_tool.py' script can be found in
 # https://github.com/linzhi2013/MitoZ/tree/master/version_2.4-alpha/useful_scripts
@@ -841,6 +841,7 @@ The final result will be in `DM01.result` under the `moved_breakpoint` directory
 
 - Further, confirm if the resulting mitogenome belongs to your target species (MitoZ may not be able to exclude contamination of closely related species, depending on whether they are both present in MitoZ's database) or if there are assembly errors.
     - e.g. by blasting the COX1 gene or CYTB gene or whole mitogenome to the NCBI NT database (https://blast.ncbi.nlm.nih.gov/Blast.cgi?PROGRAM=blastn&PAGE_TYPE=BlastSearch&LINK_LOC=blasthome), or the BOLD database (http://www.boldsystems.org/index.php/IDS_OpenIdEngine)
+    
     - If you are going to use the BOLD database (NB: BOLD database only has COX1 barcodes for animals), actually you can use the `mitoz-tools bold_identification` command directly.
 
     - Eye-checking of the alignments of **same gene** sequences of multiple (closely related) species (e.g. with some reliable ones from NCBI) using MEGA (https://www.megasoftware.net/) on both DNA and protein levels, respectively. You can obtain such an alignment within the MEGA software using MAFFT/ClustW/MUSCLE after loading your gene fasta file to MEGA. Different species should at least have high similarity on the protein level generally.
