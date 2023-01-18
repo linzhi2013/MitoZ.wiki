@@ -10,9 +10,9 @@ Please refer to https://docs.docker.com/.
 
 ## 1.2 Download the MitoZ image
 
-    $ docker pull guanliangmeng/mitoz:3.4 
-    # or 
     $ docker pull guanliangmeng/mitoz:3.5
+    # or 
+    $ docker pull guanliangmeng/mitoz:3.4
 
 
 - with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
