@@ -214,9 +214,9 @@ You can download a pre-built Singularity (https://sylabs.io/) image from https:/
 **More easily, you can pull the image from the Docker Hub directly (so you can get the latest version)**.
 
 ```bash
-$ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.5
+$ singularity pull MitoZ_v3.5.sif docker://guanliangmeng/mitoz:3.5
 # or
-$ singularity pull MitoZ_v3.5.sif docker://guanliangmeng/mitoz:3.4
+$ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
 
 ```
 
