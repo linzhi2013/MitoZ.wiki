@@ -240,7 +240,7 @@ $ singularity run /path/to/MitoZ_v3.4.sif all -h
 
 ```
 
-However, if you want to use the `mitoz-tools` command, you need to do it this way:
+However, if you want to use the `mitoz-tools` command, or if you pull the Singularity image from the docker hub, you need to do it this way:
 ```bash
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz-tools
