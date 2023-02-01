@@ -187,10 +187,12 @@ The usage of Udocker is similar to Docker, simply replace the `docker` command w
 
 Go to https://indigo-dc.github.io/udocker/user_manual.html for more detail of Udocker usage.
 
-# 3. Singularity
+# 3. Apptainer/Singularity
 
-## 3.1 Install Singularity
-See [https://www.sylabs.io/docs/](https://www.sylabs.io/docs/) for instructions to install Singularity.
+## 3.1 Install Apptainer/Singularity
+See [https://www.sylabs.io/docs/](https://www.sylabs.io/docs/) or https://apptainer.org/ for instructions to install Apptainer/Singularity.
+
+> Apptainer was formerly known as Singularity and is now [a part of the Linux Foundation](https://apptainer.org/news/community-announcement-20211130). See https://github.com/apptainer/apptainer.
 
 Any platform (e.g. Linux, Mac or Windows) on which Singularity is able to run should be able to run MitoZ via the MitoZ Singularity image. This also applies to [Docker](#3-docker).
 
