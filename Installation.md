@@ -224,6 +224,7 @@ $ singularity pull MitoZ_v3.5.sif docker://guanliangmeng/mitoz:3.5
 $ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
 
 ```
+- FYI. When I tried to run the `MitoZ_v3.5.sif` in a Ubuntu system within the Parallel Desktop on a Mac OS (M1 chip), I got the error `the image's architecture (amd64) could not run on the host's (arm64)`.
 
 - After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#6-the-etetoolkit-database) section below.
 
