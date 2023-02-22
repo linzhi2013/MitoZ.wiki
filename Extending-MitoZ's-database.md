@@ -119,3 +119,7 @@ Here shown is the ND1 gene only. You can do the same thing for the other PCGs. B
 
 
 **Finally, if your samples belong to another clade, say Chordata, then you should edit the `~/mitoz_db/profiles/MT_database/Chordata_CDS_protein.fa` instead.**
+
+
+See also: https://github.com/linzhi2013/MitoZ/issues/181
+
