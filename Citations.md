@@ -13,7 +13,7 @@ PERFORMANCE OF THIS SOFTWARE.
 **AND YOU SHOULD ASK THE USERS OF YOUR SOFTWARE TO CITE THE SOFTWARE IN**
 **THEIR PUBLICATIONS. IN A WORD, 请讲武德.**
 
-COPYRIGHT 2019-2022 Guanliang Meng. ALL RIGHTS RESERVED.
+COPYRIGHT 2019-2023 Guanliang Meng. ALL RIGHTS RESERVED.
 
 When you use MitoZ, please cite:
 - Meng, G., Li, Y., Yang, C., & Liu, S. (2019). MitoZ: a toolkit for animal mitochondrial genome assembly, annotation and visualization. Nucleic acids research, 47(11), e63-e63. https://doi.org/10.1093/nar/gkz173
