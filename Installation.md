@@ -271,7 +271,7 @@ $ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -h
 You can also 'shell' into the container, as shown by **Usage 2** below. 
 
 
-Warning: You will run into errors if your fastq files (`-fq1 -fq2`) are soft links pointing to other directories when you do not explicitly bind these directories to the container. This is because neither Docekr nor Singularity can assess these files. The best way to solve the problem is like this:
+**Warning: You will run into errors if your fastq files (`-fq1 -fq2`) are soft links pointing to other directories when you do not explicitly bind these directories to the container. This is because neither Docekr nor Singularity can assess these files. The best way to solve the problem is like this:**
 ```bash
 $ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -fq1 /pool/data/sample.R1.fq.gz -fq2 /pool/data/sample.R2.fq.gz 
 ```
