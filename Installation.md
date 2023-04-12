@@ -59,8 +59,9 @@ shell into the container:
 
 In the container,
 
-    $ # Use bash as the default shell. this is very important for MitoZ 3.5!!
+    # Use bash as the default shell. this is very important for MitoZ 3.5!!
     $ ln -sfv /bin/bash /bin/sh
+    '/bin/sh' -> '/bin/bash'
 
     $ mitoz
 
