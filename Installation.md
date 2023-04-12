@@ -39,6 +39,13 @@ Multiple `-v` options can be used at the same time, for example, if your fastq f
     # for example:
     $ docker run -v $PWD:$PWD -v /pool/data/:/pool/data/ -w $PWD --rm guanliangmeng/mitoz:3.5 mitoz all --fq1 /pool/data/sample1.R1.fq.gz --fq2 /pool/data/sample1.R2.fq.gz ...
 
+
+**Known bugs**: 
+
+For some reason, the default shell used in the Mitoz 3.5 Docker image is NOT `bash`, which leads to the missing annotation of tRNA genes (e.g. https://github.com/linzhi2013/MitoZ/issues/187). 
+
+**Workaround: use the 1.4 methods below and do something before running MitoZ.**
+
 ## 1.4 You can also `shell` into  the container
 
 In your **host** working directory (i.e. `$PWD`) (**the fastq files should be in there and they are NOT soft-links pointing to other directories!!!**),
@@ -49,6 +56,9 @@ shell into the container:
     $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.5
 
 In the container,
+
+    $ # Use bash as the default shell. this is very important for MitoZ 3.5!!
+    $ ln -sfv /bin/bash /bin/sh
 
     $ mitoz
 
