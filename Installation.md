@@ -46,6 +46,8 @@ For some reason, the default shell used in the Mitoz 3.5 Docker image is NOT `ba
 
 **Workaround: use the 1.4 methods below and do something before running MitoZ.**
 
+I will rebuild the image asap.
+
 ## 1.4 You can also `shell` into  the container
 
 In your **host** working directory (i.e. `$PWD`) (**the fastq files should be in there and they are NOT soft-links pointing to other directories!!!**),
