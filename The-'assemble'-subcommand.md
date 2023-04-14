@@ -6,9 +6,9 @@ usage: mitoz assemble [-h] [--workdir <STR>] --outprefix <STR> [--thread_number 
                       [--fq2 <file>] [--insert_size <INT>] [--fastq_read_length <INT>]
                       [--assembler {mitoassemble,spades,megahit}] [--tmp_dir <STR>] [--kmers <INT> [<INT> ...]]
                       [--kmers_megahit <INT> [<INT> ...]] [--kmers_spades <INT> [<INT> ...]] [--memory <INT>]
-                      [--resume_assembly] [--profiles_dir <STR>] [--filter_by_taxa] --requiring_taxa <STR>
-                      [--requiring_relax {0,1,2,3,4,5,6}] [--min_abundance <float>] [--abundance_pattern <STR>]
-                      [--genetic_code <INT>]
+                      [--resume_assembly] [--profiles_dir <STR>] [--slow_search] [--filter_by_taxa]
+                      --requiring_taxa <STR> [--requiring_relax {0,1,2,3,4,5,6}] [--min_abundance <float>]
+                      [--abundance_pattern <STR>] [--genetic_code <INT>]
                       [--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}]
 
 Mitochondrial genome assembly from input fastq files.
@@ -20,8 +20,8 @@ Common arguments:
   --workdir <STR>       workdir [./]
   --outprefix <STR>     output prefix
   --thread_number <INT>
-                        thread number. Caution: For spades, --thread_number 32 can take 150 GB RAM! Setting
-                        this to 8 to 16 is typically good. [8]
+                        thread number. Caution: For spades, --thread_number 32 can take 150 GB RAM! Setting this
+                        to 8 to 16 is typically good. [8]
 
 Input fastq files:
   --fq1 <file>          fastq 1 file. Set only this option but not --fastq2 means SE data. [required]
@@ -42,22 +42,27 @@ Assembly arguments:
                         kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
                         megahit [21 29 39 59 79 99 119 141]
   --kmers_spades <INT> [<INT> ...]
-                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for
-                        spades ['auto']
+                        kmer size(s) to be used. Multiple kmers can be used, separated by space. Only for spades
+                        ['auto']
   --memory <INT>        memory size limit for spades/megahit, no enough memory will make the two programs halt
                         or exit [50]
   --resume_assembly     to resume previous assembly running [False]
 
 Search mitochondrial sequences arguments:
   --profiles_dir <STR>  Directory cotaining 'CDS_HMM/', 'MT_database/' and 'rRNA_CM/'.
-                        [/home/gmeng/dev/MitoZ_private/mitoz/profiles]
+                        [/home/gmeng/.conda/envs/mybase/envs/mitozEnv.test3.6/lib/python3.8/site-
+                        packages/mitoz/profiles]
+  --slow_search         By default, we firstly use tiara to perform quick sequence classification (100 times
+                        faster than usual!), however, it is valid only when your mitochondrial sequences are >=
+                        3000 bp. If you have missing genes, set '--slow_search' to use the tradicitiona search
+                        mode. [False]
   --filter_by_taxa      filter out non-requiring_taxa sequences by mito-PCGs annotation to do taxa
                         assignment.[True]
   --requiring_taxa <STR>
                         filtering out non-requiring taxa sequences which may be contamination [required]
   --requiring_relax {0,1,2,3,4,5,6}
-                        The relaxing threshold for filtering non-target-requiring_taxa. The larger digital
-                        means more relaxing. [0]
+                        The relaxing threshold for filtering non-target-requiring_taxa. The larger digital means
+                        more relaxing. [0]
   --min_abundance <float>
                         the minimum abundance of sequence required. Set this to any value <= 0 if you do NOT
                         want to filter sequences by abundance [10]
@@ -67,6 +72,7 @@ Search mitochondrial sequences arguments:
   --genetic_code <INT>  which genetic code table to use? 'auto' means determined by '--clade' option. [auto]
   --clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}
                         which clade does your species belong to? [Arthropoda]
+
 ```
 
 Single-end (SE）data: set `--fq1` only.
