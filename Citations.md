@@ -31,8 +31,11 @@ without them, MitoZ will not make its way.
     - Li, Dinghua, et al. "MEGAHIT: an ultra-fast single-node solution for large and complex metagenomics assembly via succinct de Bruijn graph." Bioinformatics 31.10 (2015): 1674-1676. https://doi.org/10.1093/bioinformatics/btv033
 
 
-- **SPAdes** # for the `all` or `assemble` subcommand (MitoZ version >= 3.3)
+- **SPAdes** # for the `all` or `assemble` or subcommand (MitoZ version >= 3.3)
     - Nurk, Sergey, et al. "metaSPAdes: a new versatile metagenomic assembler." Genome research 27.5 (2017): 824-834. http://www.genome.org/cgi/doi/10.1101/gr.213959.116.
+
+- **tiara** # for the `all` or `assemble` or `findmitoscaf`  subcommand (MitoZ version >= 3.6)
+    - Michał Karlicki, Stanisław Antonowicz, Anna Karnkowska, Tiara: deep learning-based classification system for eukaryotic sequences, Bioinformatics, Volume 38, Issue 2, January 2022, Pages 344–350, https://doi.org/10.1093/bioinformatics/btab672
 
 
 - **HMMER** # for the `all` or `assemble` or `findmitoscaf` subcommand
