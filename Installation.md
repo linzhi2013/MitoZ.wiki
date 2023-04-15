@@ -395,19 +395,20 @@ $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
 
 # It is a good idea to install MitoZ into an independent environment, i.e. 'mitozEnv' here!
-$ mamba create -n mitozEnv -c bioconda mitoz=3.5 # It's recommended to specify the version you want to install!
+$ mamba create -n mitozEnv -c bioconda mitoz=3.6 # It's recommended to specify the version you want to install!
 
 # Note: 
-# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.5', 
-#.   so you can do 'mamba create -n mitoz3.5-c bioconda mitoz=3.5'
+# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.6', 
+#    so you can do 'mamba create -n mitoz3.6 -c bioconda mitoz=3.6'.
+#    Personally, I prefer this way, so you can directly see which version of MitoZ you are using by the environment name.
+#.   But for the convenience of this tutorial, I will keep using the name 'mitozEnv'.  
 #
 # 2. You can also install MitoZ to a specific path, 
-#    like 'mamba create -p /share/pool/guanliang/soft/mitoz3.5 -c bioconda mitoz=3.5',
-#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.5' to activate the environment. 
+#    like 'mamba create -p /share/pool/guanliang/soft/mitoz3.6 -c bioconda mitoz=3.6',
+#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.6' to activate the environment. 
 
 
 $ source activate mitozEnv   # or use "mamba" or "conda" instead of "source" the command here.
-# If your MitoZ environment name is 'mitoz3.5', then you should do 'source activate mitoz3.5'!
 
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 
