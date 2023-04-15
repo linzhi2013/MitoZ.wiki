@@ -530,26 +530,26 @@ $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than
 ```bash
 $ mamba clean -y -a # in case something unknown interferes with our installation
 $ conda clean -y -a # in case something unknown interferes with our installation
-$ mamba env create -n mitozEnv -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml
+$ mamba env create -n mitozEnv -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitozEnv.yml
 $ conda activate mitozEnv
 
 # Note: 
-# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.4', 
-#.   so you can do 'mamba env create -n mitoz3.4 -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml'
+# 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.6', 
+#.   so you can do 'mamba env create -n mitoz3.6 -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitozEnv.yml'
 #
 # 2. You can also install MitoZ to a specific path, 
-#    like 'mamba env create -p /share/pool/guanliang/soft/mitoz3.4 -f https://github.com/linzhi2013/MitoZ/releases/download/3.4/mitozEnv.yml',
-#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.4' to activate the environment. 
+#    like 'mamba env create -p /share/pool/guanliang/soft/mitoz3.6 -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitozEnv.yml',
+#    and then use 'source activate /share/pool/guanliang/soft/mitoz3.6' to activate the environment. 
 ```
 
 ## 6.3 Installation of MitoZ
 
 ```bash
 # Next, please download the newest version of MitoZ source code from https://github.com/linzhi2013/MitoZ/releases/
-$ pip install ./mitoz-3.4.tar.gz 
+$ pip install ./mitoz-3.6.tar.gz 
 # or 
-$ tar -zxvf mitoz-3.4.tar.gz
-$ cd mitoz-3.4
+$ tar -zxvf mitoz-3.6.tar.gz
+$ cd mitoz-3.6
 $ python3 setup.py install
 
 # finally, check
