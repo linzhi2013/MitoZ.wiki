@@ -533,6 +533,18 @@ $ conda clean -y -a # in case something unknown interferes with our installation
 $ mamba env create -n mitozEnv -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitozEnv.yml
 $ conda activate mitozEnv
 
+# Or you can try this one instead 
+$ mamba env create -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitoz3.6.environment.yml
+# which will create an environment named 'mitoz3.6' in your system.
+
+
+# If 'conda activate mitozEnv' does not work for you, you can 
+$ conda env list
+# to list the path of environment, for example, mine is '/home/gmeng/.conda/envs/mybase/envs/mitoz3.6'
+# and then I will do 
+$ source activate /home/gmeng/.conda/envs/mybase/envs/mitoz3.6
+# to activate the environment.
+
 # Note: 
 # 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.6', 
 #.   so you can do 'mamba env create -n mitoz3.6 -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitozEnv.yml'
