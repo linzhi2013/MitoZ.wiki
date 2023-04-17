@@ -559,7 +559,7 @@ $ conda env list
 $ source activate /home/gmeng/.conda/envs/mybase/envs/mitoz3.6
 # to activate the environment.
 ```
-If you are using the second way, you can skip section 6.3 below.
+If you are using the second way, you can **skip section 6.3 below**.
 
 ## 6.3 Installation of MitoZ
 
