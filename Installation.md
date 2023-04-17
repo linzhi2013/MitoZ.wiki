@@ -549,9 +549,10 @@ The second way:
 ```
 $ mamba env create -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitoz3.6.environment.yml
 # which will create an environment named 'mitoz3.6' in your system.
+# To activate it,
+$ conda activate mitoz3.6
 
-
-# If 'conda activate mitozEnv' does not work for you, you can 
+# If 'conda activate mitoz3.6' does not work for you, you can 
 $ conda env list
 # to list the path of environment, for example, mine is '/home/gmeng/.conda/envs/mybase/envs/mitoz3.6'
 # and then I will do 
