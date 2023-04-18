@@ -1,4 +1,4 @@
-The **easiest way** to install MitoZ is to use **Apptainer/Singularity** and **Docker** (or **Udocker**) MitoZ images, which can help you avoid a lot of potential installation troubles. The **Conda-Pack** version may also be helpul. Conda is a good tool, but may **NOT** solve all dependency problems all the time. Tips: after your installation, always **run the test dataset first** to make sure that there is no installation problem.
+The **easiest way** to install MitoZ is to use **Apptainer/Singularity** and **Docker** (or **Udocker**) MitoZ images, which can help you avoid a lot of potential installation troubles. The **Conda-Pack** version may also be helpful. Conda is a good tool but may **NOT** solve all dependency problems all the time. Tips: after your installation, always **run the test dataset first** to make sure that there is no installation problem.
 
 # 1. Docker
 
@@ -328,39 +328,39 @@ Singularity> exit
 
 # 4. Conda-Pack
 
-The installation of MitoZ via [Conda](#4-conda) often has the missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
+The installation of MitoZ via [Conda](#4-conda) often has missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
 
 Here I packaged the whole conda environment (including all files) into a file named `mitoz3.4.tar.gz` using the Conda-Pack tool (https://conda.github.io/conda-pack/).
 
-I created this environment on a Linux machine, thus it should also work on another Linux machine.
+I created this environment on a **Linux** machine, thus it should also work on another Linux machine.
 
-Firstly, can download the `mitoz3.4.tar.gz` file from Dropbox (https://www.dropbox.com/sh/lcrz1cufew8ormx/AAA6sR23IxajzpdEapMCtHALa?dl=0).
+Firstly, can download the `mitoz3.6.tar.gz` file from Dropbox (https://www.dropbox.com/sh/lcrz1cufew8ormx/AAA6sR23IxajzpdEapMCtHALa?dl=0).
 
 Next, 
 
 ```bash
 
-# Choose a directory on your machine for the installation of MitoZ, e.g. '~/soft/mitoz3.4'
-$ mkdir -p ~/soft/mitoz3.4
+# Choose a directory on your machine for the installation of MitoZ, e.g. '~/soft/mitoz3.6'
+$ mkdir -p ~/soft/mitoz3.6
 
-# then unpack mitoz3.4.tar.gz into this target directory 
-$ tar -xzf /path/to/downloaded/mitoz3.4.tar.gz -C ~/soft/mitoz3.4
+# then unpack mitoz3.6.tar.gz into this target directory 
+$ tar -xzf /path/to/downloaded/mitoz3.6.tar.gz -C ~/soft/mitoz3.6
 
 # Activate the environment
-$ source ~/soft/mitoz3.4/bin/activate
+$ source ~/soft/mitoz3.6/bin/activate
 
-# Cleanup prefixes from in the active environment.
+# Cleanup prefixes from the active environment.
 # Note that this command can also be run without activating the environment
-# as long as some version of python is already installed on the machine.
-(mitoz3.4) $ conda-unpack
+# as long as some version of Python is already installed on the machine.
+(mitoz3.6) $ conda-unpack
 
 # At this point the environment is exactly as if you installed it here
 # using conda directly. All scripts should work fine.
-(mitoz3.4) $ mitoz -h
-(mitoz3.4) $ mitoz-tools -h
+(mitoz3.6) $ mitoz -h
+(mitoz3.6) $ mitoz-tools -h
 
-# Deactivate the environment to remove it from your path when your finish MitoZ analysis
-(mitoz3.4) $ source ~/soft/mitoz3.4/bin/deactivate
+# Deactivate the environment to remove it from your path when your finish the MitoZ analysis
+(mitoz3.6) $ source ~/soft/mitoz3.6/bin/deactivate
 ```
 
 Please refer to https://conda.github.io/conda-pack/ for more details.
