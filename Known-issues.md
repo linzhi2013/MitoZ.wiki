@@ -1,7 +1,6 @@
 # 0. Additional to-do list
 
 - https://github.com/linzhi2013/MitoZ/issues/157
-- https://github.com/linzhi2013/MitoZ/issues/176
 
 # 1. Circularity problem and its solution
 
