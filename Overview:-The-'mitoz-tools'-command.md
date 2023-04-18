@@ -1,3 +1,5 @@
+The command `mitoz-tools` has different subcommands for different purposes.
+
 ```bash
 $ mitoz-tools
 usage: mitoz-tools [-h] [--version]
