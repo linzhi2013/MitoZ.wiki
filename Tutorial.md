@@ -855,3 +855,6 @@ Often, we have several samples, and we want to group the same gene sequences of 
 
 To this end, please refer to [`mitoz-tools group_seq_by_gene`](https://github.com/linzhi2013/MitoZ/wiki/The-%27mitoz-tools--group_seq_by_gene%27-command) command.
 
+# 9. The `mitoz-tools` utility
+
+Please check the `mitoz-tools` command and [here](https://github.com/linzhi2013/MitoZ/wiki/Overview%3A-The-%27mitoz-tools%27-command) for more information.
