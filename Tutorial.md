@@ -849,3 +849,9 @@ The final result will be in `DM01.result` under the `moved_breakpoint` directory
 
 - Upload the mitogenome to GenBank (https://github.com/linzhi2013/MitoZ/wiki/Upload-to-GenBank).
 
+# 8. Grouping the same genes of multiple samples together
+
+Often, we have several samples, and we want to group the same gene sequences of different samples into the same file before going to subsequent analysis (e.g. multiple sequence alignments and phylogenetic tree construction).
+
+To this end, please refer to [`mitoz-tools group_seq_by_gene`](https://github.com/linzhi2013/MitoZ/wiki/The-%27mitoz-tools--group_seq_by_gene%27-command) command.
+
