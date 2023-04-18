@@ -241,7 +241,7 @@ $ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
 ```
 - FYI. When I tried to run the `MitoZ_v3.5.sif` in a Ubuntu system within the Parallel Desktop on a Mac OS (M1 chip), I got the error `the image's architecture (amd64) could not run on the host's (arm64)`.
 
-- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#6-the-etetoolkit-database) section below.
+- After downloading MitoZ, you still need to install the **etetoolkit (NCBI Taxonomy) database**, especially when the automatic installation does not work for you. See [**6. The Etetoolkit database**](#7-the-etetoolkit-database) section below.
 
 
 
@@ -365,7 +365,7 @@ $ source ~/soft/mitoz3.6/bin/activate
 
 Please refer to https://conda.github.io/conda-pack/ for more details.
 
-Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
+Now you can go to install the [Etetoolkit database](#7-the-etetoolkit-database)
 
 
 
@@ -418,7 +418,7 @@ $ mitoz # all subcommands are within this command now!
 $ mitoz-tools # some useful tools for mitochondrial genome analysis
 ```
 
-Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
+Now you can go to install the [Etetoolkit database](#7-the-etetoolkit-database)
 
 
 ## 5.3 Location of the installation
@@ -575,7 +575,7 @@ $ python3 setup.py install
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 ```
 
-Now you can go to install the [Etetoolkit database](#6-the-etetoolkit-database)
+Now you can go to install the [Etetoolkit database](#7-the-etetoolkit-database)
 
 ## 6.4 Location of the installation
 
