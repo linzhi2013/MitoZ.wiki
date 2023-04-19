@@ -397,6 +397,10 @@ $ conda clean -y -a # in case something unknown interferes with our installation
 # It is a good idea to install MitoZ into an independent environment, i.e. 'mitozEnv' here!
 $ mamba create -n mitozEnv -c bioconda -c conda-forge mitoz=3.6 # It's recommended to specify the version you want to install!
 
+# Tips: If the above command failed, try this instead:
+$ mamba create -n mitozEnv -c bioconda -c conda-forge python=3.8 mitoz=3.6 # It's recommended to specify the version you want to install!
+
+
 # Note: 
 # 1. You can use any other name instead of 'mitozEnv' as the environment name, e.g. 'mitoz3.6', 
 #    so you can do 'mamba create -n mitoz3.6 -c bioconda -c conda-forge mitoz=3.6'.
