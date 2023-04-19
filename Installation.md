@@ -549,7 +549,14 @@ The second way:
 ```
 $ mamba env create -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitoz3.6.environment.yml
 # which will create an environment named 'mitoz3.6' in your system, and MitoZ has also been installed in it!
-# To activate it,
+
+# Tips:
+# If the above command failed, try
+$ conda config --set channel_priority flexible
+# and then
+$ mamba env create -f https://github.com/linzhi2013/MitoZ/releases/download/3.6/mitoz3.6.environment.yml
+
+# To activate the environment,
 $ conda activate mitoz3.6
 
 # If 'conda activate mitoz3.6' does not work for you, you can 
