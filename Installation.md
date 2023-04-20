@@ -14,6 +14,10 @@ Please refer to https://docs.docker.com/.
     # or 
     $ docker pull guanliangmeng/mitoz:3.4
 
+We can also pull the images from https://quay.io/repository/biocontainers/mitoz?tab=tags, for example,
+
+    $ docker pull quay.io/biocontainers/mitoz:3.6--pyhdfd78af_0
+
 
 - with the Docker image, you don't need to install the **etetoolkit (NCBI Taxonomy) database** by yourself, everything has been packaged into the Docker image.
 
