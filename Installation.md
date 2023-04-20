@@ -10,7 +10,7 @@ Please refer to https://docs.docker.com/.
 
 ## 1.2 Download the MitoZ image
 
-    $ docker pull guanliangmeng/mitoz:3.5
+    $ docker pull guanliangmeng/mitoz:3.6
     # or 
     $ docker pull guanliangmeng/mitoz:3.4
 
@@ -25,24 +25,24 @@ In the working directory (i.e. `$PWD`) (the fastq files should be in there) of y
 
     $ cd /your/working/directory/
     $ echo $PWD
-    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.5 mitoz -h
-    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.5 mitoz-tools -h
+    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz -h
+    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz-tools -h
     # for example:
-    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.5  mitoz all --fq1 $PWD/sample1.R1.fq.gz --fq2 $PWD/sample1.R2.fq.gz ...
+    $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6  mitoz all --fq1 $PWD/sample1.R1.fq.gz --fq2 $PWD/sample1.R2.fq.gz ...
     
 
 The `-v $PWD:$PWD` here means mounting your **current host directory** into the `$PWD` of the Docker **container**.  **Only in this way, can you access the files under the `$PWD` of your host machine within the docker container**. But within the docker container, we won't be able to access any other files (or soft-links or maybe hard-links) outside the `$PWD` directory of your host machine.
 
 Multiple `-v` options can be used at the same time, for example, if your fastq files are in `/pool/data/` and you are NOT in this directory now but you want to access these files within the Docker container, you can do:
 
-    $ docker run -v $PWD:$PWD -v /pool/data/:/pool/data/ -w $PWD --rm guanliangmeng/mitoz:3.5 mitoz -h
+    $ docker run -v $PWD:$PWD -v /pool/data/:/pool/data/ -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz -h
     # for example:
-    $ docker run -v $PWD:$PWD -v /pool/data/:/pool/data/ -w $PWD --rm guanliangmeng/mitoz:3.5 mitoz all --fq1 /pool/data/sample1.R1.fq.gz --fq2 /pool/data/sample1.R2.fq.gz ...
+    $ docker run -v $PWD:$PWD -v /pool/data/:/pool/data/ -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz all --fq1 /pool/data/sample1.R1.fq.gz --fq2 /pool/data/sample1.R2.fq.gz ...
 
 
 **Known bugs**: 
 
-For some reason, the default shell used in the Mitoz 3.5 Docker image is NOT `bash`, which leads to the missing annotation of tRNA genes (e.g. https://github.com/linzhi2013/MitoZ/issues/187). 
+For some reason, the default shell used in the Mitoz 3.5 Docker image is NOT `bash`, which leads to the missing annotation of tRNA genes (e.g. https://github.com/linzhi2013/MitoZ/issues/187). So please use either Mitoz 3.6 or 3.4 or 2.3 instead.
 
 **Workaround: use the 1.4 methods below and do something before running MitoZ.**
 
@@ -55,11 +55,14 @@ shell into the container:
 
     $ cd /your/working/directory/
     $ echo $PWD
-    $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.5
+    $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4
+    # for mitoz 3.6, use this:
+    $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.6 /bin/bash
 
 In the container,
 
     # Use bash as the default shell. this is very important for MitoZ 3.5!!
+    # for the other versions of MitoZ, you can skip this.
     $ ln -sfv /bin/bash /bin/sh
     '/bin/sh' -> '/bin/bash'
 
@@ -93,7 +96,7 @@ drwxr-xr-x 2 root root 4.0K Jul  1 13:47 __pycache__
 
 Or you can find it out by yourself:
 ```bash
-$ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.5
+$ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6
 
 # now we enter the docker container:
 
@@ -189,7 +192,7 @@ Go to https://github.com/indigo-dc/udocker for more details.
 ```bash
 $ udocker pull guanliangmeng/mitoz:3.4
 # or
-$ udocker pull guanliangmeng/mitoz:3.5
+$ udocker pull guanliangmeng/mitoz:3.6
 
 $ udocker images
   REPOSITORY
@@ -234,7 +237,7 @@ You can download a pre-built Singularity (https://sylabs.io/) image from https:/
 **More easily, you can pull the image from the Docker Hub directly (so you can get the latest version)**.
 
 ```bash
-$ singularity pull MitoZ_v3.5.sif docker://guanliangmeng/mitoz:3.5
+$ singularity pull MitoZ_v3.6.sif docker://guanliangmeng/mitoz:3.6
 # or
 $ singularity pull MitoZ_v3.4.sif docker://guanliangmeng/mitoz:3.4
 
@@ -255,10 +258,19 @@ $ /path/to/MitoZ_v3.4.sif -h
 # for example, to use the `all` subcommand:
 $ /path/to/MitoZ_v3.4.sif all -h
 
+# but for MitoZ 3.6, use this:
+$ /path/to/MitoZ_3.6.sif mitoz -h
+$ /path/to/MitoZ_3.6.sif mitoz all -h
+$ /path/to/MitoZ_3.6.sif mitoz-tools -h
+
 # or 
 $ singularity run /path/to/MitoZ_v3.4.sif -h
 $ singularity run /path/to/MitoZ_v3.4.sif all -h
 
+# but for MitoZ 3.6, use this:
+$ singularity run /path/to/MitoZ_3.6.sif mitoz -h
+$ singularity run /path/to/MitoZ_3.6.sif mitoz all -h
+$ singularity run /path/to/MitoZ_3.6.sif mitoz-tools -h
 ```
 
 However, if you want to use the `mitoz-tools` command, or if you pull the Singularity image from the docker hub, you need to do it this way:
@@ -269,6 +281,9 @@ $ singularity exec /path/to/MitoZ_v3.4.sif mitoz-tools
 # to use the `all` command of MitoZ with the `exec` command, do this:
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz all -h
 
+# but for MitoZ 3.6, keep using the 'run' command:
+$ singularity run /path/to/MitoZ_3.6.sif mitoz all -h
+$ singularity run /path/to/MitoZ_3.6.sif mitoz-tools -h
 ```
 
 Like Docker, Singularity also has a mounting problem, to solve the problem, we use the `--bind` option instead of the `-v` as in Docker. 
