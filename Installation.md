@@ -349,7 +349,7 @@ Here I packaged the whole conda environment (including all files) into a file na
 
 I created this environment on a **Linux** machine, thus it should also work on another Linux machine.
 
-Firstly, can download the `mitoz3.6.tar.gz` file from Dropbox (https://www.dropbox.com/sh/lcrz1cufew8ormx/AAA6sR23IxajzpdEapMCtHALa?dl=0).
+Firstly, can download the `mitoz3.6.tar.gz` file from Dropbox (https://www.dropbox.com/scl/fo/4md8irodd9flywxhp85wf/h?dl=0&rlkey=tpilrq7bspuhxayx52ukfb4ko).
 
 Next, 
 
