@@ -525,7 +525,7 @@ You can test this solution and see if it works, and then leave some comments at 
 - Another user reported that after she installed a new Conda, the problem got solved without changing the Perl version (i.e. using 5.26).
 
 
-_**Finally, if the above methods don't work for you, then don't waste your time on them, try to use the [Singularity images](#3-singularity) or [Docker images](#1-docker) instead.**_
+_**Finally, if the above methods don't work for you, then don't waste your time on them, try to use the [Singularity images](#3-apptainersingularity) or [Docker images](#1-docker) instead.**_
 
 # 6. Source codes
 
