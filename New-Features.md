@@ -33,7 +33,9 @@ To specify a specific assembler, use the `--assembler` option.
 
 ===**Warning: `--assembler spades` only accepts paired-end data, which means that you need to provide both `--fq1` and `--fq2`, and they must be paired!**===
 
+If your fq1 and fq2 are not properly paired, you may get errors like this https://github.com/linzhi2013/MitoZ/issues/193, https://github.com/ablab/spades/issues/420, and https://www.biostars.org/p/311603/ and https://www.biostars.org/p/9514582/ .
 
+The **solution** could be using the https://github.com/linsalrob/fastq-pair tool to correct your fastq files.
 
 Don't forget to cite them when you use them for mitogenome assembly:
 
