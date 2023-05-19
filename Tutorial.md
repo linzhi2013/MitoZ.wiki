@@ -64,6 +64,8 @@ mitoz all  \
 
 - We set kmers for Megahit: `--kmers_megahit 59 79 99 119 141`, which can avoid **possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**. The default value is `--kmers_megahit 21 29 39 59 79 99 119 141`, which can cause wrong mitogenomes sometimes, therefore, I would recommend trying larger kmers first, and if they do not work, you can try smaller kmers, say `--kmers_megahit 39 59 79 99 119 141`. More kmers will take longer running time.
 
+- If you are going to use Spades for the assembly, make sure that your fq1 and fq2 files are properly paired. Otherwise, the Spades will not work. See [here](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) for more details and solutions.
+
 - And we ask Megahit to use a maximum of 50 GB RAM: `--memory 50`. However, if your server does not have enough RAM, you might get some error like https://github.com/linzhi2013/MitoZ/issues/174#issuecomment-1544089254.
 
 - Finally, set a required taxonomic name (e.g. order, class, family, genus) for filtering out non-target-taxon mitochondrial sequences: `--requiring_taxa Chordata`. Here, my specimen belongs to `Chordata`.
