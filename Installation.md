@@ -21,13 +21,22 @@ Please refer to https://docs.docker.com/.
 
 ## 1.3 Run the container
 
+`$PWD` is an environmental variable of your current terminal window, its value is the absolute path of your current directory. This means that when you change to another directory, its value will automatically change at the same time.
+
 In the working directory (i.e. `$PWD`) (the fastq files should be in there) of your terminal, execute:
 
+    # Go to your directory where your raw data (fastq) files are located
     $ cd /your/working/directory/
+    $ ls 
+      sample1.R1.fq.gz sample1.R2.fq.gz
+
+    # You can check the value of your current $PWD
     $ echo $PWD
+
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz -h
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6 mitoz-tools -h
-    # for example:
+
+    # For example:
     $ docker run -v $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6  mitoz all --fq1 $PWD/sample1.R1.fq.gz --fq2 $PWD/sample1.R2.fq.gz ...
     
 
