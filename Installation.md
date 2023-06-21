@@ -861,4 +861,6 @@ $ mitoz all  \
 
 ```
 
+The above command takes around 12 minutes and 1.1 GB RAM to finish.
+
 You can then analyze your samples by following the [Tutorial](https://github.com/linzhi2013/MitoZ/wiki/Tutorial)
