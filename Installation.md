@@ -840,11 +840,25 @@ Before applying MitoZ to your own samples, it is important to run MitoZ on the t
 $ mkdir ~/test
 $ cd ~/test
 
-$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.1.fq.gz 
-$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.2.fq.gz
+$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.R1.fq.gz 
+$ wget -c https://raw.githubusercontent.com/linzhi2013/MitoZ/master/test/test.R2.fq.gz
 
 $ conda activate mitozEnv
-$ mitoz all --fq1 test.1.fq.gz  --fq2 test.2.fq.gz --outprefix ttt --clade Arthropoda --data_size_for_mt_assembly 0 --assembler megahit --requiring_taxa Arthropoda
+$ mitoz all  \
+--outprefix test \
+--thread_number 4 \
+--clade Chordata \
+--genetic_code 2 \
+--species_name "Homo sapiens" \
+--fq1 test.R1.fq.gz \
+--fq2 test.R2.fq.gz \
+--fastq_read_length 151 \
+--data_size_for_mt_assembly 3,0 \
+--assembler megahit \
+--kmers_megahit 71 99 \
+--memory 50 \
+--requiring_taxa Chordata
+
 ```
 
 You can then analyze your samples by following the [Tutorial](https://github.com/linzhi2013/MitoZ/wiki/Tutorial)
