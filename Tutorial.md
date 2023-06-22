@@ -847,7 +847,7 @@ The final result will be in `DM01.result` under the `moved_breakpoint` directory
 
     - Eye-checking of the alignments of **same gene** sequences of multiple (closely related) species (e.g. with some reliable ones from NCBI) using MEGA (https://www.megasoftware.net/) on both DNA and protein levels, respectively. You can obtain such an alignment within the MEGA software using MAFFT/ClustW/MUSCLE after loading your gene fasta file to MEGA. Different species should at least have high similarity on the protein level generally.
 
-- If you have multiple samples and you want to combine the same genes of different samples into single files, you can check https://github.com/linzhi2013/MitoZ/wiki/The-%27mitoz-tools--group_seq_by_gene%27-command.
+- If you have multiple samples and you want to combine the same genes of different samples into single files, you can check https://github.com/linzhi2013/MitoZ/wiki/The--mitoz-tools--group_seq_by_gene--command.
 
 - Use the gene sequences for your analysis.
 
@@ -857,8 +857,8 @@ The final result will be in `DM01.result` under the `moved_breakpoint` directory
 
 Often, we have several samples, and we want to group the same gene sequences of different samples into the same file before going to subsequent analysis (e.g. multiple sequence alignments and phylogenetic tree construction).
 
-To this end, please refer to [`mitoz-tools group_seq_by_gene`](https://github.com/linzhi2013/MitoZ/wiki/The-%27mitoz-tools--group_seq_by_gene%27-command) command.
+To this end, please refer to [`mitoz-tools group_seq_by_gene`](https://github.com/linzhi2013/MitoZ/wiki/The--mitoz-tools--group_seq_by_gene--command) command.
 
 # 9. The `mitoz-tools` utility
 
-Please check the `mitoz-tools` command and [here](https://github.com/linzhi2013/MitoZ/wiki/Overview%3A-The-%27mitoz-tools%27-command) for more information.
+Please check the `mitoz-tools` command and [here](https://github.com/linzhi2013/MitoZ/wiki/Overview%3A-The--mitoz-tools--command) for more information.
