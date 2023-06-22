@@ -23,14 +23,14 @@ Usages:
 * [[Upload to GenBank]]
 
 MitoZ-tools:
-* [[Overview: The 'mitoz tools' command]]
-* [[The-'mitoz-tools--group_seq_by_gene'-command]]
-* [[The 'mitoz tools bold_identification' command]]
-* [[The 'mitoz tools circle_check' command]]
-* [[The 'mitoz tools gbfiletool' command]]
-* [[The 'mitoz tools gbseqextractor' command]]
-* [[The 'mitoz tools msaconverter' command]]
-* [[The 'mitoz tools taxonomy_ranks' command]]
+* [[Overview: The -mitoz tools- command]]
+* [[The -mitoz-tools--group_seq_by_gene- command]]
+* [[The -mitoz tools bold_identification- command]]
+* [[The -mitoz tools circle_check- command]]
+* [[The -mitoz tools gbfiletool- command]]
+* [[The -mitoz tools gbseqextractor- command]]
+* [[The -mitoz tools msaconverter- command]]
+* [[The -mitoz tools taxonomy_ranks- command]]
 
 
 
