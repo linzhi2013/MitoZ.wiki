@@ -5,7 +5,7 @@ About:
 
 
 Commands:
-* [[The 'all' subcommand]]
+* [[The [all] subcommand]]
 * [[The 'filter' subcommand]]
 * [[The 'assemble' subcommand]]
 * [[The 'findmitoscaf' subcommand]]
