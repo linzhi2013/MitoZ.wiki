@@ -51,7 +51,10 @@ mitoz all  \
 
 # WARNING: it is better NOT to use the default kmers of `--kmers_megahit`!
 # Instead, try larger kmers FIRST!
-# If they do not work, then try smaller Kmers, e.g. `--kmers_megahit 43 71 99`
+# If they do not work,
+# then try smaller Kmers, e.g. `--kmers_megahit 43 71 99`
+
+# Small kmers can lead to wrong results, e.g. quite a long mitogenome but low sequencing coverage in some regions.
 
 ```
 
