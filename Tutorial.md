@@ -62,7 +62,7 @@ mitoz all  \
 
 - Here we use Megahit for assembly: `--assembler megahit`. 
 
-- We set kmers for Megahit: `--kmers_megahit 59 79 99 119 141`, which can avoid **possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**. The default value is `--kmers_megahit 21 29 39 59 79 99 119 141`, which can cause wrong mitogenomes sometimes, therefore, I would recommend trying larger kmers first, and if they do not work, you can try smaller kmers, say `--kmers_megahit 39 59 79 99 119 141`. More kmers will take longer running time.
+- We set kmers for Megahit: `--kmers_megahit 59 79 99 119 141`, which can avoid **possible problems here: https://github.com/linzhi2013/MitoZ/wiki/Known-issues#8-megahit-gets-very-long-sequences**. The default value is `--kmers_megahit 21 29 39 59 79 99 119 141`, which can cause wrong mitogenomes sometimes, therefore, I would **recommend trying larger kmers first**, and if they do not work, you can try smaller kmers, say `--kmers_megahit 39 59 79 99 119 141`. More kmers will take longer running time.
 
 - If you are going to use Spades for the assembly, make sure that your fq1 and fq2 files are properly paired. Otherwise, the Spades will not work. See [here](https://github.com/linzhi2013/MitoZ/wiki/New-Features#2-two-new-assemblers) for more details and solutions.
 
