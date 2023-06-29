@@ -12,10 +12,11 @@ $ ls -hrtl
 The raw data 
 - Can be paired-end (PE) or single-end (SE)
     - SE data does not work with the `--assembler spades` option.
+    - If you are using PE data but your read 1 and read 2 files are [not properly paired](https://github.com/linzhi2013/MitoZ/issues/195), the assemblers will complain because you are going to use the wrong pair-end information for scaffolding. To fix this problem, you can: (1) use some tools like https://github.com/linsalrob/fastq-pair to fix your read 1 and read 2 files before using MitoZ. (2) treat your data as SE data by using only the `-fq1` but not the `-fq2` option in MitoZ. See [this](https://github.com/linzhi2013/MitoZ/issues/195) for more information.
 
 - Generated typically by Illumina or BGISEQ
 
-- Typically from whole-genome shotgun (WGS) sequencing of total DNA of a single species, but I suppose long-range PCR + NGS data is also great.
+- Typically from whole-genome shotgun (WGS) sequencing of the total DNA of a single species, but I suppose long-range PCR + NGS data is also great.
 
 - Target-enrichment data or transcriptome data might also work, but the success rate might not be as high as DNA data.
 
