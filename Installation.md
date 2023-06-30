@@ -68,18 +68,6 @@ shell into the container:
     # for mitoz 3.6, use this:
     $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.6 /bin/bash
 
-In the container,
-
-    # Use bash as the default shell. this is very important for MitoZ 3.5!!
-    # for the other versions of MitoZ, you can skip this.
-    $ ln -sfv /bin/bash /bin/sh
-    '/bin/sh' -> '/bin/bash'
-
-    $ mitoz
-
-    $ mitoz-tools
-
-
 To learn more about Docker usage, please go to https://docs.docker.com/.
 
 ## 1.5 Installation location within the Docker image
@@ -107,7 +95,7 @@ Or you can find it out by yourself:
 ```bash
 $ docker run -it -v  $PWD:$PWD -w $PWD --rm guanliangmeng/mitoz:3.6
 
-# now we enter the docker container:
+# Now we enter the docker container:
 
 root@67f2dbb26f08:/# alias ll='ls -lhtr'
 
@@ -152,13 +140,13 @@ $ docker run -v $PWD:$PWD -w $PWD --rm -it guanliangmeng/mitoz:3.4
 root@cb99de738f74:/Users/gmeng# cp -a /app/anaconda/lib/python3.9/site-packages/mitoz/profiles mitoz_custom_db
 $ exit
 
-# this way, the 'profiles' directory is copied to the  'mitoz_custom_db' of your host machine.
+# This way, the 'profiles' directory is copied to the  'mitoz_custom_db' of your host machine.
 
-# Later, if you want to use the '--profiles_dir' option, you need to use the Docker's '-v' option
+# Later, if you want to use the '--profiles_dir' option, you need to use Docker's '-v' option
 # to map this host's 'mitoz_custom_db' directory into the Docker container via
 
 $ docker run -v $PWD:$PWD -v ~/mitoz_custom_db:/mitoz_custom_db/ -w $PWD --rm -it guanliangmeng/mitoz:3.4
-# then within the Docker container:
+# Then within the Docker container:
 root@cb99de738f74:/Users/gmeng# mitoz --profiles_dir /mitoz_custom_db/profiles <other options>
 
 ```
@@ -186,7 +174,7 @@ $ which udocker
 $ udocker install
 ```
 
-You can add the `udocker` command to your `PATH` envrionmental variable:
+You can add the `udocker` command to your `PATH` environmental variable:
 ```bash
 $ echo 'export PATH="/home/gmeng/soft/udocker/:$PATH"' >>~/.bashrc
 $ source ~/.bashrc
@@ -210,7 +198,7 @@ $ udocker images
 
 The usage of Udocker is similar to Docker, simply replace the `docker` command with `udocker`. Please refer to the above Docker part.
 
-Go to https://indigo-dc.github.io/udocker/user_manual.html for more detail of Udocker usage.
+Go to https://indigo-dc.github.io/udocker/user_manual.html for more detail about Udocker usage.
 
 # 3. Apptainer/Singularity
 
@@ -264,7 +252,7 @@ MitoZ is installed at `/app/anaconda/bin/mitoz` and `/app/anaconda/lib/python3.9
 ## 3.3 Usage 1
 ```bash
 $ /path/to/MitoZ_v3.4.sif -h
-# for example, to use the `all` subcommand:
+# For example, to use the `all` subcommand:
 $ /path/to/MitoZ_v3.4.sif all -h
 
 # but for MitoZ 3.6, use this:
@@ -287,7 +275,7 @@ However, if you want to use the `mitoz-tools` command, or if you pull the Singul
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz-tools
 
-# to use the `all` command of MitoZ with the `exec` command, do this:
+# To use the `all` command of MitoZ with the `exec` command, do this:
 $ singularity exec /path/to/MitoZ_v3.4.sif mitoz all -h
 
 # but for MitoZ 3.6, keep using the 'run' command:
@@ -318,10 +306,10 @@ $ singularity exec --bind /pool/data/ /path/to/MitoZ_v3.4.sif mitoz all -fq1 /po
 $ mkdir -p /my/workdir/projectID
 $ cd /my/workdir/projectID
 
-# the below command assumes your fastq files are located under the `/my/workdir/projectID` directory,
+# The below command assumes your fastq files are located under the `/my/workdir/projectID` directory,
 # so within Singularity's shell, you can access these fastq files directly.
 $ singularity shell /path/to/MitoZ_v3.4.sif
-# after login the container, it is just like you are in another Linux machine,
+# After login the container, it is just like you are in another Linux machine,
 # so you can use the `mitoz` command directly:
 Singularity> which mitoz
 /app/anaconda/bin/mitoz
@@ -332,7 +320,7 @@ Singularity> mitoz-tools -h
 Singularity> exit
 
 # However, if your fastq files are located at other places, say `/pool/data/`,
-# to let the MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
+# To let the MitoZ Singularity container can access them, you need to mirror the path into the container using the `--bind` option:
 $ cd /my/workdir/projectID
 $ singularity shell --bind /pool/data/  /path/to/MitoZ_v3.4.sif
 
@@ -352,7 +340,7 @@ Singularity> exit
 
 # 4. Conda-Pack
 
-The installation of MitoZ via [Conda](#4-conda) often has missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server is not able to access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
+The installation of MitoZ via [Conda](#4-conda) often has missing Perl module problems. If you cannot use the [Singularity images](#1-singularity) nor [Docker images](#2-docker) methods, you can try this Conda-Pack version. This method is also useful if your server cannot access the Internet (But you still need to install the Etetoolkit taxonomy database by yourself if there is no Internet).
 
 Here I packaged the whole conda environment (including all files) into a file named `mitoz3.6.tar.gz` using the Conda-Pack tool (https://conda.github.io/conda-pack/).
 
@@ -412,7 +400,7 @@ $ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than
 
 ## 5.2 Installation of MitoZ
 
-Conda version of MitoZ currently only fully functionally runs on Linux.
+The Conda version of MitoZ currently only fully functionally runs on Linux.
 
 ```bash
 $ mamba clean -y -a # in case something unknown interferes with our installation
@@ -508,7 +496,7 @@ $ conda activate mambaEnv
 
 **Finally, you can try to install a new Miniconda** (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) **at a totally different place**.
 
-Please use Google to find the solution that works for you. 
+You can use Google to find the solution that works for you. 
 
 **Or, you can simply keep using the `conda` command (just replace the `mamba` with `conda`) to install MitoZ, which might cost you extra time though.**
 
@@ -589,7 +577,7 @@ $ conda activate mitoz3.6
 
 # If 'conda activate mitoz3.6' does not work for you, you can 
 $ conda env list
-# to list the path of environment, for example, mine is '/home/gmeng/.conda/envs/mybase/envs/mitoz3.6'
+# to list the path of the environment, for example, mine is '/home/gmeng/.conda/envs/mybase/envs/mitoz3.6'
 # and then I will do 
 $ source activate /home/gmeng/.conda/envs/mybase/envs/mitoz3.6
 # to activate the environment.
@@ -606,7 +594,7 @@ $ tar -zxvf mitoz-3.6.tar.gz
 $ cd mitoz-3.6
 $ python3 setup.py install
 
-# finally, check
+# Finally, check
 $ circos --modules # check if all Perl modules required by circos are installed. Some modules could still be missing (don't know why conda did not fix them automatically). Similar problems can be seen at https://github.com/bioconda/bioconda-recipes/issues/9830
 ```
 
@@ -649,7 +637,7 @@ The exact path for me is: `/home/guanliang/soft/miniconda3/envs/mitozEnv/lib/pyt
     ```bash
     $ ln -s /other/place/myetetoolkit ~/.etetoolkit
     ```
-    4. Following the instructions below.
+    4. Follow the instructions below.
 
 ## 7.1 Installation of the etetoolkit database
 
