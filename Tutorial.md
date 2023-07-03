@@ -766,6 +766,10 @@ Finally, the visualized mitogenome is in `circos.svg` and `circos.png`:
 
 See [Meanings of the different tracks on the Circos plot](https://github.com/linzhi2013/MitoZ/wiki/FAQ#meanings-of-the-different-tracks-on-the-circos-plot)
 
+**Warning: You should check the coverage distribution of the mitogenome**, **extreme high or low** (e.g 0X) regions could be **unreliable**, especially when using the megahit or spades assemblers!  **Larger kmers** may fix the wrong assembly problem. See https://github.com/linzhi2013/MitoZ/issues/172#issuecomment-1600990445 for more details.
+
+
+
 ## 6. Broken genes
 Have a look at the `summary.txt` file:
 ```
