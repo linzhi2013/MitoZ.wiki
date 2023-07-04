@@ -1,9 +1,21 @@
 The **easiest way** to install MitoZ is to use **Apptainer/Singularity** and **Docker** (or **Udocker**) MitoZ images, which can help you avoid a lot of potential installation troubles. The **Conda-Pack** version may also be helpful, because, unlike the usual Conda installation method, its tar file has packed all dependencies so there is no need to download them again from the website, and thus it can be useful if your network is not so good. Conda is a good tool but may **NOT** be able to solve all dependency problems all the time. 
 
 Tips: 
-- after your installation, always **run the [test dataset](https://github.com/linzhi2013/MitoZ/wiki/Installation#9-running-the-test-dataset) first** to make sure that there is no installation problem. 
+- After your installation, always **run the [test dataset](https://github.com/linzhi2013/MitoZ/wiki/Installation#9-running-the-test-dataset) first** to make sure that there is no installation problem. 
 - If one way of the installation fails, try another way(s). 
 - If you (or your servers) don't like Singularity/Docker and the Conda installation method fails, try the **[Conda-Pack](https://github.com/linzhi2013/MitoZ/wiki/Installation#4-conda-pack)** first.
+
+
+
+The most straightforward method to install MitoZ is by utilizing **Apptainer/Singularity** and **Docker** (or Udocker) MitoZ images. These approaches can help you circumvent various potential installation issues. Additionally, the **[Conda-Pack](https://github.com/linzhi2013/MitoZ/wiki/Installation#4-conda-pack)** version could prove beneficial. Unlike the typical Conda installation method, the Conda-Pack tar file contains all the necessary dependencies, eliminating the need to download them separately from the website. This feature is particularly useful if you have limited network connectivity. It's important to note that while Conda is a valuable tool, it may NOT always resolve all dependency problems.
+
+Here are some tips to ensure a successful installation:
+
+1. After completing the installation, it is recommended to run the test dataset first. This step helps verify that the installation was successful and that no issues are present. You can find instructions for running the test dataset [here](https://github.com/linzhi2013/MitoZ/wiki/Installation#9-running-the-test-dataset).
+
+2. If one installation method fails, don't hesitate to try alternative approaches. Experimenting with different methods increases the chances of finding a suitable installation option.
+
+3. If you or your servers prefer not to use Singularity/Docker or encounter difficulties with the Conda installation method, consider attempting the Conda-Pack installation first. This alternative could be a viable solution in such cases. You can find detailed instructions for the Conda-Pack installation [here](https://github.com/linzhi2013/MitoZ/wiki/Installation#4-conda-pack).
 
 # 1. Docker
 
