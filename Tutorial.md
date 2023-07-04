@@ -676,7 +676,26 @@ Internal stop codons can be caused by:
 (3) wrong genetic code table for translation (`--genetic_code 2`);    
 (4) nuclear mitochondrial DNA segments (NUMTs). Have a look at this paper: Paul Hebert, Dan Bock, Sean Prosser. Interrogating 1000 Insect Genomes for NUMTs: A Risk Assessment for Species Scans. Authorea. July 27, 2022. https://doi.org/10.22541/au.165893766.64488370/v1. 
 
-Check the **sequencing depth** around the problematic regions: `circos.depth.txt` and `circos.png`/`circos.svg` files.
+Check the **sequencing depth** around the problematic regions: **`circos.depth.txt`** and `circos.png`/`circos.svg` files.
+
+The sequence coverage distribution file:
+```bash
+$ head circos.depth.txt
+mt1 1 1 1084
+mt1 2 2 1092
+mt1 3 3 1102
+mt1 4 4 1113
+mt1 5 5 1129
+mt1 6 6 1139
+```
+
+The visualized mitogenome is in `circos.svg` and `circos.png`:
+![circos](https://user-images.githubusercontent.com/6203542/176428863-f1eb6d3e-de72-46e1-bf92-39f5192fbcc7.png)
+
+See [Meanings of the different tracks on the Circos plot](https://github.com/linzhi2013/MitoZ/wiki/FAQ#meanings-of-the-different-tracks-on-the-circos-plot)
+
+**Warning: You should check the coverage distribution of the mitogenome**, **extreme high or low** (e.g 0X) regions could be **unreliable**, especially when using the megahit or spades assemblers!  **Larger kmers** may fix the wrong assembly problem. See https://github.com/linzhi2013/MitoZ/issues/172#issuecomment-1600990445 for more details.
+
 
 **The CDS sequences in fasta format for the PCGs**:
 ```bash
@@ -749,25 +768,6 @@ $ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
 >k141_250555;trnN(guu);len=73;[4654:4727](+)
 ...
 ```
-
-The sequence coverage distribution file:
-```bash
-$ head circos.depth.txt
-mt1 1 1 1084
-mt1 2 2 1092
-mt1 3 3 1102
-mt1 4 4 1113
-mt1 5 5 1129
-mt1 6 6 1139
-```
-
-Finally, the visualized mitogenome is in `circos.svg` and `circos.png`:
-![circos](https://user-images.githubusercontent.com/6203542/176428863-f1eb6d3e-de72-46e1-bf92-39f5192fbcc7.png)
-
-See [Meanings of the different tracks on the Circos plot](https://github.com/linzhi2013/MitoZ/wiki/FAQ#meanings-of-the-different-tracks-on-the-circos-plot)
-
-**Warning: You should check the coverage distribution of the mitogenome**, **extreme high or low** (e.g 0X) regions could be **unreliable**, especially when using the megahit or spades assemblers!  **Larger kmers** may fix the wrong assembly problem. See https://github.com/linzhi2013/MitoZ/issues/172#issuecomment-1600990445 for more details.
-
 
 
 ## 6. Broken genes
