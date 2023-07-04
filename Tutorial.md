@@ -116,7 +116,7 @@ drwxrwxr-x 4 gmeng   91 Jun 29 06:02 DM01.result
 -rw-r--r-- 1 gmeng 3.3M Jun 29 06:02 all.sh.e563317
 ```
 
-The **final resulting files** are in `DM01.result`. See the **5. The final resulting files** section below for more details.
+The **final resulting files** are in `DM01.result`. See the **[5. The final resulting files](https://github.com/linzhi2013/MitoZ/wiki/Tutorial#5-the-final-resulting-files)** section below for more details.
 
 I will explain these files step by step.
 
