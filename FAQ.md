@@ -14,7 +14,7 @@ There are several aspects you should consider:
 
 **1. The sequencing depth along the mitochondrial sequence(s)**
 
-   Check the `circos.png` or `circos.svg` files, and `circos.depth.txt` for the exact coverage of each site.
+   Check the `circos.png` or `circos.svg` files, and `circos.depth.txt` for the exact coverage of each site. **Extreme low (e.g. 0X) and high coverage regions can be dubious.**
 
 **2. Internal stop codons within PCGs**
 
