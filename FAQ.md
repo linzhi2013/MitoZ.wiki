@@ -52,7 +52,7 @@ MitoZ was designed to assemble mitogenomes from WGS data of a single species.
 
 However, some of my runs also show that MitoZ is able to assemble mitogenomes from UCE/Target-enrichment data, so it is worth giving MitoZ a try, especially now MitoZ has three de novo assemblers, i.e., MitoAssemble, Megahit, and SPAdes (`--assembler` option). The Megahit and SPAdes should be more powerful to handle these cases since they both use multiple kmers for assembly. Meanwhile, you can also manually try different kmers (`--kmers` option) for assembly with MitoAssemble.
 
-I haven't officially tested MitoZ on transcriptome data yet, also we did try it for some specimens already:
+I haven't officially tested MitoZ on transcriptome data yet, although we did try it for some specimens already:
 
 - Song, Hojun, et al. "Phylogenomic analysis sheds light on the evolutionary pathways towards acoustic communication in Orthoptera." Nature communications 11.1 (2020): 1-16. https://doi.org/10.1038/s41467-020-18739-4
 
