@@ -72,7 +72,7 @@ So, if MitoZ outputs multiple long scaffolds with many PCGs, you can `annotate` 
 
 # Can I apply MitoZ to other clades?
 
-In the `--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}` optional, only a few animals clades are defined. What if my sample doesn't belong to these clades?
+In the `--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}` option, only a few animals clades are defined. What if my sample doesn't belong to these clades?
 
 The answer is that you can still use MitoZ.
 
