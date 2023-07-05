@@ -80,7 +80,7 @@ You can choose one of the clades used for mitochondrial sequence searching (the 
 
 And set a proper `--genetic_code` for your species.
 
-In case the existing database doesn't work well for the gene annotation, you can check out https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ%27s-database
+In case the existing database doesn't work well for the gene annotation, you can check out https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ-s-database
 
 
 # Meanings of the different tracks on the Circos plot
