@@ -282,3 +282,37 @@ Genes totally found:                37
 # 9. Megahit failed and got `PermissionError: [Errno 1] Operation not permitted`
 See https://github.com/linzhi2013/MitoZ/issues/176
 
+
+# 10. `ValueError: can not find taxid for Nemertea-ribbon-worms, maybe it's a misspelling.`
+
+Have a look at the `--clade {Chordata,Arthropoda,Echinodermata,Annelida-segmented-worms,Bryozoa,Mollusca,Nematoda,Nemertea-ribbon-worms,Porifera-sponges}` option.
+
+If you use `Annelida-segmented-worms` or `Nemertea-ribbon-worms` or `Porifera-sponges`, you may get errors like this:
+
+<img width="989" alt="image" src="https://github.com/linzhi2013/MitoZ/assets/6203542/3f33f562-1152-41f1-8a9d-ea9d73e702e8">
+
+
+This is a small bug because MitoZ will try to find the taxonomy lineage for `Nemertea-ribbon-worms` (instead of **Nemertea**).
+
+Current solution:
+
+Find the `/app/anaconda/lib/python3.9/site-packages/mitoz/tools/taxonomy_ranks/get_taxonomy_rank_with_ete3_with_super_and_sub.py`, and modify part of its content (around line number 78):
+
+```python
+    def __init__(self, user_taxa):
+        NCBITaxa.__init__(self)
+        self.lineages = dict()
+        self.user_taxa = user_taxa
+        
+        self.taxa_searched = user_taxa
+        if '-' in user_taxa: # add this line
+            self.taxa_searched = user_taxa.split('-')[0] # add this line
+```
+
+If you are using the Docker or Singularity image, you can copy this file to your host, modify the file, and then, bind it back to the image. For example,
+
+```
+singularity exec --bind $PWD --bind modified_get_taxonomy_rank_with_ete3_with_super_and_sub.py:/app/anaconda/lib/python3.9/site-packages/mitoz/tools/taxonomy_ranks/get_taxonomy_rank_with_ete3_with_super_and_sub.py  ~/singularity/images/MitoZ_v3.4.sif 
+```
+
+I will fix the problem in next release.
