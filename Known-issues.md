@@ -309,7 +309,7 @@ Find the `/app/anaconda/lib/python3.9/site-packages/mitoz/tools/taxonomy_ranks/g
             self.taxa_searched = user_taxa.split('-')[0] # add this line
 ```
 
-If you are using the Docker or Singularity image, you can copy this file to your host, modify the file, and then, bind it back to the image. For example,
+If you are using the Docker or Singularity image, you can copy this file to your host, modify the file, and then, bind it back to the image (so the modified file overwrites the one in the image). For example,
 
 ```
 singularity exec --bind $PWD --bind /host/path/modified_get_taxonomy_rank_with_ete3_with_super_and_sub.py:/app/anaconda/lib/python3.9/site-packages/mitoz/tools/taxonomy_ranks/get_taxonomy_rank_with_ete3_with_super_and_sub.py  ~/singularity/images/MitoZ_v3.4.sif 
