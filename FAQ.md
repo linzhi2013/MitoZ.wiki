@@ -82,7 +82,7 @@ And set a proper `--genetic_code` for your species.
 
 In case the existing database doesn't work well for the gene annotation, you can check out https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ-s-database
 
-Please also refer to https://github.com/linzhi2013/MitoZ/wiki/Known-issues#10-valueerror-can-not-find-taxid-for-nemertea-ribbon-worms-maybe-its-a-misspelling.
+**Please also refer to** https://github.com/linzhi2013/MitoZ/wiki/Known-issues#10-valueerror-can-not-find-taxid-for-nemertea-ribbon-worms-maybe-its-a-misspelling.
 # Meanings of the different tracks on the Circos plot
 
 They are explained at the help instruction of the `mitoz visualize` command, see https://github.com/linzhi2013/MitoZ/wiki/The-%27visualize%27-subcommand or execute `$ mitoz visualize -h` to see it.
