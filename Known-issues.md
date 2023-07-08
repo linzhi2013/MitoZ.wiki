@@ -315,4 +315,11 @@ If you are using the Docker or Singularity image, you can copy this file to your
 singularity exec --bind $PWD --bind /host/path/modified_get_taxonomy_rank_with_ete3_with_super_and_sub.py:/app/anaconda/lib/python3.9/site-packages/mitoz/tools/taxonomy_ranks/get_taxonomy_rank_with_ete3_with_super_and_sub.py  ~/singularity/images/MitoZ_v3.4.sif 
 ```
 
-I will fix the problem in next release.
+I will fix the problem in the next release.
+
+# 11. resuming a run
+
+MitoZ option: `--resume_assembly`
+
+If you change the kmers after a running was stopped, it does not work with megahit so far. see https://github.com/voutcn/megahit/issues/110
+
