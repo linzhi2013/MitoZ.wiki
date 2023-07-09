@@ -321,7 +321,7 @@ I will fix the problem in the next release.
 
 MitoZ option: `--resume_assembly`
 
-1. It works when a run is accidentally stopped, e.g. the server was down. It will NOT work if you continue the run with some parameters changed.
+1. For megahit, it works when a run is accidentally stopped, e.g. the server was down. It will NOT work if you continue the run with some parameters changed.
 
 2. Changing the kmers after a running was stopped does not work with Megahit so far. see https://github.com/voutcn/megahit/issues/110
 
