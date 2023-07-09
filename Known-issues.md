@@ -321,5 +321,9 @@ I will fix the problem in the next release.
 
 MitoZ option: `--resume_assembly`
 
-Changing the kmers after a running was stopped does not work with Megahit so far. see https://github.com/voutcn/megahit/issues/110
+1. Changing the kmers after a running was stopped does not work with Megahit so far. see https://github.com/voutcn/megahit/issues/110
+
+2. When there is not a previous stopped run and you use the  `--resume_assembly` option from the very beginning: It will not work either. Because this way, megahit only cares about `megahit --continue --out-dir ./megahit_out` options and omits the others, and it assumes all related parameters and commands have been written to `./megahit_out` before using the `--continue` option ( `--resume_assembly` for MitoZ).
+
+
 
