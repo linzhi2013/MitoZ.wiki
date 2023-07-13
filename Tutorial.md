@@ -12,7 +12,7 @@ $ ls -hrtl
 The raw data 
 - Can be paired-end (PE) or single-end (SE)
     - SE data does not work with the `--assembler spades` option.
-    - If you are using PE data but your read 1 and read 2 files are [not properly paired](https://github.com/linzhi2013/MitoZ/issues/195), the assemblers and BWA will complain because you are going to use the wrong pair-end information for scaffolding, etc. To fix this problem, you can: (1) use some tools (see [**here**](https://github.com/linzhi2013/MitoZ/wiki/Known-issues#12-fixing-unpaired-reads) to fix your read 1 and read 2 files before using MitoZ. (2) treat your data as SE data by using only the `-fq1` but not the `-fq2` option in MitoZ. See [this](https://github.com/linzhi2013/MitoZ/issues/195) for more information.
+    - If you are using PE data but your read 1 and read 2 files are [not properly paired](https://github.com/linzhi2013/MitoZ/issues/195), the assemblers and BWA will complain because you are going to use the wrong pair-end information for scaffolding, etc. To fix this problem, you can: (1) use some tools (see [**here**](https://github.com/linzhi2013/MitoZ/wiki/Known-issues#12-fixing-unpaired-reads)) to fix your read 1 and read 2 files before using MitoZ. (2) treat your data as SE data by using only the `-fq1` but not the `-fq2` option in MitoZ. See [this](https://github.com/linzhi2013/MitoZ/issues/195) for more information.
 
 - Generated typically by Illumina or BGISEQ
 
