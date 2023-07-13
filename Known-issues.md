@@ -328,4 +328,18 @@ MitoZ option: `--resume_assembly`
 3. When there is not a previous stopped run and you use the  `--resume_assembly` option from the very beginning: It will not work either. Because this way, megahit only cares about `megahit --continue --out-dir ./megahit_out` options and omits the others, and it assumes all related parameters and commands have been written to `./megahit_out` before using the `--continue` option ( `--resume_assembly` for MitoZ).
 
 
+# 12. Fixing unpaired reads
+
+Sometimes, for unknown reasons, your read 1 and read 2 fastq files may not be properly paired, e.g. the order of read 1 is not the same as read 2. This will lead to some errors and complaints in MitoZ. At least, I know Megahit and BWA do not like them.
+
+Here are the tools to fix the problem:
+
+1. https://bioinf.shenwei.me/seqkit/usage/#pair
+2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/
+3. https://github.com/linsalrob/fastq-pair
+
+
+3. 
+
+
 
