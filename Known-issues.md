@@ -338,4 +338,5 @@ Here are the tools to fix the problem:
 2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/ 
 3. https://github.com/linsalrob/fastq-pair
 
+In the next release of MitoZ, it will automatically detect such a problem and fix it on the fly.
 
