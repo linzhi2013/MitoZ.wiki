@@ -334,12 +334,8 @@ Sometimes, for unknown reasons, your read 1 and read 2 fastq files may not be pr
 
 Here are the tools to fix the problem:
 
-1. https://bioinf.shenwei.me/seqkit/usage/#pair
-2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/
+1. https://bioinf.shenwei.me/seqkit/usage/#pair (already installed in the `mitoEnv` environment, you can use the command directly)
+2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/ 
 3. https://github.com/linsalrob/fastq-pair
-
-
-3. 
-
 
 
