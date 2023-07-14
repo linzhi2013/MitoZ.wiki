@@ -334,8 +334,12 @@ Sometimes, for unknown reasons, your read 1 and read 2 fastq files may not be pr
 
 Here are the tools to fix the problem:
 
-1. https://bioinf.shenwei.me/seqkit/usage/#pair (already installed in the `mitoEnv` environment, you can use the command directly)
-2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/ 
+1. https://bioinf.shenwei.me/seqkit/usage/#pair (already installed in the `mitoEnv` environment, you can use the command directly; however, it can consume [a lot of RAM](https://github.com/shenwei356/seqkit/issues/305)!)
+
+2. https://jgi.doe.gov/data-and-tools/software-tools/bbtools/bb-tools-user-guide/repair-guide/ (the `repair.sh` script). For example, 
+    ```
+    repair.sh in=<fq1> in2=<fq2> out=<paired.R1.fq.gz> out2=<paired.R2.fq.gz>  outs=<singleton output> -Xmx10g
+    ```
 3. https://github.com/linsalrob/fastq-pair
 
 In the next release of MitoZ, it will automatically detect such a problem and fix it on the fly.
