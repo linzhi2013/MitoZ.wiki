@@ -344,3 +344,9 @@ Here are the tools to fix the problem:
 
 In the next release of MitoZ, it will automatically detect such a problem and fix it on the fly.
 
+
+# 12. Inaccurate gene ranges
+
+The accuracy of gene ranges highly depends on our database. Therefore, if you find the CDS ranges of species can not be accurately determined by MitoZ, you may need to modify the database by yourself (see https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ-s-database):
+
+Manually correct the annotation results of MitoZ or NCBI's annotaion, and then add them to the MitoZ's database. See https://github.com/linzhi2013/MitoZ/wiki/Extending-MitoZ-s-database. You might need to remove other NCBI's sequences in the database, i.e., creating your own custom database. 
