@@ -771,6 +771,13 @@ $ grep '>' DM01_DM01.megahit.mitogenome.fa_mitoscaf.fa.gbf.trna.fasta
 
 
 ## 6. Broken genes
+
+You **MUST** check if a gene is **complete in length**, especially when your mitogenome is complete (**circular**). This is because the assembler just randomly chooses a breakpoint, and this could lead to broken genes (i.e., a gene is broken into two parts, one part is at the 5'-end of the fasta file, the second part is at the 3'-end of the fasta file.). **Depending on the relative length of the two parts, MitoZ may fail to annotate either (or both?) of them!**
+
+### 6.1 Case 1
+
+The quickest way is to check the `summary.txt` file and see if there are any `>` or `<` symbols in the `Start` and `End` columns.
+
 Have a look at the `summary.txt` file:
 ```
 $ cat summary.txt
@@ -850,6 +857,30 @@ mitoz annotate \
 ```
 
 The final result will be in `DM01.result` under the `moved_breakpoint` directory.
+
+### 6.2 Case 2
+
+The `summary.txt` file does not have any `>` or `<` symbols in the `Start` and `End` columns, like this: 
+```
+#Seq_id        Length(bp)     Circularity    Closely_related_species
+k59_737328     16329          yes            Human       
+
+
+#Seq_id        Start  End    Length(bp) Direction  Type   Gene_name  Gene_prodcut                      Total_freq_occurred
+--------------------------------------------------------------------------------------------------------------------------
+k59_737328     12     216    205        -          CDS    ATP8       ATP synthase F0 subunit 8         1              
+k59_737328     216    280    65         -          tRNA   trnK(uuu)  
+...
+...
+k59_737328     14919  15704  786        -          CDS    COX3       cytochrome c oxidase subunit III  1              
+k59_737328     15703  16330  628        -          CDS    ATP6       ATP synthase F0 subunit 6         1              
+
+```
+
+But if you do a multiple-sequence alignment (MSA) (see [Grouping the same genes of multiple samples together](https://github.com/linzhi2013/MitoZ/wiki/Tutorial#8-grouping-the-same-genes-of-multiple-samples-together)), you can see that the ATP6 gene of this sample is too short (on the 5'-end or 3'-end of the MSA), for example:
+<img width="772" alt="image" src="https://github.com/linzhi2013/MitoZ/assets/6203542/a303ce8c-ff95-4bc8-bda4-2c851bed855d">
+
+Here, the ATP6 could not be correctly annotated due to the wrong breakpoint of the mitogenome. You should use a new breakpoint and then reannotate the mitogenome with MitoZ.
 
 ## 7. What now?
 
