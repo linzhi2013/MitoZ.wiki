@@ -4,7 +4,7 @@ Here are some tips to ensure a successful installation:
 
 1. After completing the installation, it is recommended to run the test dataset first. This step helps verify that the installation was successful and that no issues are present. You can find instructions for running the test dataset [here](https://github.com/linzhi2013/MitoZ/wiki/Installation#9-running-the-test-dataset).
 
-2. If one installation method **fails**, don't hesitate to **try alternative approaches**. Experimenting with different methods increases the chances of finding a suitable installation option.
+2. If one **installation** method **fails**, don't hesitate to **try alternative approaches**. Experimenting with different methods increases the chances of finding a suitable installation option.
 
 3. If you or your servers prefer not to use Singularity/Docker or encounter difficulties with the Conda installation method, consider attempting the **Conda-Pack installation first**. This alternative could be a viable solution in such cases. You can find detailed instructions for the Conda-Pack installation [here](https://github.com/linzhi2013/MitoZ/wiki/Installation#4-conda-pack).
 
