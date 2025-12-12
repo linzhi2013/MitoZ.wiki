@@ -468,6 +468,8 @@ See also  [**Extending MitoZ's database**](https://github.com/linzhi2013/MitoZ/w
 **Make sure that you are the owner of the `conda`/`mamba` commands**, it happened to me that when I used another user's `conda` command I got a lot of trouble. In this case, you can follow the very beginning instruction of this page and install your own Miniconda/Anaconda.
 
 ### 5.4.1 mamba installation
+- 2025-Dec-12 update: Please refer to https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html or https://github.com/conda-forge/miniforge
+
 ```bash
 $ conda install mamba -n base -c conda-forge
 Collecting package metadata (current_repodata.json): done
