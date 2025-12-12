@@ -389,20 +389,14 @@ Now you can go to install the [Etetoolkit database](#7-the-etetoolkit-database)
 
 
 
-# 5. Conda
+# 5. Conda/Mamba
 
 ## 5.1 Installation of Conda and Mamba
-Firstly, install Miniconda (https://docs.conda.io/en/latest/miniconda.html) (recommended) or Anaconda (https://www.anaconda.com/products/distribution#Downloads) :
+Please refer to https://mamba.readthedocs.io/en/latest/installation/mamba-installation.html or https://github.com/conda-forge/miniforge
 
 ```bash
-$ curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh
-$ sh Miniconda3-latest-Linux-x86_64.sh
-# setup channels
-$ conda config --add channels defaults
-$ conda config --add channels bioconda
-$ conda config --add channels conda-forge
-
-$ conda install mamba -n base -c conda-forge  # "mamba" is much much faster than the "conda" command!
+$ curl -L -O "https://github.com/conda-forge/miniforge/releases/latest/download/Miniforge3-$(uname)-$(uname -m).sh"
+$ bash Miniforge3-$(uname)-$(uname -m).sh
 
 ```
 
